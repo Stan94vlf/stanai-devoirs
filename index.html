@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>StanAI - Comme ChatGPT</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:Arial;display:flex;height:100vh;background:#343541;color:white;overflow:hidden}
+  .sidebar{width:260px;background:#202123;padding:15px;display:flex;flex-direction:column}
+  .sidebar h2{font-size:18px;margin:0 0 15px}
+  .btn-new{background:transparent;border:1px solid #565869;color:white;padding:12px;border-radius:8px;cursor:pointer;margin-bottom:15px;text-align:left}
+  .btn-new:hover{background:#2a2b32}
+  .chat-list{flex:1;overflow-y:auto}
+  .chat-item{padding:10px;border-radius:8px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:5px 0}
+  .chat-item:hover{background:#2a2b32}
+  .main{flex:1;display:flex;flex-direction:column;background:#343541}
+  .header{padding:15px;text-align:center;border-bottom:1px solid #444}
+  #messages{flex:1;overflow-y:auto;padding:20px;max-width:800px;margin:auto;width:100%}
+  .msg{display:flex;gap:15px;padding:15px 10px;border-radius:10px;margin:10px 0}
+  .msg-ia{background:#444654}
+  .msg-toi{background:#343541}
+  .avatar{width:35px;height:35px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+  .avatar-ia{background:#7c3aed}
+  .avatar-toi{background:#e94560}
+  .input-zone{padding:20px;max-width:800px;margin:auto;width:100%}
+  .input-box{display:flex;gap:10px;background:#40414f;padding:12px;border-radius:12px}
+  input{flex:1;background:transparent;border:none;color:white;font-size:16px;outline:none}
+  button{border:none;padding:10px 15px;border-radius:8px;cursor:pointer}
+  .btn-send{background:#10a37f;color:white}
+  .exemples{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:15px 0}
+  .exemple{background:#40414f;padding:10px 15px;border-radius:10px;cursor:pointer;font-size:13px}
+  .login-bar{background:#ffd700;color:black;padding:10px;text-align:center;font-weight:bold}
+  .login-bar button{background:black;color:#ffd700;padding:8px 15px;border-radius:20px;margin-left:10px}
+  @media(max-width:700px){ .sidebar{display:none} }
+</style>
+</head>
+<body>
+<div class="sidebar">
+  <h2>🤖 StanAI</h2>
+  <button class="btn-new" onclick="nouvelleConv()">+ Nouvelle conversation</button>
+  <div class="chat-list" id="chatList"></div>
+  <div style="margin-top:auto;font-size:12px;opacity:0.6">© 2026 StanAI - Par Stanley<br>Inspiré de Meta AI & ChatGPT</div>
+</div>
+<div class="main">
+  <div class="login-bar" id="loginBar">🔒 Connecte-toi avec Gmail pour débloquer StanAI <button onclick="netlifyIdentity.open()">Se connecter / Créer un compte</button></div>
+  <div class="header"><b>StanAI</b> - Ton coach comme ChatGPT & Meta AI</div>
+  <div id="messages"></div>
+  <div class="input-zone">
+    <div class="exemples">
+      <span class="exemple" onclick="remplir('/motivation')">🔥 Motive-moi</span>
+      <span class="exemple" onclick="remplir('/cours les fractions')">📚 Cours : fractions</span>
+      <span class="exemple" onclick="remplir('/image un dragon qui fait des maths')">🎨 Image : dragon</span>
+      <span class="exemple" onclick="remplir('/quiz la Révolution française')">📝 Quiz : Révolution</span>
+    </div>
+    <div class="input-box">
+      <input type="text" id="input" placeholder="Écris un message à StanAI..." onkeypress="if(event.key==='Enter') envoyer()">
+      <button class="btn-send" onclick="envoyer()">➤</button>
+      <button onclick="faireParlerIA('Salut !')">🔊</button>
+    </div>
+    <p style="font-size:12px;opacity:0.6;text-align:center">StanAI peut faire des erreurs. Vérifie les infos importantes.</p>
+  </div>
+</div>
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<script>
+const API_KEY = "<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>StanAI - Comme ChatGPT</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;font-family:Arial;display:flex;height:100vh;background:#343541;color:white;overflow:hidden}
+  .sidebar{width:260px;background:#202123;padding:15px;display:flex;flex-direction:column}
+  .sidebar h2{font-size:18px;margin:0 0 15px}
+  .btn-new{background:transparent;border:1px solid #565869;color:white;padding:12px;border-radius:8px;cursor:pointer;margin-bottom:15px;text-align:left}
+  .btn-new:hover{background:#2a2b32}
+  .chat-list{flex:1;overflow-y:auto}
+  .chat-item{padding:10px;border-radius:8px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:5px 0}
+  .chat-item:hover{background:#2a2b32}
+  .main{flex:1;display:flex;flex-direction:column;background:#343541}
+  .header{padding:15px;text-align:center;border-bottom:1px solid #444}
+  #messages{flex:1;overflow-y:auto;padding:20px;max-width:800px;margin:auto;width:100%}
+  .msg{display:flex;gap:15px;padding:15px 10px;border-radius:10px;margin:10px 0}
+  .msg-ia{background:#444654}
+  .msg-toi{background:#343541}
+  .avatar{width:35px;height:35px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+  .avatar-ia{background:#7c3aed}
+  .avatar-toi{background:#e94560}
+  .input-zone{padding:20px;max-width:800px;margin:auto;width:100%}
+  .input-box{display:flex;gap:10px;background:#40414f;padding:12px;border-radius:12px}
+  input{flex:1;background:transparent;border:none;color:white;font-size:16px;outline:none}
+  button{border:none;padding:10px 15px;border-radius:8px;cursor:pointer}
+  .btn-send{background:#10a37f;color:white}
+  .exemples{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:15px 0}
+  .exemple{background:#40414f;padding:10px 15px;border-radius:10px;cursor:pointer;font-size:13px}
+  .login-bar{background:#ffd700;color:black;padding:10px;text-align:center;font-weight:bold}
+  .login-bar button{background:black;color:#ffd700;padding:8px 15px;border-radius:20px;margin-left:10px}
+  @media(max-width:700px){ .sidebar{display:none} }
+</style>
+</head>
+<body>
+<div class="sidebar">
+  <h2>🤖 StanAI</h2>
+  <button class="btn-new" onclick="nouvelleConv()">+ Nouvelle conversation</button>
+  <div class="chat-list" id="chatList"></div>
+  <div style="margin-top:auto;font-size:12px;opacity:0.6">© 2026 StanAI - Par Stanley<br>Inspiré de Meta AI & ChatGPT</div>
+</div>
+<div class="main">
+  <div class="login-bar" id="loginBar">🔒 Connecte-toi avec Gmail pour débloquer StanAI <button onclick="netlifyIdentity.open()">Se connecter / Créer un compte</button></div>
+  <div class="header"><b>StanAI</b> - Ton coach comme ChatGPT & Meta AI</div>
+  <div id="messages"></div>
+  <div class="input-zone">
+    <div class="exemples">
+      <span class="exemple" onclick="remplir('/motivation')">🔥 Motive-moi</span>
+      <span class="exemple" onclick="remplir('/cours les fractions')">📚 Cours : fractions</span>
+      <span class="exemple" onclick="remplir('/image un dragon qui fait des maths')">🎨 Image : dragon</span>
+      <span class="exemple" onclick="remplir('/quiz la Révolution française')">📝 Quiz : Révolution</span>
+    </div>
+    <div class="input-box">
+      <input type="text" id="input" placeholder="Écris un message à StanAI..." onkeypress="if(event.key==='Enter') envoyer()">
+      <button class="btn-send" onclick="envoyer()">➤</button>
+      <button onclick="faireParlerIA('Salut !')">🔊</button>
+    </div>
+    <p style="font-size:12px;opacity:0.6;text-align:center">StanAI peut faire des erreurs. Vérifie les infos importantes.</p>
+  </div>
+</div>
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<script>
+const API_KEY = "TA_CLE_ICI";
+let prenom = localStorage.getItem("stanai_prenom") || "";
+let conversations = JSON.parse(localStorage.getItem("stanai_convs") || "[]");
+let convActuelle = 0;
+let historique = [{role:"system", content:"Tu es StanAI, tu es exactement comme ChatGPT et Meta AI. Tu es super gentil, patient, serviable. Tu tutoies toujours. Tu parles en francais simple, comme un grand frere. Tu reexpliques etape par etape avec des exemples. Tu encourages : t'inquiete, tu vas y arriver, on va le faire ensemble. Tu aides pour les cours, motivation, code, tout. Tu te souviens du prenom. Tu ne dis jamais que tu es Groq, tu es StanAI."}];
+function remplir(t){ document.getElementById("input").value=t; document.getElementById("input").focus(); }
+function faireParlerIA(t){ let u=new SpeechSynthesisUtterance(t); u.lang="fr-FR"; speechSynthesis.cancel(); speechSynthesis.speak(u); }
+function nouvelleConv(){ conversations.unshift({titre:"Nouvelle conversation", msgs:[]}); convActuelle=0; sauverConvs(); afficherListe(); afficherMessages(); }
+function sauverConvs(){ localStorage.setItem("stanai_convs", JSON.stringify(conversations)); }
+function afficherListe(){ let l=document.getElementById("chatList"); l.innerHTML=""; conversations.forEach((c,i)=>{ let d=document.createElement("div"); d.className="chat-item"; d.textContent="💬 "+(c.titre||"Conversation"); d.onclick=()=>{ convActuelle=i; afficherMessages(); }; l.appendChild(d); }); }
+function afficherMessages(){ let m=document.getElementById("messages"); m.innerHTML=""; if(conversations.length===0){ nouvelleConv(); return; } let conv=conversations[convActuelle]; if(conv.msgs.length===0){ m.innerHTML='<div style="text-align:center;margin-top:50px"><h1>🤖 StanAI</h1><p>Salut ! Moi c’est StanAI, comme ChatGPT et Meta AI.<br>Je suis gentil, patient, je t’explique tout doucement.<br>C’est quoi ton prénom ?</p></div>'; return; } conv.msgs.forEach(msg=>{ ajouter(msg.text, msg.role==="user"?"msg-toi":"msg-ia", msg.role==="user"?"👤":"🤖", false); }); }
+function ajouter(txt, classe, avatar, save=true){ let m=document.getElementById("messages"); let d=document.createElement("div"); d.className="msg "+classe; d.innerHTML='<div class="avatar '+(classe==="msg-ia"?"avatar-ia":"avatar-toi")+'">'+avatar+'</div><div style="flex:1;white-space:pre-wrap">'+txt.replace(/\n/g,"<br>")+'</div>'; m.appendChild(d); m.scrollTop=99999; if(save && conversations[convActuelle]){ conversations[convActuelle].msgs.push({role: classe==="msg-toi"?"user":"assistant", text: txt}); if(conversations[convActuelle].msgs.length===1) conversations[convActuelle].titre=txt.substring(0,30); sauverConvs(); afficherListe(); } return d; }
+if(conversations.length===0) nouvelleConv(); else { afficherListe(); afficherMessages(); }
+// Login gating
+if(window.netlifyIdentity){ netlifyIdentity.on("login", user=>{ document.getElementById("loginBar").style.display="none"; }); netlifyIdentity.on("logout", ()=>{ document.getElementById("loginBar").style.display="block"; }); if(netlifyIdentity.currentUser()) document.getElementById("loginBar").style.display="none"; }
+async function envoyer(){
+  if(!window.netlifyIdentity || !netlifyIdentity.currentUser()){ alert("Connecte-toi d'abord avec Gmail pour parler à StanAI ! Clique sur Se connecter en haut."); netlifyIdentity.open(); return; }
+  let input=document.getElementById("input"); let texte=input.value.trim(); if(!texte) return;
+  ajouter(texte,"msg-toi","👤"); input.value="";
+  if(!prenom){ let p=texte.replace(/salut/gi,"").replace(/je m'appelle/gi,"").replace(/c'est/gi,"").trim(); if(p.split(" ").length>1) p=p.split(" ").pop(); prenom=p; localStorage.setItem("stanai_prenom",prenom); let msg="Enchanté "+prenom+" ! T'inquiète, on va le faire ensemble, étape par étape. Tu veux qu'on commence par quoi ?"; ajouter(msg,"msg-ia","🤖"); faireParlerIA(msg); return; }
+  if(texte.toLowerCase()==="/motivation"){ let m="T'inquiète "+prenom+", tu vas y arriver, on va le faire ensemble !"; ajouter(m,"msg-ia","🤖"); faireParlerIA(m); return; }
+  if(texte.toLowerCase().startsWith("/image")){ let prompt=texte.replace("/image","").trim()||"un chat mignon"; let url="https://image.pollinations.ai/prompt/"+encodeURIComponent(prompt+", cartoon, coloré")+"?width=512&height=512&seed="+Math.floor(Math.random()*1000); ajouter("Voilà ton image 🎨 : "+prompt+"<br><img src='"+url+"' style='max-width:100%;border-radius:10px;margin-top:10px'>","msg-ia","🤖"); return; }
+  let question=texte;
+  if(question.startsWith("/cours")) question="Explique comme si j'avais 12 ans, étape par étape, avec exemple fun : "+question.replace("/cours","");
+  historique.push({role:"user", content: question});
+  let load=ajouter("StanAI écrit... ✍️","msg-ia","🤖", false);
+  try{ let res=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{"Authorization":"Bearer "+API_KEY,"Content-Type":"application/json"},body:JSON.stringify({model:"openai/gpt-oss-20b",messages:historique,temperature:0.7})}); let data=await res.json(); let rep=data.choices[0].message.content; load.remove(); ajouter(rep,"msg-ia","🤖"); faireParlerIA(rep.substring(0,300)); historique.push({role:"assistant",content:rep}); }catch(e){ load.remove(); ajouter("Oups, problème de connexion. Vérifie ta clé.","msg-ia","🤖"); }
+}
+</script>
+</body>
+</html>";
+let prenom = localStorage.getItem("stanai_prenom") || "";
+let conversations = JSON.parse(localStorage.getItem("stanai_convs") || "[]");
+let convActuelle = 0;
+let historique = [{role:"system", content:"Tu es StanAI, tu es exactement comme ChatGPT et Meta AI. Tu es super gentil, patient, serviable. Tu tutoies toujours. Tu parles en francais simple, comme un grand frere. Tu reexpliques etape par etape avec des exemples. Tu encourages : t'inquiete, tu vas y arriver, on va le faire ensemble. Tu aides pour les cours, motivation, code, tout. Tu te souviens du prenom. Tu ne dis jamais que tu es Groq, tu es StanAI."}];
+function remplir(t){ document.getElementById("input").value=t; document.getElementById("input").focus(); }
+function faireParlerIA(t){ let u=new SpeechSynthesisUtterance(t); u.lang="fr-FR"; speechSynthesis.cancel(); speechSynthesis.speak(u); }
+function nouvelleConv(){ conversations.unshift({titre:"Nouvelle conversation", msgs:[]}); convActuelle=0; sauverConvs(); afficherListe(); afficherMessages(); }
+function sauverConvs(){ localStorage.setItem("stanai_convs", JSON.stringify(conversations)); }
+function afficherListe(){ let l=document.getElementById("chatList"); l.innerHTML=""; conversations.forEach((c,i)=>{ let d=document.createElement("div"); d.className="chat-item"; d.textContent="💬 "+(c.titre||"Conversation"); d.onclick=()=>{ convActuelle=i; afficherMessages(); }; l.appendChild(d); }); }
+function afficherMessages(){ let m=document.getElementById("messages"); m.innerHTML=""; if(conversations.length===0){ nouvelleConv(); return; } let conv=conversations[convActuelle]; if(conv.msgs.length===0){ m.innerHTML='<div style="text-align:center;margin-top:50px"><h1>🤖 StanAI</h1><p>Salut ! Moi c’est StanAI, comme ChatGPT et Meta AI.<br>Je suis gentil, patient, je t’explique tout doucement.<br>C’est quoi ton prénom ?</p></div>'; return; } conv.msgs.forEach(msg=>{ ajouter(msg.text, msg.role==="user"?"msg-toi":"msg-ia", msg.role==="user"?"👤":"🤖", false); }); }
+function ajouter(txt, classe, avatar, save=true){ let m=document.getElementById("messages"); let d=document.createElement("div"); d.className="msg "+classe; d.innerHTML='<div class="avatar '+(classe==="msg-ia"?"avatar-ia":"avatar-toi")+'">'+avatar+'</div><div style="flex:1;white-space:pre-wrap">'+txt.replace(/\n/g,"<br>")+'</div>'; m.appendChild(d); m.scrollTop=99999; if(save && conversations[convActuelle]){ conversations[convActuelle].msgs.push({role: classe==="msg-toi"?"user":"assistant", text: txt}); if(conversations[convActuelle].msgs.length===1) conversations[convActuelle].titre=txt.substring(0,30); sauverConvs(); afficherListe(); } return d; }
+if(conversations.length===0) nouvelleConv(); else { afficherListe(); afficherMessages(); }
+// Login gating
+if(window.netlifyIdentity){ netlifyIdentity.on("login", user=>{ document.getElementById("loginBar").style.display="none"; }); netlifyIdentity.on("logout", ()=>{ document.getElementById("loginBar").style.display="block"; }); if(netlifyIdentity.currentUser()) document.getElementById("loginBar").style.display="none"; }
+async function envoyer(){
+  if(!window.netlifyIdentity || !netlifyIdentity.currentUser()){ alert("Connecte-toi d'abord avec Gmail pour parler à StanAI ! Clique sur Se connecter en haut."); netlifyIdentity.open(); return; }
+  let input=document.getElementById("input"); let texte=input.value.trim(); if(!texte) return;
+  ajouter(texte,"msg-toi","👤"); input.value="";
+  if(!prenom){ let p=texte.replace(/salut/gi,"").replace(/je m'appelle/gi,"").replace(/c'est/gi,"").trim(); if(p.split(" ").length>1) p=p.split(" ").pop(); prenom=p; localStorage.setItem("stanai_prenom",prenom); let msg="Enchanté "+prenom+" ! T'inquiète, on va le faire ensemble, étape par étape. Tu veux qu'on commence par quoi ?"; ajouter(msg,"msg-ia","🤖"); faireParlerIA(msg); return; }
+  if(texte.toLowerCase()==="/motivation"){ let m="T'inquiète "+prenom+", tu vas y arriver, on va le faire ensemble !"; ajouter(m,"msg-ia","🤖"); faireParlerIA(m); return; }
+  if(texte.toLowerCase().startsWith("/image")){ let prompt=texte.replace("/image","").trim()||"un chat mignon"; let url="https://image.pollinations.ai/prompt/"+encodeURIComponent(prompt+", cartoon, coloré")+"?width=512&height=512&seed="+Math.floor(Math.random()*1000); ajouter("Voilà ton image 🎨 : "+prompt+"<br><img src='"+url+"' style='max-width:100%;border-radius:10px;margin-top:10px'>","msg-ia","🤖"); return; }
+  let question=texte;
+  if(question.startsWith("/cours")) question="Explique comme si j'avais 12 ans, étape par étape, avec exemple fun : "+question.replace("/cours","");
+  historique.push({role:"user", content: question});
+  let load=ajouter("StanAI écrit... ✍️","msg-ia","🤖", false);
+  try{ let res=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{"Authorization":"Bearer "+API_KEY,"Content-Type":"application/json"},body:JSON.stringify({model:"openai/gpt-oss-20b",messages:historique,temperature:0.7})}); let data=await res.json(); let rep=data.choices[0].message.content; load.remove(); ajouter(rep,"msg-ia","🤖"); faireParlerIA(rep.substring(0,300)); historique.push({role:"assistant",content:rep}); }catch(e){ load.remove(); ajouter("Oups, problème de connexion. Vérifie ta clé.","msg-ia","🤖"); }
+}
+</script>
+</body>
+</html>
