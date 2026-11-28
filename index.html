@@ -29,6 +29,7 @@ input { padding: 12px; border-radius: 999px; border: 0; width: 70%; }
 <br>
 <input id="question" placeholder="Ex : Explique-moi Pythagore">
 <button onclick="envoyer()">Envoyer</button><br><br>
+  <br><button onclick="mettreCleIA()" style="background:#10b981; color:white;">🔑 Mettre ma clé IA secrète</button>
 <p>📸 Envoie une photo de ton devoir :</p>
 <input type="file" id="photoInput" accept="image/*" onchange="envoyerPhoto(event)" style="background:white; color:black; padding:10px; border-radius:10px; width:90%;">
 <div id="photoZone"></div>
@@ -95,13 +96,49 @@ function loginEmail() {
 function afficherUtilisateur() {
   let email = localStorage.getItem('nova_user');
   if (email) { document.getElementById('userEmail').textContent = "Connecté : " + email; }
+}function mettreCleIA() {
+  let cle = prompt("Colle ta clé Groq qui commence par gsk_ (elle restera juste dans ton navigateur, pas sur GitHub) :");
+  if (cle && cle.startsWith("gsk_")) {
+    localStorage.setItem('nova_groq_key', cle);
+    alert("Super ! Ta clé IA est enregistrée. Maintenant NOVA peut répondre à TOUTES les questions !");
+  } else {
+    alert("Hmm, cette clé ne commence pas par gsk_, vérifie que tu as bien copié toute la clé.");
+  }
 }
-function envoyer() {
+async function demanderIA(question) {
+  let cle = localStorage.getItem('nova_groq_key');
+  if (!cle) return null;
+  try {
+    let reponse = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      method: "POST",
+      headers: { "Authorization": "Bearer " + cle, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "llama-3.3-70b-versatile",
+        messages: [
+{role: "system", content: "Tu t'appelles NOVA, tu es une grande soeur gentille, patiente, drole, qui aide les eleves du CM2 a la Terminale. Tu n'as jamais le droit de donner la reponse directe d'un devoir. Tu expliques doucement, comme si tu parlais a ton petit frere, avec un exemple simple et concret, sans faire de liste numerotee 1 2 3. Tu parles en francais simple, de facon naturelle. Tu termines en demandant a l'eleve s'il a compris et ce qu'il veut qu'on voie ensemble. Tu ne te moques jamais."},
+          {role: "user", content: question}
+        ]
+      })
+    });
+    let data = await reponse.json();
+    if (data.choices && data.choices[0]) return data.choices[0].message.content;
+    return null;
+  } catch(e) { return null; }
+}
+async function envoyer() {
   let q = document.getElementById('question').value;
   if (!q) return;
   ajouterMessage("Toi : " + q);
   document.getElementById('question').value = "";
-  setTimeout(function() { ajouterMessage("NOVA : " + reponseNova(q)); }, 500);
+  ajouterMessage("NOVA : Je réfléchis... ✨");
+  let reponseIA = await demanderIA(q);
+  let chat = document.getElementById('chat');
+  chat.lastChild.remove();
+  if (reponseIA) {
+    ajouterMessage("NOVA : " + reponseIA);
+  } else {
+    ajouterMessage("NOVA : " + reponseNova(q));
+  }
 }
 function envoyerExemple(texte) {
   document.getElementById('question').value = texte;
@@ -185,7 +222,7 @@ function reponseNova(q) {
   if (t.includes('past simple') || t.includes('preterit') || t.includes('past perfect')) return "Anglais Passe, reponse precise : Past simple : I spoke = je parlai, c'est fini. Past continuous : I was speaking = j'etais en train de parler. Past perfect : I had spoken = j'avais parle. Exemple : Yesterday, I watched a film. Astuce : les verbes irreguliers : go -> went -> gone. C'est quel verbe ton exercice ?";
   if (t.includes('futur') || t.includes('will') || t.includes('going to')) return "Anglais Futur, reponse precise : Will : decision sur le moment. I will help you = je vais t'aider. Going to : deja prevu. I am going to study = je vais reviser. Present continuous futur : I am meeting Tom tomorrow = j'ai rendez-vous demain. Exemple : Tomorrow, I will call you. C'est quelle phrase ton exercice ?";
   if (t.includes('modal') || t.includes('can') || t.includes('must') || t.includes('should') || t.includes('voix passive') || t.includes('conditionnel')) return "Anglais Modaux et Passif, reponse precise : Can = pouvoir, Must = devoir obligatoire, Should = conseil. Exemple : You must do your homework. You should sleep. Voix passive : The cake is eaten = le gateau est mange. Conditionnel : If I study, I will succeed. C'est quoi ta phrase ?";
-  return "Ok, c'est sur : " + q + ". On fait comme ca : 1) Tu relis ton enonce. 2) On decoupe en petites etapes. 3) On fait la 1ere etape ensemble. C'est quoi ton enonce exact ? Envoie-moi la photo ou recopie la question.";
+  return "Hmm, je n'ai pas encore appris ce chapitre-la, mais je veux t'aider. C'est pour quelle matiere ? Maths, Francais, Histoire, SVT, Physique ou Anglais ? Et c'est quoi la question exacte sur ton devoir ? Recopie-la moi et je t'explique avec un exemple.";
 }let scoreQuiz = 0;
 let bonneReponseQuiz = "";
 function lancerQuiz(matiere) {
