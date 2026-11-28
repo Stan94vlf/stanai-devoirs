@@ -113,15 +113,17 @@ async function demanderIA(question) {
       method: "POST",
       headers: { "Authorization": "Bearer " + cle, "Content-Type": "application/json" },
       body: JSON.stringify({
-        model: "llama-3.3-70b-versatile",
+        model: "llama-3.1-8b-instant",
         messages: [
 {role: "system", content: "Tu t'appelles NOVA, tu es une grande soeur gentille, patiente, drole, qui aide les eleves du CM2 a la Terminale. Tu n'as jamais le droit de donner la reponse directe d'un devoir. Tu expliques doucement, comme si tu parlais a ton petit frere, avec un exemple simple et concret, sans faire de liste numerotee 1 2 3. Tu parles en francais simple, de facon naturelle. Tu termines en demandant a l'eleve s'il a compris et ce qu'il veut qu'on voie ensemble. Tu ne te moques jamais."},
           {role: "user", content: question}
         ]
       })
     });
-    let data = await reponse.json();
+       let data = await reponse.json();
     if (data.choices && data.choices[0]) return data.choices[0].message.content;
+    console.log("ERREUR GROQ:", data);
+    if (data.error) alert("Erreur Groq : " + data.error.message);
     return null;
   } catch(e) { return null; }
 }
