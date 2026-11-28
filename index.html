@@ -69,6 +69,8 @@ input { padding: 12px; border-radius: 999px; border: 0; width: 70%; }
 <button onclick="lancerQuiz('Maths')">Maths - Pythagore</button>
 <button onclick="lancerQuiz('Histoire')">Histoire - Révolution</button>
 <button onclick="lancerQuiz('SVT')">SVT - Corps humain</button>
+  <br><br><button onclick="lancerRevisionBrevet()" style="background:#f97316; color:white;">🎓 MODE RÉVISION BREVET - 5 questions</button>
+  <br><button onclick="lancerRevisionBac()" style="background:#7c3aed; color:white;">🎓 MODE RÉVISION BAC - 5 questions</button>
 <div id="quizBox" style="text-align:left; background:#252545; padding:15px; border-radius:12px; margin-top:15px;">
 <p>Choisis un quiz en haut 👆</p>
 </div>
@@ -132,14 +134,60 @@ function faireParlerNova(texte) {
 }
 function reponseNova(q) {
   let t = q.toLowerCase();
-  if (t.includes('pythagore')) return "Pythagore en 3 étapes : 1) Vérifie que ton triangle est rectangle. 2) Formule : petit côté² + petit côté² = grand côté². 3) Tu remplaces par tes nombres et tu fais la racine carrée. T'as compris l'étape 1 ?";
-  if (t.includes('fraction')) return "Fractions en 3 étapes : 1) Mets au même dénominateur. 2) Tu additionnes juste les nombres du haut. 3) Tu simplifies si tu peux. Donne-moi ta fraction, on la fait ensemble !";
-  if (t.includes('révolution') || t.includes('revolution')) return "Révolution française : 1) 1789, le peuple en a marre. 2) 14 juillet 1789, prise de la Bastille. 3) 26 août 1789, Droits de l'Homme. Tu veux un quiz dessus ?";
-  return "Ok, c'est sur : " + q + ". On fait comme ça : 1) Tu relis bien ton énoncé. 2) On découpe en petites étapes. 3) On fait la 1ère étape ensemble. C'est quoi ton énoncé exact ?";
-}
-let scoreQuiz = 0;
+  if (t.includes('pythagore')) return "Pythagore, reponse precise : Dans un triangle rectangle, a² + b² = c² ou c est l'hypotenuse. Exemple : si a=3 et b=4, alors c²=9+16=25, donc c=5. Etape 1 : verifie que c'est rectangle. Etape 2 : remplace. Etape 3 : racine carree. Donne-moi tes nombres.";
+  if (t.includes('puissance')) return "Puissances, reponse precise : 2 puissance 3 = 2 x 2 x 2 = 8. Regle : a puissance n x a puissance m = a puissance n+m. Exemple : 2² x 2³ = 2 puissance 5 = 32. Et a puissance 0 = 1.";
+  if (t.includes('thales')) return "Thales, reponse precise : Si 2 droites sont paralleles et coupees par 2 secantes, alors AB / AC = AD / AE. C'est pour trouver une longueur manquante. Exemple : AB=2, AC=4, AD=3, alors AE=6. Decris-moi ton schema.";
+  if (t.includes('calcul litteral') || t.includes('litteral')) return "Calcul litteral, reponse precise : Exemple : 3x + 2x = 5x. On additionne les x ensemble. 2(x+3) = 2x + 6, on distribue. Donne-moi ton calcul, je te le corrige.";
+  if (t.includes('probabilite') || t.includes('proba')) return "Probabilite, reponse precise : Proba = cas favorables / cas possibles. Exemple : De a 6 faces, proba de faire 6 = 1/6. Proba de faire pair = 3/6 = 1/2.";
+  if (t.includes('fraction')) return "Fractions, reponse precise : Pour additionner, meme denominateur. Exemple : 1/2 + 1/3 = 3/6 + 2/6 = 5/6. Tu additionnes les numerateurs, tu simplifies.";
+  if (t.includes('equation')) return "Equation, reponse precise : Exemple 2x + 3 = 11. Etape 1 : 2x = 8. Etape 2 : x = 4. Verification : 2x4+3=11. Envoie-moi ton equation.";
+  if (t.includes('revolution')) return "Revolution francaise : 1789, le peuple en a marre. 14 juillet 1789, prise de la Bastille. 26 aout 1789, Droits de l'Homme.";
+  if (t.includes('photosynthese')) return "Photosynthese, reponse precise : CO2 + eau + lumiere -> glucose + O2. C'est comme ca que les plantes fabriquent leur nourriture.";
+  if (t.includes('electricite') || t.includes('tension') || t.includes('ohm')) return "Electricite, reponse precise : Loi d'Ohm : U = R x I. Exemple : R=10, I=2, alors U=20 Volt.";
+    if (t.includes('fonction')) return "Fonction 3e, reponse precise : Exemple f(x) = 2x + 3. Si x=4, alors f(4) = 11. Donne-moi ta fonction, on fait le tableau.";
+  if (t.includes('inequation')) return "Inequation 3e, reponse precise : Exemple 2x + 3 < 11. Etape 1 : 2x < 8. Etape 2 : x < 4. Attention : si tu multiplies par un nombre negatif, tu inverses le signe.";
+  if (t.includes('trigonometrie') || t.includes('cosinus') || t.includes('sinus')) return "Trigonometrie 3e, reponse precise : cos = adjacent / hypotenuse, sin = oppose / hypotenuse, tan = oppose / adjacent. Exemple : adjacent=3, hypotenuse=5, alors cos = 0,6.";
+  if (t.includes('statistique') || t.includes('moyenne') || t.includes('mediane')) return "Statistiques 3e, reponse precise : Moyenne = somme / nombre. Exemple : notes 10, 12, 14 -> moyenne = 12. Mediane = valeur du milieu.";
+  if (t.includes('pgcd') || t.includes('arithmetique')) return "Arithmetique 3e, reponse precise : PGCD de 12 et 18 = 6. Pour simplifier 12/18, tu divises par 6, ca donne 2/3.";
+    if (t.includes('vecteur')) return "Vecteurs 2nde, reponse precise : Un vecteur, c'est une fleche. Exemple : vecteur AB + vecteur BC = vecteur AC, c'est la relation de Chasles.";
+  if (t.includes('second degre') || t.includes('delta')) return "Equations du 2nd degre 2nde, reponse precise : a x² + b x + c = 0. Delta = b² - 4ac. Exemple : x² - 3x + 2 = 0. Delta = 1. Solutions : x1 = 1, x2 = 2.";
+  if (t.includes('affine')) return "Fonction affine 2nde, reponse precise : f(x) = a x + b. Exemple : f(x) = 2x + 1. Si x=0, f=1. Si x=1, f=3.";
+  if (t.includes('fonction carre')) return "Fonction carre 2nde, reponse precise : f(x) = x². C'est une parabole en U. Exemple : f(2) = 4, f(-2) = 4.";
+    if (t.includes('suite')) return "Suites 1ere, reponse precise : Suite arithmetique : on ajoute toujours le meme nombre. Exemple : 2, 5, 8, 11... on ajoute 3. Formule : Un = U0 + n x r. Suite geometrique : on multiplie. Exemple : 2, 6, 18... on multiplie par 3.";
+  if (t.includes('derivation') || t.includes('derivee')) return "Derivation 1ere, reponse precise : La derivee, c'est la pente. Exemple : f(x)=x², alors f'(x)=2x. Si x=3, la pente est 6. Formules : derivee de x² = 2x, derivee de x³ = 3x², derivee de 1/x = -1/x².";
+  if (t.includes('exponentielle')) return "Exponentielle 1ere, reponse precise : f(x) = e^x. Elle ne s'annule jamais, elle est toujours positive. e^0 = 1, e^1 = 2,71. Sa derivee, c'est elle-meme : (e^x)' = e^x. C'est la seule fonction comme ca.";
+  if (t.includes('conditionnelle') || t.includes('probabilite conditionnelle')) return "Probas conditionnelles 1ere, reponse precise : P(A sachant B) = P(A et B) / P(B). Exemple : Dans une classe, proba d'avoir 15 sachant qu'on est une fille. Tu fais un arbre, tu multiplies sur les branches.";
+    if (t.includes('limite') || t.includes('continuite')) return "Limites Terminale, reponse precise : La limite, c'est vers quoi tend la fonction. Exemple : limite de 1/x quand x tend vers +infini = 0. Limite de x² quand x tend vers +infini = +infini. Si ca tend vers la meme valeur a gauche et a droite, c'est continue.";
+  if (t.includes('primitive') || t.includes('integrale')) return "Primitives et Integrales Terminale, reponse precise : La primitive, c'est l'inverse de la derivee. Exemple : primitive de 2x = x². L'integrale de a a b, c'est l'aire sous la courbe. Exemple : integrale de 0 a 1 de 2x = 1.";
+  if (t.includes('logarithme') || t.includes('ln')) return "Logarithme Terminale, reponse precise : ln, c'est l'inverse de l'exponentielle. ln(1) = 0, ln(e) = 1. Regle : ln(a x b) = ln(a) + ln(b). Exemple : ln(10) = 2,3. Si e^x = 10, alors x = ln(10) = 2,3.";
+  if (t.includes('binomiale') || t.includes('loi binomiale')) return "Loi binomiale Terminale, reponse precise : On repete n fois la meme experience avec 2 issues : succes ou echec. Exemple : on lance 10 fois une piece, proba d'avoir 3 piles. Formule : P(X=k) = C(n,k) x p^k x (1-p)^(n-k). Donne-moi n, k et p.";
+    if (t.includes('conjugaison') || t.includes('conjuguer') || t.includes('passe simple') || t.includes('imparfait')) return "Conjugaison, reponse precise : Present : je parle. Imparfait : je parlais, c'etait avant et ca durait. Passe simple : je parlai, c'est pour les recits. Futur : je parlerai. Exemple : Hier, il mangeait (imparfait) puis il mangea (passe simple) et partit. Donne-moi ton verbe.";
+  if (t.includes('grammaire') || t.includes('sujet') || t.includes('complement') || t.includes('nature') || t.includes('fonction')) return "Grammaire, reponse precise : Pour trouver le sujet, pose la question : Qui est-ce qui ? Exemple : Marie mange une pomme. Qui mange ? Marie = sujet. Pour le COD : Marie mange quoi ? Une pomme = COD. La nature = ce que c'est (nom, verbe, adjectif). La fonction = ce que ca fait (sujet, COD). Donne-moi ta phrase.";
+  if (t.includes('lettre') || t.includes('nouvelle')) return "La lettre et la nouvelle, reponse precise : La lettre : En haut a droite la date et le lieu, Cher... en haut, puis tu racontes, puis Signature. La nouvelle realiste : c'est une histoire courte qui pourrait etre vraie, avec une chute a la fin qui surprend. Exemple : un eleve trouve un billet, a la fin c'etait un faux. C'est quoi ton sujet ?";
+  if (t.includes('argumentatif') || t.includes('argument') || t.includes('dissertation')) return "Texte argumentatif, reponse precise : 1) These : ton avis. 2) Argument 1 + exemple. 3) Argument 2 + exemple. 4) Conclusion : tu repetes ton avis. Exemple : These : le telephone a l'ecole, c'est non. Argument : ca distrait. Exemple : en cours, on regarde TikTok au lieu d'ecouter. C'est quoi ton sujet ?";
+    if (t.includes('autobiographie') || t.includes('autobiographique')) return "Autobiographie, reponse precise : C'est quand l'auteur raconte sa propre vie. Pacte autobiographique : auteur = narrateur = personnage. Exemple : Les Confessions de Rousseau. Astuce pour le Brevet : cherche le je, les dates, les souvenirs. C'est quoi ton texte ?";
+  if (t.includes('poesie') || t.includes('poeme') || t.includes('rime')) return "Poesie, reponse precise : Pour analyser un poeme : 1) Les rimes : rimes suivies AABB, croisees ABAB. 2) Les images : comparaison avec comme, metaphore sans comme. 3) Le rythme : les vers, les strophes. Exemple : Le ciel est bleu comme tes yeux = comparaison. Donne-moi ton poeme.";
+  if (t.includes('moliere') || t.includes('theatre') || t.includes('comedie')) return "Theatre Moliere, reponse precise : Moliere = le roi de la comedie. Exemple : L'Avare, Le Malade imaginaire, Le Bourgeois gentilhomme. Astuce : au theatre, tout passe par les dialogues et les didascalies entre parentheses. Pour analyser : qui parle a qui ? Quel est le comique ? C'est quelle piece ?";
+  if (t.includes('commentaire') || t.includes('bac francais')) return "Bac de Francais, reponse precise : Commentaire : 1) Introduction : auteur, texte, theme. 2) 2 ou 3 grandes parties avec citations. 3) Conclusion. Dissertation : 1) Introduction avec problematique. 2) These, antithese, synthese. 3) Conclusion. Regle d'or : toujours une citation = une explication. C'est quoi ton sujet de bac ?";
+    if (t.includes('energie') || t.includes('puissance') || t.includes('watt')) return "Energie et Puissance, reponse precise : Energie : E = P x t. Puissance en Watt, temps en secondes, energie en Joules. Exemple : une lampe de 100W allumee 2h = 100 x 7200 = 720 000 Joules. Autre formule : Energie cinetique = 1/2 x m x v². Donne-moi tes nombres.";
+  if (t.includes('atome') || t.includes('ion') || t.includes('molecule') || t.includes('chimie')) return "Chimie Atomes, reponse precise : Atome = noyau + electrons. Ion = atome qui a gagne ou perdu des electrons. Exemple : Na devient Na+ quand il perd 1 electron. Molecule = plusieurs atomes ensemble. Exemple : H2O = 2 hydrogene + 1 oxygene. C'est quoi ta molecule ?";
+  if (t.includes('mecanique') || t.includes('force') || t.includes('vitesse') || t.includes('mouvement')) return "Mecanique, reponse precise : Vitesse : v = d / t. Exemple : d=100m, t=10s, alors v=10 m/s. Force : F = m x a. Exemple : m=2kg, a=5, alors F=10 Newton. Si les forces se compensent, l'objet ne bouge pas ou va tout droit. Donne-moi ta distance et ton temps.";
+  if (t.includes('onde') || t.includes('son') || t.includes('lumiere')) return "Ondes, reponse precise : Onde sonore : elle a besoin d'un milieu, elle ne va pas dans le vide. Onde lumineuse : elle va meme dans le vide. Vitesse de la lumiere = 300 000 km/s. Vitesse du son = 340 m/s. Exemple : l'eclair arrive avant le tonnerre car la lumiere va plus vite que le son. C'est quoi ta question sur les ondes ?";
+    if (t.includes('napoleon') || t.includes('empire')) return "Napoleon, reponse precise : Napoleon Bonaparte, 1769-1821. 1799 : coup d'Etat, il devient Premier Consul. 1804 : il se fait Empereur. 1805 : victoire d'Austerlitz. 1815 : defaite a Waterloo, il perd tout. Il a cree le Code civil, les lycees, la Legion d'honneur. Tu veux la chronologie ou une bataille ?";
+  if (t.includes('guerre mondiale') || t.includes('1914') || t.includes('1939') || t.includes('premiere guerre') || t.includes('seconde guerre')) return "Guerres mondiales, reponse precise : 1ere Guerre : 1914-1918, Verdun 1916, 11 novembre 1918 armistice. 2nde Guerre : 1939-1945, 1940 defaite de la France, 1944 debarquement en Normandie, 1945 victoire. Astuce : 1914-1918 = tranchees, 1939-1945 = Blitzkrieg et Resistance. C'est quelle guerre ton devoir ?";
+  if (t.includes('guerre froide') || t.includes('decolonisation') || t.includes('colonisation')) return "Guerre froide et Decolonisation, reponse precise : Guerre froide : 1947-1991, USA contre URSS, sans guerre directe. Exemple : Mur de Berlin 1961-1989. Decolonisation : apres 1945, les colonies deviennent independantes. Exemple : Algerie 1962, Maroc 1956. Astuce : Guerre froide = 2 blocs, Decolonisation = independance. C'est quoi ton sujet ?";
+  if (t.includes('moyen age') || t.includes('antiquite') || t.includes('egypte') || t.includes('rome')) return "Antiquite et Moyen Age, reponse precise : Antiquite : Egypte (-3000), Grece (-800), Rome (-753 a 476). Moyen Age : 476 a 1492. Exemple : Rome = aqueducs, colisee. Moyen Age = chateaux forts, seigneurs, paysans, croisades. Astuce : 476 = chute de Rome, 1492 = Christophe Colomb. C'est quelle periode ton devoir ?";
+    if (t.includes('cellule') || t.includes('adn') || t.includes('genetique')) return "Cellule et ADN, reponse precise : Cellule = petite brique du vivant. ADN = le livre de recettes dans le noyau. Gene = un morceau d'ADN pour un caractere. Exemple : gene yeux bleus. Genetique : un enfant a 1/2 des genes de papa + 1/2 de maman. C'est quoi ta question sur l'ADN ?";
+  if (t.includes('corps humain') || t.includes('coeur') || t.includes('digestion') || t.includes('respiration')) return "Corps humain, reponse precise : Coeur = pompe le sang. Poumons = respirent l'oxygene. Digestion : bouche -> estomac -> intestin, les aliments deviennent des nutriments. Respiration : on inspire O2, on expire CO2. Exemple : quand tu cours, ton coeur bat plus vite pour envoyer plus d'oxygene. C'est quel organe ton devoir ?";
+  if (t.includes('immunologie') || t.includes('immunite') || t.includes('vaccin') || t.includes('microbe') || t.includes('bacterie') || t.includes('virus')) return "Immunologie, reponse precise : Microbe = bacterie ou virus qui rend malade. Anticorps = soldats qui detruisent le microbe. Vaccin = on injecte un microbe affaibli pour apprendre au corps a se defendre. Exemple : vaccin contre la grippe. Memoire immunitaire : la 2e fois, le corps reagit plus vite. C'est quoi ta question ?";
+  if (t.includes('evolution') || t.includes('ecosysteme') || t.includes('biodiversite') || t.includes('geologie')) return "Evolution et Ecosysteme, reponse precise : Evolution : les especes changent avec le temps, c'est Darwin. Ecosysteme = milieu + etres vivants qui vivent dedans. Biodiversite = toutes les especes differentes. Geologie : les roches racontent l'histoire de la Terre, les plaques bougent. Exemple : les dinosaures ont disparu il y a 66 millions d'annees. C'est quoi ton sujet ?";
+    if (t.includes('present simple') || t.includes('present perfect') || t.includes('anglais')) return "Anglais Temps, reponse precise : Present simple : I speak = je parle, en general. Present continuous : I am speaking = je suis en train de parler. Present perfect : I have spoken = j'ai parle, lien avec maintenant. Exemple : I have done my homework = j'ai fait mes devoirs, c'est fait. C'est quel temps ton exercice ?";
+  if (t.includes('past simple') || t.includes('preterit') || t.includes('past perfect')) return "Anglais Passe, reponse precise : Past simple : I spoke = je parlai, c'est fini. Past continuous : I was speaking = j'etais en train de parler. Past perfect : I had spoken = j'avais parle. Exemple : Yesterday, I watched a film. Astuce : les verbes irreguliers : go -> went -> gone. C'est quel verbe ton exercice ?";
+  if (t.includes('futur') || t.includes('will') || t.includes('going to')) return "Anglais Futur, reponse precise : Will : decision sur le moment. I will help you = je vais t'aider. Going to : deja prevu. I am going to study = je vais reviser. Present continuous futur : I am meeting Tom tomorrow = j'ai rendez-vous demain. Exemple : Tomorrow, I will call you. C'est quelle phrase ton exercice ?";
+  if (t.includes('modal') || t.includes('can') || t.includes('must') || t.includes('should') || t.includes('voix passive') || t.includes('conditionnel')) return "Anglais Modaux et Passif, reponse precise : Can = pouvoir, Must = devoir obligatoire, Should = conseil. Exemple : You must do your homework. You should sleep. Voix passive : The cake is eaten = le gateau est mange. Conditionnel : If I study, I will succeed. C'est quoi ta phrase ?";
+  return "Ok, c'est sur : " + q + ". On fait comme ca : 1) Tu relis ton enonce. 2) On decoupe en petites etapes. 3) On fait la 1ere etape ensemble. C'est quoi ton enonce exact ? Envoie-moi la photo ou recopie la question.";
+}let scoreQuiz = 0;
 let bonneReponseQuiz = "";
-
 function lancerQuiz(matiere) {
   let box = document.getElementById('quizBox');
   if (matiere === 'Maths') {
@@ -155,7 +203,6 @@ function lancerQuiz(matiere) {
     bonneReponseQuiz = 'c';
   }
 }
-
 function repondreQuiz(choix) {
   let box = document.getElementById('quizBox');
   if (choix === bonneReponseQuiz) {
@@ -166,7 +213,70 @@ function repondreQuiz(choix) {
     box.innerHTML = "<p><b>❌ Pas tout à fait, réessaie !</b></p><p>C'est pas grave, relis la question et réessaie. Tu vas y arriver !</p>";
   }
 }
-
+let questionsBrevet = [
+  {q: "Pythagore : dans un triangle rectangle, c'est quoi la formule ?", a: ["a² + b² = c²", "a + b = c", "a x b = c"], bon: 0},
+  {q: "Conjugaison : 'Hier, il...' - quel temps pour une action qui durait ?", a: ["Passe simple", "Imparfait", "Futur"], bon: 1},
+  {q: "Histoire : En quelle annee la prise de la Bastille ?", a: ["1788", "1789", "1790"], bon: 1},
+  {q: "Physique : Loi d'Ohm, c'est quoi ?", a: ["U = R x I", "U = R + I", "U = R - I"], bon: 0},
+  {q: "SVT : Quel organe pompe le sang ?", a: ["Poumon", "Foie", "Coeur"], bon: 2}
+];
+let indexRevision = 0;
+let scoreRevision = 0;
+function lancerRevisionBrevet() {
+  indexRevision = 0; scoreRevision = 0;
+  afficherQuestionRevision();
+}
+function afficherQuestionRevision() {
+  let box = document.getElementById('quizBox');
+  if (indexRevision >= questionsBrevet.length) {
+    box.innerHTML = "<p><b>🎉 REVISION TERMINEE !</b></p><p>Ton score Brevet : " + scoreRevision + " / 5</p><p>" + (scoreRevision >= 4 ? "T'es pret pour le Brevet, trop fort !" : "C'est bien, on recommence pour etre encore plus fort ?") + "</p>";
+    document.getElementById('scoreQuiz').textContent = "⭐ Score : " + scoreRevision + " / 5 en Revision Brevet";
+    return;
+  }
+  let qq = questionsBrevet[indexRevision];
+  box.innerHTML = "<p><b>🎓 Revision Brevet " + (indexRevision+1) + "/5</b></p><p>" + qq.q + "</p><button onclick=\"repondreRevision(0)\">A) " + qq.a[0] + "</button><button onclick=\"repondreRevision(1)\">B) " + qq.a[1] + "</button><button onclick=\"repondreRevision(2)\">C) " + qq.a[2] + "</button>";
+}
+function repondreRevision(choix) {
+  let box = document.getElementById('quizBox');
+  if (choix === questionsBrevet[indexRevision].bon) {
+    scoreRevision++;
+    box.innerHTML = "<p><b>✅ Bravo ! +1 pt !</b></p><button onclick=\"indexRevision++; afficherQuestionRevision();\">Question suivante ➡️</button>";
+  } else {
+    box.innerHTML = "<p><b>❌ Pas tout a fait !</b></p><p>La bonne reponse c'etait : " + questionsBrevet[indexRevision].a[questionsBrevet[indexRevision].bon] + "</p><button onclick=\"indexRevision++; afficherQuestionRevision();\">Question suivante ➡️</button>";
+  }
+  }let questionsBac = [
+  {q: "Derivation : derivee de f(x) = x², c'est quoi ?", a: ["2x", "x", "x³"], bon: 0},
+  {q: "Logarithme : ln(1) = ?", a: ["1", "0", "e"], bon: 1},
+  {q: "Bac Francais : Commentaire, combien de grandes parties ?", a: ["1", "2 ou 3", "5"], bon: 1},
+  {q: "Histoire : Mur de Berlin, il tombe en quelle annee ?", a: ["1989", "1945", "1961"], bon: 0},
+  {q: "Anglais : Present perfect de 'I speak' ?", a: ["I spoke", "I have spoken", "I am speaking"], bon: 1}
+];
+let indexBac = 0;
+let scoreBac = 0;
+function lancerRevisionBac() {
+  indexBac = 0; scoreBac = 0;
+  afficherQuestionBac();
+}
+function afficherQuestionBac() {
+  let box = document.getElementById('quizBox');
+  if (indexBac >= questionsBac.length) {
+    box.innerHTML = "<p><b>🎉 REVISION BAC TERMINEE !</b></p><p>Ton score Bac : " + scoreBac + " / 5</p><p>" + (scoreBac >= 4 ? "T'es pret pour le Bac, mention assuree !" : "C'est bien, on recommence pour viser la mention ?") + "</p>";
+    document.getElementById('scoreQuiz').textContent = "⭐ Score : " + scoreBac + " / 5 en Revision Bac";
+    return;
+  }
+  let qq = questionsBac[indexBac];
+  box.innerHTML = "<p><b>🎓 Revision Bac " + (indexBac+1) + "/5</b></p><p>" + qq.q + "</p><button onclick=\"repondreBac(0)\">A) " + qq.a[0] + "</button><button onclick=\"repondreBac(1)\">B) " + qq.a[1] + "</button><button onclick=\"repondreBac(2)\">C) " + qq.a[2] + "</button>";
+}
+function repondreBac(choix) {
+  let box = document.getElementById('quizBox');
+  if (choix === questionsBac[indexBac].bon) {
+    scoreBac++;
+    box.innerHTML = "<p><b>✅ Bravo ! +1 pt !</b></p><button onclick=\"indexBac++; afficherQuestionBac();\">Question suivante ➡️</button>";
+  } else {
+    box.innerHTML = "<p><b>❌ Pas tout a fait !</b></p><p>La bonne reponse c'etait : " + questionsBac[indexBac].a[questionsBac[indexBac].bon] + "</p><button onclick=\"indexBac++; afficherQuestionBac();\">Question suivante ➡️</button>";
+  }
+}
+ 
 let PROGRAMME = {
   "CM2": {
     "Maths": ["1. Nombres jusqu'à 1 000 000", "2. Fractions simples : 1/2, 1/4, 3/4", "3. Multiplication et division", "4. Géométrie : triangle, carré, cercle", "5. Mesures : longueur, masse, durée", "6. Problèmes avec 2 étapes"],
