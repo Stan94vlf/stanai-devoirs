@@ -34,7 +34,17 @@ input { padding: 12px; border-radius: 999px; border: 0; width: 70%; }
 <button onclick="envoyerExemple('Explique-moi les fractions')">Fractions</button>
 <button onclick="envoyerExemple('Explique-moi la Révolution française')">Révolution</button>
 </div>
-<script>
+<div class="card">
+<h2>🎯 Quiz avec NOVA</h2>
+<p>Choisis ta matière et lance ton quiz !</p>
+<button onclick="lancerQuiz('Maths')">Maths - Pythagore</button>
+<button onclick="lancerQuiz('Histoire')">Histoire - Révolution</button>
+<button onclick="lancerQuiz('SVT')">SVT - Corps humain</button>
+<div id="quizBox" style="text-align:left; background:#252545; padding:15px; border-radius:12px; margin-top:15px;">
+<p>Choisis un quiz en haut 👆</p>
+</div>
+<p id="scoreQuiz">⭐ Score : 0 pts</p>
+</div><script>
 function loginGoogle() {
   let email = prompt("Entre ton adresse Gmail :");
   if (email && email.includes('@')) {
