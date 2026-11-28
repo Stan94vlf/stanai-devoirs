@@ -38,6 +38,32 @@ input { padding: 12px; border-radius: 999px; border: 0; width: 70%; }
 <button onclick="envoyerExemple('Explique-moi la Révolution française')">Révolution</button>
 </div>
 <div class="card">
+<h2>📚 Programme de CM2 à Terminale</h2>
+<p>Choisis ton niveau et ta matière, NOVA te montre tout le programme !</p>
+<select id="niveauChoisi" style="padding:12px; border-radius:999px; border:0; margin:5px;">
+<option value="CM2">CM2</option>
+<option value="6e">6e</option>
+<option value="5e">5e</option>
+<option value="4e">4e</option>
+<option value="3e">3e</option>
+<option value="2nde">2nde</option>
+<option value="1ere">1ère</option>
+<option value="Terminale">Terminale</option>
+</select>
+<select id="matiereChoisie" style="padding:12px; border-radius:999px; border:0; margin:5px;">
+<option value="Maths">Maths</option>
+<option value="Francais">Français</option>
+<option value="Histoire">Histoire-Géo</option>
+<option value="SVT">SVT</option>
+<option value="Physique">Physique-Chimie</option>
+<option value="Anglais">Anglais</option>
+</select>
+<br><br>
+<button onclick="afficherProgramme()">Voir mon programme 📚</button>
+<div id="programmeBox" style="text-align:left; background:#252545; padding:15px; border-radius:12px; margin-top:15px;">
+<p>Choisis ton niveau + ta matière et clique sur Voir 👆</p>
+</div>
+</div><div class="card">
 <h2>🎯 Quiz avec NOVA</h2>
 <p>Choisis ta matière et lance ton quiz !</p>
 <button onclick="lancerQuiz('Maths')">Maths - Pythagore</button>
@@ -84,6 +110,25 @@ function ajouterMessage(texte) {
   let p = document.createElement('p');
   p.textContent = texte;
   chat.appendChild(p);
+  // Si c'est NOVA qui parle, elle le dit avec sa voix
+  if (texte.startsWith("NOVA")) {
+    faireParlerNova(texte.replace("NOVA : ", ""));
+  }
+}
+
+function faireParlerNova(texte) {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  let voix = new SpeechSynthesisUtterance(texte);
+  voix.lang = "fr-FR";
+  voix.rate = 0.9; // Elle parle doucement, pas trop vite
+  voix.pitch = 1; // Voix normale
+  // On cherche une voix française
+  let voixFrancaises = speechSynthesis.getVoices().filter(v => v.lang.startsWith('fr'));
+  if (voixFrancaises.length > 0) {
+    voix.voice = voixFrancaises[0];
+  }
+  speechSynthesis.speak(voix);
 }
 function reponseNova(q) {
   let t = q.toLowerCase();
@@ -122,7 +167,90 @@ function repondreQuiz(choix) {
   }
 }
 
-function envoyerPhoto(event) {
+let PROGRAMME = {
+  "CM2": {
+    "Maths": ["1. Nombres jusqu'à 1 000 000", "2. Fractions simples : 1/2, 1/4, 3/4", "3. Multiplication et division", "4. Géométrie : triangle, carré, cercle", "5. Mesures : longueur, masse, durée", "6. Problèmes avec 2 étapes"],
+    "Francais": ["1. Conjugaison : présent, imparfait, futur", "2. Grammaire : sujet, verbe, complément", "3. Orthographe : accord, homophones", "4. Rédaction : raconter une histoire", "5. Lecture : comprendre un texte"],
+    "Histoire": ["1. La Révolution française", "2. Napoléon", "3. La France au 19e siècle"],
+    "SVT": ["1. Le corps humain", "2. Les êtres vivants et leur milieu", "3. L'eau et l'air"],
+    "Physique": ["1. L'électricité simple", "2. La lumière et les ombres"],
+    "Anglais": ["1. Se présenter : Hello, My name is...", "2. Les couleurs, les nombres", "3. La famille, les animaux"]
+  },
+  "6e": {
+    "Maths": ["1. Nombres entiers et décimaux", "2. Fractions", "3. Proportionnalité", "4. Géométrie : droites, angles, cercles", "5. Périmètre et aire"],
+    "Francais": ["1. Le récit", "2. Conjugaison : présent, imparfait, passé simple", "3. Grammaire : classes de mots", "4. Orthographe : accord du participe"],
+    "Histoire": ["1. L'Antiquité : Égypte, Grèce, Rome", "2. Les débuts de l'humanité"],
+    "SVT": ["1. Le vivant, la cellule", "2. Environnement et biodiversité"],
+    "Physique": ["1. Matière et mélanges", "2. Mouvement et vitesse"],
+    "Anglais": ["1. Present simple", "2. Be et Have", "3. Le vocabulaire de l'école"]
+  },
+  "5e": {
+    "Maths": ["1. Enchaînement d'opérations", "2. Fractions et nombres relatifs", "3. Symétrie centrale", "4. Triangles et parallélogrammes", "5. Proportionnalité et pourcentages"],
+    "Francais": ["1. Le voyage et l'aventure", "2. Conjugaison : passé simple, plus-que-parfait", "3. Le discours rapporté"],
+    "Histoire": ["1. Le Moyen Âge", "2. Les Grandes Découvertes"],
+    "SVT": ["1. Respiration et circulation", "2. Digestion et alimentation"],
+    "Physique": ["1. L'eau et les états", "2. Électricité : circuit, tension"],
+    "Anglais": ["1. Past simple", "2. Present continuous", "3. Comparatifs"]
+  },
+  "4e": {
+    "Maths": ["1. Puissances", "2. Théorème de Pythagore", "3. Thalès", "4. Calcul littéral", "5. Probabilités"],
+    "Francais": ["1. La lettre", "2. La nouvelle réaliste", "3. Le discours argumentatif"],
+    "Histoire": ["1. La Révolution française", "2. L'industrialisation"],
+    "SVT": ["1. Reproduction", "2. Génétique", "3. Écosystèmes"],
+    "Physique": ["1. Tension et intensité : U = R x I", "2. Lumière et optique"],
+    "Anglais": ["1. Present perfect", "2. Les modaux : can, must, should", "3. Le futur"]
+  },
+  "3e": {
+    "Maths": ["1. Fonctions", "2. Équations et inéquations", "3. Trigonométrie", "4. Statistiques", "5. Arithmétique : PGCD"],
+    "Francais": ["1. L'autobiographie", "2. La poésie engagée", "3. Le théâtre : Molière"],
+    "Histoire": ["1. 1ère et 2nde Guerre mondiale", "2. La Guerre froide"],
+    "SVT": ["1. Immunologie", "2. Évolution", "3. Responsabilité humaine"],
+    "Physique": ["1. Énergie et puissance", "2. Chimie : atomes, ions"],
+    "Anglais": ["1. Past perfect", "2. Voix passive", "3. Conditionnels"]
+  },
+  "2nde": {
+    "Maths": ["1. Fonctions : affine, carré, inverse", "2. Vecteurs", "3. Équations du 2nd degré", "4. Probabilités et statistiques"],
+    "Francais": ["1. Le roman", "2. Le théâtre : Corneille, Racine", "3. La poésie"],
+    "Histoire": ["1. La Révolution et l'Empire", "2. La colonisation"],
+    "SVT": ["1. La cellule et l'ADN", "2. Biodiversité et évolution"],
+    "Physique": ["1. Mécanique : forces, mouvement", "2. Ondes et signaux"],
+    "Anglais": ["1. Tous les temps", "2. Discours indirect", "3. Le monde du travail"]
+  },
+  "1ere": {
+    "Maths": ["1. Suites", "2. Dérivation", "3. Fonctions exponentielle", "4. Probabilités conditionnelles"],
+    "Francais": ["1. Le roman du 19e siècle", "2. Le théâtre : Molière, Marivaux", "3. Bac de français : dissertation, commentaire"],
+    "Histoire": ["1. La Révolution et la République", "2. La 1ère Guerre mondiale"],
+    "SVT": ["1. Génétique et évolution", "2. Le système nerveux"],
+    "Physique": ["1. Énergie mécanique", "2. Ondes"],
+    "Anglais": ["1. Grammaire avancée", "2. Compréhension et expression"]
+  },
+  "Terminale": {
+    "Maths": ["1. Limites et continuité", "2. Primitives et intégrales", "3. Logarithme népérien", "4. Probabilités : loi binomiale"],
+    "Francais": ["1. Bac : dissertation et commentaire", "2. La littérature d'idées"],
+    "Histoire": ["1. La 2nde Guerre mondiale", "2. La Guerre froide et décolonisation"],
+    "SVT": ["1. Génétique et évolution", "2. Le système immunitaire", "3. La géologie"],
+    "Physique": ["1. Mécanique quantique (base)", "2. Énergie et ondes"],
+    "Anglais": ["1. Bac : compréhension orale et écrite", "2. Expression écrite : essai"]
+  }
+};
+
+function afficherProgramme() {
+  let niveau = document.getElementById('niveauChoisi').value;
+  let matiere = document.getElementById('matiereChoisie').value;
+  let liste = PROGRAMME[niveau][matiere];
+  let html = "<p><b>Programme " + niveau + " - " + matiere + "</b></p>";
+  for (let i = 0; i < liste.length; i++) {
+    html += "<p>📖 " + liste[i] + " <button onclick=\"demanderExplication('" + liste[i].replace(/'/g, "") + "')\">Explique-moi</button></p>";
+  }
+  document.getElementById('programmeBox').innerHTML = html;
+  faireParlerNova("Voilà ton programme de " + niveau + " en " + matiere + ". Choisis un chapitre, je t'explique.");
+}
+
+function demanderExplication(chapitre) {
+  document.getElementById('question').value = "Explique-moi " + chapitre;
+  envoyer();
+  document.getElementById('question').scrollIntoView();
+}function envoyerPhoto(event) {
   let fichier = event.target.files[0];
   if (!fichier) return;
   let lecteur = new FileReader();
