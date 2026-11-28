@@ -28,7 +28,10 @@ input { padding: 12px; border-radius: 999px; border: 0; width: 70%; }
 </div>
 <br>
 <input id="question" placeholder="Ex : Explique-moi Pythagore">
-<button onclick="envoyer()">Envoyer</button>
+<button onclick="envoyer()">Envoyer</button><br><br>
+<p>📸 Envoie une photo de ton devoir :</p>
+<input type="file" id="photoInput" accept="image/*" onchange="envoyerPhoto(event)" style="background:white; color:black; padding:10px; border-radius:10px; width:90%;">
+<div id="photoZone"></div>
 <br><br>
 <button onclick="envoyerExemple('Explique-moi Pythagore')">Pythagore</button>
 <button onclick="envoyerExemple('Explique-moi les fractions')">Fractions</button>
@@ -89,6 +92,46 @@ function reponseNova(q) {
   if (t.includes('révolution') || t.includes('revolution')) return "Révolution française : 1) 1789, le peuple en a marre. 2) 14 juillet 1789, prise de la Bastille. 3) 26 août 1789, Droits de l'Homme. Tu veux un quiz dessus ?";
   return "Ok, c'est sur : " + q + ". On fait comme ça : 1) Tu relis bien ton énoncé. 2) On découpe en petites étapes. 3) On fait la 1ère étape ensemble. C'est quoi ton énoncé exact ?";
 }
-</script>
+let scoreQuiz = 0;
+let bonneReponseQuiz = "";
+
+function lancerQuiz(matiere) {
+  let box = document.getElementById('quizBox');
+  if (matiere === 'Maths') {
+    box.innerHTML = "<p><b>Maths - Pythagore</b></p><p>Dans un triangle rectangle, quelle est la formule ?</p><button onclick=\"repondreQuiz('a')\">A) a² + b² = c²</button><button onclick=\"repondreQuiz('b')\">B) a + b = c</button><button onclick=\"repondreQuiz('c')\">C) a x b = c</button>";
+    bonneReponseQuiz = 'a';
+  }
+  if (matiere === 'Histoire') {
+    box.innerHTML = "<p><b>Histoire - Révolution</b></p><p>En quelle année la prise de la Bastille ?</p><button onclick=\"repondreQuiz('a')\">A) 1788</button><button onclick=\"repondreQuiz('b')\">B) 1789</button><button onclick=\"repondreQuiz('c')\">C) 1790</button>";
+    bonneReponseQuiz = 'b';
+  }
+  if (matiere === 'SVT') {
+    box.innerHTML = "<p><b>SVT - Corps humain</b></p><p>Quel organe pompe le sang ?</p><button onclick=\"repondreQuiz('a')\">A) Poumon</button><button onclick=\"repondreQuiz('b')\">B) Foie</button><button onclick=\"repondreQuiz('c')\">C) Coeur</button>";
+    bonneReponseQuiz = 'c';
+  }
+}
+
+function repondreQuiz(choix) {
+  let box = document.getElementById('quizBox');
+  if (choix === bonneReponseQuiz) {
+    scoreQuiz = scoreQuiz + 10;
+    document.getElementById('scoreQuiz').textContent = "⭐ Score : " + scoreQuiz + " pts";
+    box.innerHTML = "<p><b>✅ Bravo ! +10 pts !</b></p><p>Tu as la bonne réponse, t'es trop fort ! Choisis un autre quiz en haut.</p>";
+  } else {
+    box.innerHTML = "<p><b>❌ Pas tout à fait, réessaie !</b></p><p>C'est pas grave, relis la question et réessaie. Tu vas y arriver !</p>";
+  }
+}
+
+function envoyerPhoto(event) {
+  let fichier = event.target.files[0];
+  if (!fichier) return;
+  let lecteur = new FileReader();
+  lecteur.onload = function(e) {
+    let zone = document.getElementById('photoZone');
+    zone.innerHTML = "<p><b>Toi :</b> a envoyé une photo 📸</p><img src='" + e.target.result + "' style='max-width:100%; border-radius:12px;'>";
+    ajouterMessage("NOVA : J'ai bien reçu ta photo ! 📸 C'est super ! C'est quoi la question exacte sur la photo ? Recopie-moi juste la 1ère question et je t'explique étape par étape, doucement.");
+  };
+  lecteur.readAsDataURL(fichier);
+}</script>
 </body>
 </html>
