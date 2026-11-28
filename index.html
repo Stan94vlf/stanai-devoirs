@@ -280,7 +280,7 @@ function repondreRevision(choix) {
     box.innerHTML = "<p><b>✅ Bravo ! +1 pt !</b></p><button onclick=\"indexRevision++; afficherQuestionRevision();\">Question suivante ➡️</button>";
   } else {
     box.innerHTML = "<p><b>❌ Pas tout a fait !</b></p><p>La bonne reponse c'etait : " + questionsBrevet[indexRevision].a[questionsBrevet[indexRevision].bon] + "</p><button onclick=\"indexRevision++; afficherQuestionRevision();\">Question suivante ➡️</button>";
-  }
+  
   }let questionsBac = [
   {q: "Derivation : derivee de f(x) = x², c'est quoi ?", a: ["2x", "x", "x³"], bon: 0},
   {q: "Logarithme : ln(1) = ?", a: ["1", "0", "e"], bon: 1},
@@ -397,16 +397,42 @@ function demanderExplication(chapitre) {
   document.getElementById('question').value = "Explique-moi " + chapitre;
   envoyer();
   document.getElementById('question').scrollIntoView();
-}function envoyerPhoto(event) {
+}async function envoyerPhoto(event) {
   let fichier = event.target.files[0];
   if (!fichier) return;
   let lecteur = new FileReader();
-  lecteur.onload = function(e) {
+  lecteur.onload = async function(e) {
     let zone = document.getElementById('photoZone');
-    zone.innerHTML = "<p><b>Toi :</b> a envoyé une photo 📸</p><img src='" + e.target.result + "' style='max-width:100%; border-radius:12px;'>";
-    ajouterMessage("NOVA : J'ai bien reçu ta photo ! 📸 C'est super ! C'est quoi la question exacte sur la photo ? Recopie-moi juste la 1ère question et je t'explique étape par étape, doucement.");
+    zone.innerHTML = "<p><b>Toi :</b> a envoyé une photo 📸</p><img src='" + e.target.result + "' style='max-width:100%; border-radius:12px;'><p><b>NOVA :</b> Je lis ta photo... 👀</p>";
+    let cle = localStorage.getItem('nova_groq_key');
+    if (!cle) {
+      ajouterMessage("NOVA : J'ai bien reçu ta photo ! 📸 C'est super ! Mets ta clé IA avec le bouton vert en haut, et la prochaine fois je pourrai lire ta photo toute seule. En attendant, c'est quoi la 1ère question sur la photo ?");
+      return;
+    }
+    try {
+      let reponse = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+        method: "POST",
+        headers: { "Authorization": "Bearer " + cle, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: "meta-llama/llama-4-scout-17b-16e-instruct",
+          messages: [
+            {role: "system", content: "Tu t'appelles NOVA, grande soeur gentille qui aide les eleves du CM2 a la Terminale. Tu regardes la photo d'un devoir. Tu ne donnes JAMAIS la reponse directe. Tu dis ce que tu vois sur la photo, tu recopies la 1ere question, et tu expliques la 1ere etape doucement avec un exemple simple, sans liste numerotee. Tu parles en francais simple et naturel. Tu termines en demandant si l'eleve a compris."},
+            {role: "user", content: [{type: "text", text: "Lis ce devoir sur la photo et aide-moi pour la 1ere question, sans donner la reponse directe."}, {type: "image_url", image_url: {url: e.target.result}}]}
+          ]
+        })
+      });
+      let data = await reponse.json();
+      if (data.choices && data.choices[0]) {
+        ajouterMessage("NOVA : " + data.choices[0].message.content);
+      } else {
+        ajouterMessage("NOVA : J'ai bien reçu ta photo ! 📸 Je n'arrive pas à la lire pour l'instant, recopie-moi juste la 1ère question et je t'explique.");
+      }
+    } catch(err) {
+      ajouterMessage("NOVA : J'ai bien reçu ta photo ! 📸 Je n'arrive pas à la lire pour l'instant, recopie-moi juste la 1ère question et je t'explique.");
+    }
   };
   lecteur.readAsDataURL(fichier);
+}
 }</script>
 </body>
 </html>
