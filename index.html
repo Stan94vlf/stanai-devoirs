@@ -16,6 +16,7 @@ input { padding: 12px; border-radius: 999px; border: 0; width: 70%; }
 .examen { background: #ff0000; color: white; }
 .planning { background: #252545; padding: 15px; border-radius: 12px; text-align: left; }
 .jour { background: #1a1a2e; border-left: 5px solid #f97316; padding: 10px; margin: 8px 0; border-radius: 8px; }
+.noteLigne { background: #252545; padding: 10px; border-radius: 10px; margin: 5px 0; }
 </style>
 </head>
 <body>
@@ -68,9 +69,42 @@ input { padding: 12px; border-radius: 999px; border: 0; width: 70%; }
 <button onclick="envoyerExemple('Explique-moi la Révolution française')">Révolution</button>
 </div>
 
+<div class="card" style="border: 3px solid #10b981;">
+<h2>🧮 Calculatrice de moyenne - NOUVEAU !</h2>
+<p>Mets tes notes, NOVA te dit ta moyenne et ce qu'il te faut pour avoir 15 !</p>
+<div id="notesBox">
+<div class="noteLigne">
+<input class="matiereNote" placeholder="Matière, ex : Maths" style="width:35%;">
+<input class="valeurNote" type="number" placeholder="Note /20" style="width:25%;">
+<input class="coefNote" type="number" placeholder="Coef" value="1" style="width:20%;">
+</div>
+<div class="noteLigne">
+<input class="matiereNote" placeholder="Matière, ex : Français" style="width:35%;">
+<input class="valeurNote" type="number" placeholder="Note /20" style="width:25%;">
+<input class="coefNote" type="number" placeholder="Coef" value="1" style="width:20%;">
+</div>
+<div class="noteLigne">
+<input class="matiereNote" placeholder="Matière, ex : Histoire" style="width:35%;">
+<input class="valeurNote" type="number" placeholder="Note /20" style="width:25%;">
+<input class="coefNote" type="number" placeholder="Coef" value="1" style="width:20%;">
+</div>
+</div>
+<button onclick="ajouterLigneNote()">+ Ajouter une matière</button>
+<button onclick="calculerMoyenne()" style="background:#10b981; color:white;">Calculer ma moyenne 🧮</button>
+<br><br>
+<p>Je veux avoir comme moyenne :</p>
+<select id="objectifMoyenne" style="padding:12px; border-radius:999px; border:0;">
+<option value="10">10 - Juste la moyenne</option><option value="12">12 - Bien</option><option value="14">14 - Très bien</option><option value="15" selected>15 - Excellent</option><option value="18">18 - Boss 👑</option>
+</select>
+<div id="resultatMoyenne" style="text-align:left; background:#252545; padding:15px; border-radius:12px; margin-top:15px;">
+<p>Mets tes notes et clique sur Calculer 👆</p>
+<p>Exemple : Maths 12 coef 3, Français 15 coef 2, Histoire 10 coef 1</p>
+</div>
+</div>
+
 <div class="card">
-<h2>📅 Planning de révisions - N°15</h2>
-<p>T'as le Brevet ou le Bac dans combien de jours ? NOVA te fait ton programme jour par jour !</p>
+<h2>📅 Planning de révisions</h2>
+<p>T'as le Brevet ou le Bac dans combien de jours ?</p>
 <input id="joursInput" type="number" placeholder="Ex : 10" style="width:120px;">
 <select id="examenChoisi" style="padding:12px; border-radius:999px; border:0;">
 <option value="Brevet">Brevet</option><option value="Bac">Bac</option>
@@ -82,38 +116,34 @@ input { padding: 12px; border-radius: 999px; border: 0; width: 70%; }
 </div>
 
 <div class="card">
-<h2>📸 Photo -> Exercice question par question - N°21</h2>
-<p>Tu prends en photo ton devoir, NOVA te le découpe : 1 question à la fois, sans te donner la réponse.</p>
+<h2>📸 Photo -> Exercice question par question</h2>
 <input type="file" id="photoDevoirInput" accept="image/*" onchange="decouperDevoir(event)" style="background:white; color:black; padding:10px; border-radius:10px; width:90%;">
 <div id="devoirDecoupeBox" style="text-align:left; background:#252545; padding:15px; border-radius:12px; margin-top:15px;">
-<p>Prends en photo ton devoir en haut 👆</p>
+<p>Prends en photo ton devoir 👆</p>
 </div>
 <p id="progressionDevoir">Progression devoir : 0 / 0</p>
 </div>
 
 <div class="card">
-<h2>📖 Scan de leçon -> Quiz direct - N°22</h2>
-<p>Tu prends en photo ta leçon, NOVA te fait un quiz dessus direct !</p>
+<h2>📖 Scan de leçon -> Quiz direct</h2>
 <input type="file" id="photoLeconInput" accept="image/*" onchange="quizSurLecon(event)" style="background:white; color:black; padding:10px; border-radius:10px; width:90%;">
 <div id="quizLeconBox" style="text-align:left; background:#252545; padding:15px; border-radius:12px; margin-top:15px;">
-<p>Prends en photo ta leçon en haut 👆</p>
+<p>Prends en photo ta leçon 👆</p>
 </div>
 </div>
 
 <div class="card">
-<h2>♾️ Exercices infinis avec NOVA</h2>
-<p>Tu cliques, NOVA t'invente un nouvel exercice à chaque fois !</p>
-<button onclick="exerciceInfini('Maths')">♾️ Exercice Maths infini</button>
-<button onclick="exerciceInfini('Francais')">♾️ Exercice Français infini</button>
-<button onclick="exerciceInfini('Histoire')">♾️ Exercice Histoire infini</button>
+<h2>♾️ Exercices infinis</h2>
+<button onclick="exerciceInfini('Maths')">♾️ Maths infini</button>
+<button onclick="exerciceInfini('Francais')">♾️ Français infini</button>
+<button onclick="exerciceInfini('Histoire')">♾️ Histoire infini</button>
 <div id="exerciceBox" style="text-align:left; background:#252545; padding:15px; border-radius:12px; margin-top:15px;">
-<p>Clique sur un bouton en haut 👆</p>
+<p>Clique en haut 👆</p>
 </div>
 </div>
 
 <div class="card">
 <h2>📚 Programme de CM2 à Terminale</h2>
-<p>Choisis ton niveau et ta matière, NOVA te montre tout le programme !</p>
 <select id="niveauChoisi" style="padding:12px; border-radius:999px; border:0; margin:5px;">
 <option value="CM2">CM2</option><option value="6e">6e</option><option value="5e">5e</option><option value="4e">4e</option><option value="3e">3e</option><option value="2nde">2nde</option><option value="1ere">1ère</option><option value="Terminale">Terminale</option>
 </select>
@@ -123,7 +153,7 @@ input { padding: 12px; border-radius: 999px; border: 0; width: 70%; }
 <br><br>
 <button onclick="afficherProgramme()">Voir mon programme 📚</button>
 <div id="programmeBox" style="text-align:left; background:#252545; padding:15px; border-radius:12px; margin-top:15px;">
-<p>Choisis ton niveau + ta matière et clique sur Voir 👆</p>
+<p>Choisis et clique 👆</p>
 </div>
 </div>
 
@@ -132,17 +162,16 @@ input { padding: 12px; border-radius: 999px; border: 0; width: 70%; }
 <button onclick="lancerQuiz('Maths')">Maths - Pythagore</button>
 <button onclick="lancerQuiz('Histoire')">Histoire - Révolution</button>
 <button onclick="lancerQuiz('SVT')">SVT - Corps humain</button>
-<br><br><button onclick="lancerRevisionBrevet()" style="background:#f97316; color:white;">🎓 MODE RÉVISION BREVET - 50 questions</button>
-<br><button onclick="lancerRevisionBac()" style="background:#7c3aed; color:white;">🎓 MODE RÉVISION BAC - 50 questions</button>
+<br><br><button onclick="lancerRevisionBrevet()" style="background:#f97316; color:white;">🎓 BREVET - 50 questions</button>
+<br><button onclick="lancerRevisionBac()" style="background:#7c3aed; color:white;">🎓 BAC - 50 questions</button>
 <div id="quizBox" style="text-align:left; background:#252545; padding:15px; border-radius:12px; margin-top:15px;">
-<p>Choisis un quiz en haut 👆</p>
+<p>Choisis un quiz 👆</p>
 </div>
 <p id="scoreQuiz">⭐ Score : 0 pts</p>
 </div>
 
 <div class="card" style="border: 3px solid red;">
 <h2>⏱️ MODE EXAMEN</h2>
-<p>Pas d'aide, juste toi + le chrono.</p>
 <p id="chronoExamen" style="font-size:28px; font-weight:bold; color:#ff6b6b;">Chrono : 20:00</p>
 <button style="background:#ff0000; color:white;" onclick="lancerExamen('Brevet')">🚨 EXAMEN BREVET - 20 questions / 20 min</button>
 <br><button style="background:#ff0000; color:white;" onclick="lancerExamen('Bac')">🚨 EXAMEN BAC - 20 questions / 20 min</button>
@@ -154,53 +183,297 @@ input { padding: 12px; border-radius: 999px; border: 0; width: 70%; }
 </div>
 
 <script>
-function sauverProfil() {
-  let prenom = document.getElementById('prenomInput').value;
-  let classe = document.getElementById('classeInput').value;
-  if (!prenom) { alert("Mets ton prénom d'abord !"); return; }
-  localStorage.setItem('nova_prenom', prenom); localStorage.setItem('nova_classe', classe);
-  afficherProfil(); alert("C'est noté " + prenom + " ! Je me souviendrai de toi, t'es en " + classe + " 🧠");
-}
-function afficherProfil() {
-  let prenom = localStorage.getItem('nova_prenom'); let classe = localStorage.getItem('nova_classe');
-  if (prenom) { document.getElementById('profilNova').textContent = "Salut " + prenom + " ! T'es en " + classe + ", je me souviens de toi 🧠"; document.getElementById('niveauChoisi').value = classe; }
-}
+function sauverProfil() { let prenom = document.getElementById('prenomInput').value; let classe = document.getElementById('classeInput').value; if (!prenom) { alert("Mets ton prénom d'abord !"); return; } localStorage.setItem('nova_prenom', prenom); localStorage.setItem('nova_classe', classe); afficherProfil(); alert("C'est noté " + prenom + " ! Je me souviendrai de toi, t'es en " + classe + " 🧠"); }
+function afficherProfil() { let prenom = localStorage.getItem('nova_prenom'); let classe = localStorage.getItem('nova_classe'); if (prenom) { document.getElementById('profilNova').textContent = "Salut " + prenom + " ! T'es en " + classe + ", je me souviens de toi 🧠"; document.getElementById('niveauChoisi').value = classe; } }
 let totalPoints = parseInt(localStorage.getItem('nova_points') || 0);
 function ajouterPoints(nb, raison) { totalPoints += nb; localStorage.setItem('nova_points', totalPoints); mettreAJourNiveau(); if (raison) alert("+" + nb + " pts ! " + raison); }
 function mettreAJourNiveau() {
-  let niveau = "Débutant 🌱", prochain = 100, reste = 100 - totalPoints, pourcent = totalPoints;
+  let niveau = "Débutant 🌱", reste = 100 - totalPoints, pourcent = totalPoints;
   if (totalPoints >= 500) { niveau = "Boss des devoirs 👑"; reste = 0; pourcent = 100; }
   else if (totalPoints >= 300) { niveau = "Expert 💪"; reste = 500 - totalPoints; pourcent = (totalPoints-300)/200*100; }
   else if (totalPoints >= 100) { niveau = "Apprenti 📚"; reste = 300 - totalPoints; pourcent = (totalPoints-100)/200*100; }
   document.getElementById('texteNiveau').textContent = "Niveau : " + niveau + " - " + totalPoints + " pts";
   document.getElementById('barreNiveau').style.width = pourcent + "%";
   document.getElementById('texteProchain').textContent = reste > 0 ? "Plus que " + reste + " pts pour passer au niveau suivant !" : "T'es au max, t'es un Boss ! 👑";
-  let serie = localStorage.getItem('nova_serie') || 0;
-  document.getElementById('texteSerie').textContent = "🔥 Série : " + serie + " jour de suite";
-  let badges = "";
-  badges += totalPoints >= 50 ? "<span class='badge'>✅ Badge Maths</span>" : "<span class='badge'>🔒 Badge Maths</span>";
-  badges += totalPoints >= 100 ? "<span class='badge'>✅ Badge Histoire</span>" : "<span class='badge'>🔒 Badge Histoire</span>";
-  badges += localStorage.getItem('nova_badge_brevet') ? "<span class='badge'>✅ Badge 50/50 Brevet !</span>" : "<span class='badge'>🔒 Badge 50/50 Brevet</span>";
-  badges += localStorage.getItem('nova_badge_bac') ? "<span class='badge'>✅ Badge 50/50 Bac !</span>" : "<span class='badge'>🔒 Badge 50/50 Bac</span>";
-  badges += localStorage.getItem('nova_badge_examen') ? "<span class='badge'>✅ Badge Examen !</span>" : "<span class='badge'>🔒 Badge Examen</span>";
+  let serie = localStorage.getItem('nova_serie') || 0; document.getElementById('texteSerie').textContent = "🔥 Série : " + serie + " jour de suite";
+  let badges = ""; badges += totalPoints >= 50 ? "<span class='badge'>✅ Badge Maths</span>" : "<span class='badge'>🔒 Badge Maths</span>"; badges += totalPoints >= 100 ? "<span class='badge'>✅ Badge Histoire</span>" : "<span class='badge'>🔒 Badge Histoire</span>"; badges += localStorage.getItem('nova_badge_brevet') ? "<span class='badge'>✅ Badge 50/50 Brevet !</span>" : "<span class='badge'>🔒 Badge 50/50 Brevet</span>"; badges += localStorage.getItem('nova_badge_bac') ? "<span class='badge'>✅ Badge 50/50 Bac !</span>" : "<span class='badge'>🔒 Badge 50/50 Bac</span>"; badges += localStorage.getItem('nova_badge_examen') ? "<span class='badge'>✅ Badge Examen !</span>" : "<span class='badge'>🔒 Badge Examen</span>";
   document.getElementById('badgesZone').innerHTML = badges;
 }
 function reinitialiserPoints() { if (confirm("Remettre à zéro ?")) { totalPoints = 0; localStorage.setItem('nova_points', 0); localStorage.removeItem('nova_badge_brevet'); localStorage.removeItem('nova_badge_bac'); localStorage.removeItem('nova_badge_examen'); mettreAJourNiveau(); } }
 
-// ===== PLANNING 15 =====
-function fairePlanning() {
-  let jours = parseInt(document.getElementById('joursInput').value);
-  let examen = document.getElementById('examenChoisi').value;
-  if (!jours || jours < 1) { alert("Mets un nombre de jours, ex : 10"); return; }
-  if (jours > 30) jours = 30;
+// ===== CALCULATRICE DE MOYENNE =====
+function ajouterLigneNote() {
+  let box = document.getElementById('notesBox');
+  let div = document.createElement('div'); div.className = 'noteLigne';
+  div.innerHTML = '<input class="matiereNote" placeholder="Matière, ex : SVT" style="width:35%;"> <input class="valeurNote" type="number" placeholder="Note /20" style="width:25%;"> <input class="coefNote" type="number" placeholder="Coef" value="1" style="width:20%;"> <button onclick="this.parentElement.remove()">❌</button>';
+  box.appendChild(div);
+}
+function calculerMoyenne() {
+  let matieres = document.querySelectorAll('.matiereNote');
+  let notes = document.querySelectorAll('.valeurNote');
+  let coefs = document.querySelectorAll('.coefNote');
+  let totalPointsNotes = 0; let totalCoef = 0; let liste = ""; let meilleure = {mat:"", note:-1}; let pire = {mat:"", note:21};
+  let nbNotes = 0;
+  for (let i = 0; i < notes.length; i++) {
+    let note = parseFloat(notes[i].value); let coef = parseFloat(coefs[i].value) || 1; let mat = matieres[i].value || ("Matière " + (i+1));
+    if (isNaN(note)) continue;
+    if (note < 0) note = 0; if (note > 20) note = 20;
+    totalPointsNotes += note * coef; totalCoef += coef; nbNotes++;
+    let emoji = note >= 15 ? "🟢" : note >= 10 ? "🟡" : "🔴";
+    liste += "<p>" + emoji + " " + mat + " : " + note + "/20 (coef " + coef + ")</p>";
+    if (note > meilleure.note) meilleure = {mat: mat, note: note};
+    if (note < pire.note) pire = {mat: mat, note: note};
+  }
+  if (nbNotes === 0) { alert("Mets au moins une note d'abord ! Ex : Maths 12"); return; }
+  let moyenne = totalPointsNotes / totalCoef;
+  let moyenneArrondie = Math.round(moyenne * 100) / 100;
+  let objectif = parseFloat(document.getElementById('objectifMoyenne').value);
   let prenom = localStorage.getItem('nova_prenom') || "Champion";
-  let html = "<p><b>📅 Planning de " + prenom + " - " + examen + " dans " + jours + " jours</b></p>";
-  let matieresBrevet = ["Maths : Pythagore + Thalès", "Français : Grammaire + Conjugaison", "Histoire : Guerres mondiales", "SVT : Corps humain + Immunologie", "Physique : Énergie + Électricité", "Anglais : Temps + Vocabulaire", "Maths : Fonctions + Équations", "Français : Lettre + Argumentatif", "Histoire : Révolution + Guerre froide", "Quiz blanc : 50 questions Brevet"];
-  let matieresBac = ["Maths : Dérivation + Suites", "Français : Dissertation + Commentaire", "Histoire : Guerres + Décolonisation", "SVT : Génétique + Immunologie", "Physique : Ondes + Mécanique", "Anglais : Essai + Compréhension", "Maths : Logarithme + Intégrales", "Philo / Français : Littérature d'idées", "Histoire : Révision générale", "Examen blanc : 20 questions / 20 min"];
+  let message = "";
+  if (moyenne >= 16) message = "T'es un Boss ! 👑 Continue comme ça, t'es incroyable !";
+  else if (moyenne >= 14) message = "Trop fort ! Très bien, tu es sur la bonne voie ! 💪";
+  else if (moyenne >= 12) message = "Bien joué ! Encore un petit effort pour viser 15 !";
+  else if (moyenne >= 10) message = "T'as la moyenne, c'est déjà bien ! On va la faire monter ensemble.";
+  else message = "C'est pas grave, on va remonter ça ensemble, doucement. T'es capable ! ❤️";
+  let html = "<p><b>🧮 Moyenne de " + prenom + " : " + moyenneArrondie + " / 20</b></p>";
+  html += "<p>" + message + "</p><hr>" + liste + "<hr>";
+  html += "<p>🏆 Ta meilleure note : " + meilleure.mat + " " + meilleure.note + "/20</p>";
+  html += "<p>📚 Ta matière à bosser : " + pire.mat + " " + pire.note + "/20 - On va la remonter !</p><hr>";
+  // Ce qu'il faut pour l'objectif
+  if (moyenne >= objectif) {
+    html += "<p>✅ Tu as déjà ton objectif de " + objectif + "/20 ! Bravo ! 🎉</p>";
+    html += "<p>Pour garder " + objectif + ", il faut que tu aies au moins " + objectif + " à ton prochain contrôle.</p>";
+  } else {
+    let pointsManquants = (objectif * totalCoef - totalPointsNotes);
+    html += "<p>🎯 Ton objectif : " + objectif + "/20</p>";
+    html += "<p>Il te manque <b>" + Math.round(pointsManquants*100)/100 + " points</b> au total.</p>";
+    html += "<p>Si ton prochain contrôle est coef 1, il faut que tu aies <b>" + Math.round(((objectif * (totalCoef+1) - totalPointsNotes))*100)/100 + "/20</b> pour atteindre " + objectif + ".</p>";
+    html += "<p>Si ton prochain contrôle est coef 2, il faut que tu aies <b>" + Math.round(((objectif * (totalCoef+2) - totalPointsNotes)/2)*100)/100 + "/20</b>.</p>";
+    html += "<p>Si ton prochain contrôle est coef 3, il faut que tu aies <b>" + Math.round(((objectif * (totalCoef+3) - totalPointsNotes)/3)*100)/100 + "/20</b>.</p>";
+    html += "<p>💡 Conseil de NOVA : bosse d'abord " + pire.mat + ", c'est là que tu peux gagner le plus de points !</p>";
+  }
+  // Mention
+  let mention = moyenne >= 16 ? "Mention Très Bien" : moyenne >= 14 ? "Mention Bien" : moyenne >= 12 ? "Mention Assez Bien" : moyenne >= 10 ? "Admis" : "Pas encore admis, mais on y va !";
+  html += "<p><b>🎓 Si c'était le Brevet / Bac : " + mention + "</b></p>";
+  document.getElementById('resultatMoyenne').innerHTML = html;
+  faireParlerNova("Ta moyenne est de " + moyenneArrondie + " sur 20. " + message);
+  ajouterPoints(10, "Tu as calculé ta moyenne !");
+}
+
+function fairePlanning() {
+  let jours = parseInt(document.getElementById('joursInput').value); let examen = document.getElementById('examenChoisi').value;
+  if (!jours || jours < 1) { alert("Mets un nombre de jours, ex : 10"); return; } if (jours > 30) jours = 30;
+  let prenom = localStorage.getItem('nova_prenom') || "Champion"; let html = "<p><b>📅 Planning de " + prenom + " - " + examen + " dans " + jours + " jours</b></p>";
+  let matieresBrevet = ["Maths : Pythagore + Thalès", "Français : Grammaire + Conjugaison", "Histoire : Guerres mondiales", "SVT : Corps humain", "Physique : Énergie", "Anglais : Temps", "Maths : Fonctions", "Français : Lettre", "Histoire : Révolution", "Quiz blanc : 50 questions"];
+  let matieresBac = ["Maths : Dérivation", "Français : Dissertation", "Histoire : Guerres", "SVT : Génétique", "Physique : Ondes", "Anglais : Essai", "Maths : Logarithme", "Philo : Littérature", "Histoire : Révision", "Examen blanc : 20 questions"];
   let liste = examen === 'Brevet' ? matieresBrevet : matieresBac;
-  for (let i = 0; i < jours; i++) {
-    let jourMatiere = liste[i % liste.length];
-    let conseil = "";
-    if (i === jours-1) conseil = " - DERNIER JOUR : Examen blanc + repos tôt ! 😴";
-    if (i === 0) conseil = " - On commence doucement, t'es capable ! 💪";
-    html += "<div class='jour'><b>Jour " + (i+1) + " :</
+  for (let i = 0; i < jours; i++) { let jourMatiere = liste[i % liste.length]; html += "<div class='jour'><b>Jour " + (i+1) + " :</b> " + jourMatiere + " <button onclick=\"demarrerJour(" + (i+1) + ", '" + jourMatiere.replace(/'/g,"") + "')\">Commencer ▶</button></div>"; }
+  html += "<p>💡 45 min par jour : 25 min travail, 5 min pause, 15 min quiz.</p>";
+  document.getElementById('planningBox').innerHTML = html; faireParlerNova("Voilà ton planning pour " + examen + " dans " + jours + " jours.");
+}
+function demarrerJour(num, matiere) { document.getElementById('question').value = "Explique-moi " + matiere + " pour mon planning jour " + num; envoyer(); }
+
+let questionsDevoir = []; let indexDevoir = 0;
+async function decouperDevoir(event) {
+  let fichier = event.target.files[0]; if (!fichier) return;
+  let lecteur = new FileReader(); lecteur.onload = async function(e) {
+    let box = document.getElementById('devoirDecoupeBox'); box.innerHTML = "<p><b>Toi :</b> a envoyé son devoir 📸</p><img src='" + e.target.result + "' style='max-width:100%; border-radius:12px;'><p><b>NOVA :</b> Je découpe ton devoir... ✂️</p>";
+    let cle = localStorage.getItem('nova_groq_key'); if (!cle) { box.innerHTML += "<p><b>NOVA :</b> Mets ta clé IA verte pour que je découpe vraiment. En attendant, recopie-moi la Question 1 !</p>"; return; }
+    try {
+      let reponse = await fetch("https://api.groq.com/openai/v1/chat/completions", { method: "POST", headers: { "Authorization": "Bearer " + cle, "Content-Type": "application/json" }, body: JSON.stringify({ model: "meta-llama/llama-4-scout-17b-16e-instruct", messages: [ {role: "system", content: "Tu t'appelles NOVA. Tu découpes un devoir en questions numérotées, sans donner les réponses."}, {role: "user", content: [{type: "text", text: "Découpe ce devoir en questions numérotées, sans donner les réponses."}, {type: "image_url", image_url: {url: e.target.result}}]} ] }) });
+      let data = await reponse.json(); if (data.choices && data.choices[0]) { let texte = data.choices[0].message.content; questionsDevoir = texte.split("Question").filter(x => x.trim().length > 3); indexDevoir = 0; afficherQuestionDevoir(); } else { box.innerHTML += "<p>Je n'arrive pas à lire, recopie-moi la Question 1.</p>"; }
+    } catch(err) { box.innerHTML += "<p>Je n'arrive pas à lire, recopie-moi la Question 1.</p>"; }
+  }; lecteur.readAsDataURL(fichier);
+}
+function afficherQuestionDevoir() { let box = document.getElementById('devoirDecoupeBox'); if (indexDevoir >= questionsDevoir.length) { box.innerHTML += "<p><b>🎉 Devoir terminé !</b></p>"; document.getElementById('progressionDevoir').textContent = "Progression : " + questionsDevoir.length + " / " + questionsDevoir.length; ajouterPoints(20, "Devoir terminé !"); return; } document.getElementById('progressionDevoir').textContent = "Progression : " + (indexDevoir+1) + " / " + questionsDevoir.length; box.innerHTML += "<div style='background:#1a1a2e; padding:12px; border-radius:10px; margin-top:10px;'><p><b>✂️ Question " + (indexDevoir+1) + " / " + questionsDevoir.length + " :</b></p><p>" + questionsDevoir[indexDevoir] + "</p><button onclick=\"aiderQuestionDevoir()\">Aide-moi 💬</button> <button onclick=\"indexDevoir++; afficherQuestionDevoir();\">Suivante ➡</button></div>"; }
+function aiderQuestionDevoir() { let q = questionsDevoir[indexDevoir] || ""; document.getElementById('question').value = "Aide-moi pour cette question, sans me donner la réponse : " + q; envoyer(); }
+async function quizSurLecon(event) {
+  let fichier = event.target.files[0]; if (!fichier) return;
+  let lecteur = new FileReader(); lecteur.onload = async function(e) {
+    let box = document.getElementById('quizLeconBox'); box.innerHTML = "<p><b>Toi :</b> a envoyé sa leçon 📖</p><img src='" + e.target.result + "' style='max-width:100%; border-radius:12px;'><p><b>NOVA :</b> Je lis ta leçon et je te fais un quiz... 📝</p>";
+    let cle = localStorage.getItem('nova_groq_key'); if (!cle) { box.innerHTML += "<p><b>NOVA :</b> Mets ta clé IA verte. En attendant, dis-moi le titre : </p><input id='titreLecon' placeholder='Ex : Pythagore'><button onclick=\"quizSurTitre()\">Fais-moi un quiz !</button>"; return; }
+    try {
+      let reponse = await fetch("https://api.groq.com/openai/v1/chat/completions", { method: "POST", headers: { "Authorization": "Bearer " + cle, "Content-Type": "application/json" }, body: JSON.stringify({ model: "meta-llama/llama-4-scout-17b-16e-instruct", messages: [ {role: "system", content: "Tu t'appelles NOVA. Tu fais 5 questions de quiz sur cette leçon, avec A B C."}, {role: "user", content: [{type: "text", text: "Fais-moi 5 questions de quiz sur cette leçon, avec A B C."}, {type: "image_url", image_url: {url: e.target.result}}]} ] }) });
+      let data = await reponse.json(); if (data.choices && data.choices[0]) { box.innerHTML += "<p><b>📝 Ton quiz :</b></p><p>" + data.choices[0].message.content.replace(/\n/g, "<br>") + "</p>"; ajouterPoints(5, "Tu as scanné ta leçon !"); } else { box.innerHTML += "<p>Je n'arrive pas à lire, dis-moi le titre.</p>"; }
+    } catch(err) { box.innerHTML += "<p>Je n'arrive pas à lire, dis-moi le titre.</p>"; }
+  }; lecteur.readAsDataURL(fichier);
+}
+function quizSurTitre() { let titre = document.getElementById('titreLecon').value; if (!titre) return; document.getElementById('question').value = "Fais-moi un quiz de 5 questions sur : " + titre; envoyer(); }
+function loginGoogle() { let email = prompt("Entre ton adresse Gmail :"); if (email && email.includes('@')) { localStorage.setItem('nova_user', email); alert("Bienvenue sur NOVA, " + email + " !"); afficherUtilisateur(); } }
+function loginEmail() { let email = document.getElementById('emailInput').value; if (email && email.includes('@')) { localStorage.setItem('nova_user', email); alert("Bienvenue sur NOVA, " + email + " !"); afficherUtilisateur(); } else { alert("Mets une vraie adresse Gmail avec @"); } }
+function afficherUtilisateur() { let email = localStorage.getItem('nova_user'); if (email) { document.getElementById('userEmail').textContent = "Connecté : " + email; } }
+function mettreCleIA() { let cle = prompt("Colle ta clé Groq qui commence par gsk_ :"); if (cle && cle.startsWith("gsk_")) { localStorage.setItem('nova_groq_key', cle); alert("Super ! Clé enregistrée !"); } else { alert("Cette clé ne commence pas par gsk_"); } }
+async function demanderIA(question) { let cle = localStorage.getItem('nova_groq_key'); if (!cle) return null; try { let reponse = await fetch("https://api.groq.com/openai/v1/chat/completions", { method: "POST", headers: { "Authorization": "Bearer " + cle, "Content-Type": "application/json" }, body: JSON.stringify({ model: "llama-3.1-8b-instant", messages: [ {role: "system", content: "Tu t'appelles NOVA, grande soeur gentille, patiente, qui aide les eleves du CM2 a la Terminale. Tu ne donnes jamais la reponse directe. Tu expliques doucement avec un exemple simple."}, {role: "user", content: question} ] }) }); let data = await reponse.json(); if (data.choices && data.choices[0]) return data.choices[0].message.content; return null; } catch(e) { return null; } }
+async function envoyer() { let q = document.getElementById('question').value; if (!q) return; ajouterMessage("Toi : " + q); document.getElementById('question').value = ""; ajouterMessage("NOVA : Je réfléchis... ✨"); let reponseIA = await demanderIA(q + " (Elève : " + (localStorage.getItem('nova_prenom') || "") + ", en " + (localStorage.getItem('nova_classe') || "") + ")"); let chat = document.getElementById('chat'); chat.lastChild.remove(); if (reponseIA) ajouterMessage("NOVA : " + reponseIA); else ajouterMessage("NOVA : " + reponseNova(q)); }
+function envoyerExemple(texte) { document.getElementById('question').value = texte; envoyer(); }
+function ajouterMessage(texte) { let chat = document.getElementById('chat'); let p = document.createElement('p'); p.textContent = texte; chat.appendChild(p); if (texte.startsWith("NOVA")) faireParlerNova(texte.replace("NOVA : ", "")); }
+function faireParlerNova(texte) { if (!('speechSynthesis' in window)) return; speechSynthesis.cancel(); let voix = new SpeechSynthesisUtterance(texte); voix.lang = "fr-FR"; voix.rate = 0.9; let vf = speechSynthesis.getVoices().filter(v => v.lang.startsWith('fr')); if (vf.length > 0) voix.voice = vf[0]; speechSynthesis.speak(voix); }
+function reponseNova(q) {
+  let t = q.toLowerCase();
+  if (t.includes('pythagore')) return "Pythagore : a² + b² = c². Exemple : a=3, b=4 => c²=25 => c=5. Donne-moi tes nombres.";
+  if (t.includes('thales')) return "Thalès : AB/AC = AD/AE. Exemple AB=2, AC=4, AD=3 => AE=6.";
+  if (t.includes('puissance')) return "Puissances : 2³ = 8. a^n x a^m = a^(n+m). a^0 = 1.";
+  if (t.includes('fraction')) return "Fractions : 1/2 + 1/3 = 3/6+2/6=5/6. Multiplication : tu multiplies haut et bas.";
+  if (t.includes('equation')) return "Équation : 2x+3=11 => 2x=8 => x=4. Vérification : 2x4+3=11.";
+  if (t.includes('fonction')) return "Fonction : f(x)=2x+3. Si x=4 => f(4)=11. Donne-moi ta fonction.";
+  if (t.includes('derivation') || t.includes('derivee')) return "Dérivation : f(x)=x² => f'(x)=2x. Si f'>0, ça monte.";
+  if (t.includes('logarithme') || t.includes('ln')) return "Logarithme : ln(1)=0, ln(e)=1. ln(a x b)=ln(a)+ln(b).";
+  if (t.includes('conjugaison') || t.includes('imparfait')) return "Conjugaison : je parle, je parlais, je parlai, je parlerai. Donne-moi ton verbe.";
+  if (t.includes('grammaire') || t.includes('sujet')) return "Grammaire : Sujet = Qui est-ce qui ? COD = mange quoi ? Ex : Marie mange une pomme => COD = une pomme.";
+  if (t.includes('revolution')) return "Révolution : 1789, 14 juillet prise de la Bastille. 26 août Droits de l'Homme.";
+  if (t.includes('napoleon')) return "Napoléon : 1799 coup d'État, 1804 Empereur, 1805 Austerlitz, 1815 Waterloo.";
+  if (t.includes('guerre mondiale')) return "1ère : 1914-1918, Verdun 1916. 2nde : 1939-1945, Débarquement 1944.";
+  if (t.includes('cellule') || t.includes('adn')) return "Cellule = brique du vivant. ADN = livre de recettes dans le noyau.";
+  if (t.includes('corps humain') || t.includes('coeur')) return "Cœur = pompe le sang. Poumons = respirent O2, rejettent CO2.";
+  if (t.includes('electricite') || t.includes('ohm')) return "Électricité : U = R x I. Ex : R=10, I=2 => U=20V.";
+  if (t.includes('energie')) return "Énergie : E = P x t. Énergie cinétique = 1/2 x m x v².";
+  if (t.includes('anglais') || t.includes('present simple')) return "Anglais : I speak = je parle. I am speaking = je suis en train de parler. I have spoken = j'ai parlé.";
+  if (t.includes('moyenne')) return "Moyenne : tu additionnes toutes tes notes x coef, tu divises par le total des coefs. Utilise ma calculatrice de moyenne en haut, elle te le fait toute seule ! 🧮";
+  return "Hmm, je n'ai pas encore appris ce chapitre-là. Recopie-moi ta question exacte et je t'explique avec un exemple.";
+}
+function exerciceInfini(matiere) {
+  let a = Math.floor(Math.random()*20)+1; let b = Math.floor(Math.random()*20)+1; let c = Math.floor(Math.random()*10)+2; let box = document.getElementById('exerciceBox');
+  if (matiere === 'Maths') { let type = Math.floor(Math.random()*3); if (type === 0) box.innerHTML = "<p><b>♾️ Maths :</b> " + a + " + " + b + " x " + c + " = ?</p><input id='repExo' placeholder='Ta réponse'><button onclick=\"verifierExo(" + (a+b*c) + ")\">Vérifier</button>"; else if (type === 1) box.innerHTML = "<p><b>♾️ Pythagore :</b> a=" + a + ", b=" + b + ". c² = ?</p><input id='repExo' placeholder='Ta réponse'><button onclick=\"verifierExo(" + (a*a+b*b) + ")\">Vérifier</button>"; else box.innerHTML = "<p><b>♾️ Maths :</b> " + a + " x " + b + " = ?</p><input id='repExo' placeholder='Ta réponse'><button onclick=\"verifierExo(" + (a*b) + ")\">Vérifier</button>"; }
+  if (matiere === 'Francais') { let verbes = ["parler","manger","finir","aller","venir"]; let v = verbes[Math.floor(Math.random()*verbes.length)]; box.innerHTML = "<p><b>♾️ Français :</b> Conjugue " + v + " au présent avec 'je' et 'ils'.</p><input id='repExo' placeholder='Ex : je parle'><button onclick=\"verifierExoTexte()\">Vérifier</button>"; }
+  if (matiere === 'Histoire') { let dates = [{q:"Prise de la Bastille ?", r:"1789"}, {q:"1ère Guerre commence ?", r:"1914"}, {q:"Mur de Berlin tombe ?", r:"1989"}, {q:"Napoléon Empereur ?", r:"1804"}]; let d = dates[Math.floor(Math.random()*dates.length)]; box.innerHTML = "<p><b>♾️ Histoire :</b> " + d.q + "</p><input id='repExo' placeholder='Ex : 1789'><button onclick=\"verifierExo('" + d.r + "')\">Vérifier</button>"; }
+}
+function verifierExo(bonne) { let rep = document.getElementById('repExo').value; if (String(rep).trim() == String(bonne)) { ajouterPoints(10, "Exercice réussi !"); document.getElementById('exerciceBox').innerHTML = "<p><b>✅ Bravo ! +10 pts !</b></p><button onclick=\"exerciceInfini('Maths')\">Encore un ! ♾️</button>"; } else { document.getElementById('exerciceBox').innerHTML = "<p><b>❌ Pas tout à fait !</b> C'était " + bonne + ".</p><button onclick=\"exerciceInfini('Maths')\">Autre ➡</button>"; } }
+function verifierExoTexte() { let rep = document.getElementById('repExo').value; if (!rep) return; document.getElementById('question').value = "Corrige-moi : " + rep; envoyer(); ajouterPoints(5, "Tu as essayé !"); }
+let scoreQuiz = 0; let bonneReponseQuiz = "";
+function lancerQuiz(matiere) { let box = document.getElementById('quizBox'); if (matiere === 'Maths') { box.innerHTML = "<p><b>Maths</b></p><p>Formule ?</p><button onclick=\"repondreQuiz('a')\">A) a² + b² = c²</button><button onclick=\"repondreQuiz('b')\">B) a + b = c</button><button onclick=\"repondreQuiz('c')\">C) a x b = c</button>"; bonneReponseQuiz = 'a'; } if (matiere === 'Histoire') { box.innerHTML = "<p><b>Histoire</b></p><p>Bastille ?</p><button onclick=\"repondreQuiz('a')\">A) 1788</button><button onclick=\"repondreQuiz('b')\">B) 1789</button><button onclick=\"repondreQuiz('c')\">C) 1790</button>"; bonneReponseQuiz = 'b'; } if (matiere === 'SVT') { box.innerHTML = "<p><b>SVT</b></p><p>Quel organe pompe le sang ?</p><button onclick=\"repondreQuiz('a')\">A) Poumon</button><button onclick=\"repondreQuiz('b')\">B) Foie</button><button onclick=\"repondreQuiz('c')\">C) Coeur</button>"; bonneReponseQuiz = 'c'; } }
+function repondreQuiz(choix) { let box = document.getElementById('quizBox'); if (choix === bonneReponseQuiz) { scoreQuiz += 10; ajouterPoints(10, "Quiz réussi !"); document.getElementById('scoreQuiz').textContent = "⭐ Score : " + scoreQuiz + " pts"; box.innerHTML = "<p><b>✅ Bravo ! +10 pts !</b></p>"; } else { box.innerHTML = "<p><b>❌ Pas tout à fait !</b></p>"; } }
+let questionsBrevet = [
+  {q: "Pythagore : formule ?", a: ["a² + b² = c²", "a + b = c", "a x b = c"], bon: 0},
+  {q: "'Hier, il...' - temps pour action qui durait ?", a: ["Passe simple", "Imparfait", "Futur"], bon: 1},
+  {q: "Prise de la Bastille ?", a: ["1788", "1789", "1790"], bon: 1},
+  {q: "Loi d'Ohm ?", a: ["U = R x I", "U = R + I", "U = R - I"], bon: 0},
+  {q: "Quel organe pompe le sang ?", a: ["Poumon", "Foie", "Coeur"], bon: 2},
+  {q: "2 puissance 3 ?", a: ["6", "8", "9"], bon: 1},
+  {q: "1/2 + 1/4 = ?", a: ["2/6", "3/4", "1/6"], bon: 1},
+  {q: "PGCD de 12 et 18 ?", a: ["3", "6", "9"], bon: 1},
+  {q: "Moyenne de 10, 12, 14 ?", a: ["11", "12", "13"], bon: 1},
+  {q: "2x + 3 = 11, x = ?", a: ["3", "4", "5"], bon: 1},
+  {q: "2x + 3 < 11, x < ?", a: ["x < 3", "x < 4", "x < 5"], bon: 1},
+  {q: "cos = ?", a: ["oppose / hypotenuse", "adjacent / hypotenuse", "oppose / adjacent"], bon: 1},
+  {q: "sin = ?", a: ["adjacent / hypotenuse", "oppose / hypotenuse", "adjacent / oppose"], bon: 1},
+  {q: "tan = ?", a: ["oppose / adjacent", "adjacent / hypotenuse", "oppose / hypotenuse"], bon: 0},
+  {q: "Thales, c'est pour quoi ?", a: ["Trouver une longueur", "Trouver un angle", "Trouver une aire"], bon: 0},
+  {q: "3x + 2x = ?", a: ["5x", "6x", "5x²"], bon: 0},
+  {q: "2(x+3) = ?", a: ["2x + 3", "2x + 6", "2x + 5"], bon: 1},
+  {q: "Proba de faire 6 ?", a: ["1/6", "1/3", "1/2"], bon: 0},
+  {q: "Proba de faire pair ?", a: ["1/6", "1/3", "1/2"], bon: 2},
+  {q: "f(x) = 2x + 3, f(4) = ?", a: ["10", "11", "12"], bon: 1},
+  {q: "Pour trouver le sujet, on demande ?", a: ["Qui est-ce qui ?", "Quoi ?", "Ou ?"], bon: 0},
+  {q: "Marie mange une pomme, COD ?", a: ["Marie", "mange", "une pomme"], bon: 2},
+  {q: "Imparfait de 'je parle' ?", a: ["je parlai", "je parlais", "je parlerai"], bon: 1},
+  {q: "Passe simple de 'je parle' ?", a: ["je parlais", "je parlai", "je parlerai"], bon: 1},
+  {q: "Futur de 'je parle' ?", a: ["je parlais", "je parlai", "je parlerai"], bon: 2},
+  {q: "Lettre, en haut à droite ?", a: ["Signature", "Date et lieu", "Cher..."], bon: 1},
+  {q: "Nouvelle réaliste, à la fin ?", a: ["Une chute qui surprend", "Une recette", "Une pub"], bon: 0},
+  {q: "Texte argumentatif, 1ère étape ?", a: ["La thèse", "La conclusion", "L'exemple"], bon: 0},
+  {q: "Autobiographie, c'est quand ?", a: ["L'auteur raconte sa vie", "Il invente tout", "Il parle des autres"], bon: 0},
+  {q: "Rimes croisées ?", a: ["AABB", "ABAB", "ABBA"], bon: 1},
+  {q: "Rimes suivies ?", a: ["AABB", "ABAB", "ABBA"], bon: 0},
+  {q: "Comparaison, on utilise ?", a: ["comme", "c'est", "donc"], bon: 0},
+  {q: "Molière a écrit ?", a: ["L'Avare", "Les Misérables", "【entity-Le Petit Prince¦canonical_name=Le Petit Prince】"], bon: 0},
+  {q: "1ère Guerre mondiale ?", a: ["1914-1918", "1939-1945", "1789-1799"], bon: 0},
+  {q: "2nde Guerre mondiale ?", a: ["1914-1918", "1939-1945", "1947-1991"], bon: 1},
+  {q: "Verdun, quelle année ?", a: ["1914", "1916", "1918"], bon: 1},
+  {q: "Armistice 1ère Guerre ?", a: ["11 nov 1918", "14 juil 1789", "8 mai 1945"], bon: 0},
+  {q: "Débarquement Normandie ?", a: ["1940", "1944", "1945"], bon: 1},
+  {q: "Guerre froide, entre qui ?", a: ["USA contre URSS", "France contre Allemagne", "Rome contre Égypte"], bon: 0},
+  {q: "Mur de Berlin tombe en ?", a: ["1961", "1989", "1945"], bon: 1},
+  {q: "Algérie indépendante en ?", a: ["1956", "1962", "1989"], bon: 1},
+  {q: "Moyen Âge ?", a: ["476 à 1492", "1789 à 1815", "1914 à 1918"], bon: 0},
+  {q: "Énergie, formule ?", a: ["E = P x t", "E = P + t", "E = P - t"], bon: 0},
+  {q: "Énergie cinétique ?", a: ["1/2 x m x v²", "m x v", "m + v"], bon: 0},
+  {q: "Vitesse ?", a: ["v = d / t", "v = d x t", "v = d + t"], bon: 0},
+  {q: "Force ?", a: ["F = m x a", "F = m + a", "F = m / a"], bon: 0},
+  {q: "Vitesse du son ?", a: ["340 m/s", "300 000 km/s", "100 m/s"], bon: 0},
+  {q: "Vitesse de la lumière ?", a: ["340 m/s", "300 000 km/s", "1000 m/s"], bon: 1},
+  {q: "On inspire quoi ?", a: ["O2", "CO2", "H2O"], bon: 0},
+  {q: "On expire quoi ?", a: ["O2", "CO2", "H2O"], bon: 1}
+];
+let indexRevision = 0; let scoreRevision = 0;
+function lancerRevisionBrevet() { indexRevision = 0; scoreRevision = 0; afficherQuestionRevision(); }
+function afficherQuestionRevision() { let box = document.getElementById('quizBox'); if (indexRevision >= questionsBrevet.length) { if (scoreRevision === 50) localStorage.setItem('nova_badge_brevet', 'oui'); box.innerHTML = "<p><b>🎉 TERMINÉ ! Score Brevet : " + scoreRevision + " / 50</b></p>"; document.getElementById('scoreQuiz').textContent = "⭐ Score : " + scoreRevision + " / 50 Brevet"; ajouterPoints(scoreRevision, "Brevet terminé !"); mettreAJourNiveau(); return; } let qq = questionsBrevet[indexRevision]; box.innerHTML = "<p><b>🎓 Brevet " + (indexRevision+1) + "/50</b></p><p>" + qq.q + "</p><button onclick=\"repondreRevision(0)\">A) " + qq.a[0] + "</button><button onclick=\"repondreRevision(1)\">B) " + qq.a[1] + "</button><button onclick=\"repondreRevision(2)\">C) " + qq.a[2] + "</button>"; }
+function repondreRevision(choix) { let box = document.getElementById('quizBox'); if (choix === questionsBrevet[indexRevision].bon) { scoreRevision++; box.innerHTML = "<p><b>✅ Bravo !</b></p><button onclick=\"indexRevision++; afficherQuestionRevision();\">Suivante ➡</button>"; } else { box.innerHTML = "<p><b>❌ Pas tout à fait !</b> C'était : " + questionsBrevet[indexRevision].a[questionsBrevet[indexRevision].bon] + "</p><button onclick=\"indexRevision++; afficherQuestionRevision();\">Suivante ➡</button>"; } }
+let questionsBac = [
+  {q: "Dérivée de x² ?", a: ["2x", "x", "x³"], bon: 0},
+  {q: "ln(1) = ?", a: ["1", "0", "e"], bon: 1},
+  {q: "Commentaire, combien de parties ?", a: ["1", "2 ou 3", "5"], bon: 1},
+  {q: "Mur de Berlin tombe en ?", a: ["1989", "1945", "1961"], bon: 0},
+  {q: "Present perfect de 'I speak' ?", a: ["I spoke", "I have spoken", "I am speaking"], bon: 1},
+  {q: "Dérivée de x³ ?", a: ["3x²", "x²", "3x"], bon: 0},
+  {q: "Dérivée de 1/x ?", a: ["-1/x²", "1/x²", "1/x"], bon: 0},
+  {q: "ln(e) = ?", a: ["0", "1", "e"], bon: 1},
+  {q: "ln(a x b) = ?", a: ["ln(a) + ln(b)", "ln(a) x ln(b)", "ln(a) - ln(b)"], bon: 0},
+  {q: "e^0 = ?", a: ["0", "1", "e"], bon: 1},
+  {q: "Limite de 1/x en +infini ?", a: ["0", "1", "+infini"], bon: 0},
+  {q: "Limite de x² en +infini ?", a: ["0", "1", "+infini"], bon: 2},
+  {q: "Primitive de 2x ?", a: ["x²", "2x²", "x"], bon: 0},
+  {q: "Intégrale de 0 à 1 de 2x ?", a: ["0", "1", "2"], bon: 1},
+  {q: "Suite arithmétique ?", a: ["On ajoute pareil", "On multiplie pareil", "On divise"], bon: 0},
+  {q: "Suite géométrique ?", a: ["On ajoute", "On multiplie pareil", "On soustrait"], bon: 1},
+  {q: "2, 5, 8, 11... on ajoute ?", a: ["2", "3", "4"], bon: 1},
+  {q: "2, 6, 18... on multiplie par ?", a: ["2", "3", "6"], bon: 1},
+  {q: "Proba conditionnelle ?", a: ["P(A et B) / P(B)", "P(A) + P(B)", "P(A) x P(B)"], bon: 0},
+  {q: "Loi binomiale, on répète ?", a: ["1 fois", "n fois", "0 fois"], bon: 1},
+  {q: "Dissertation, plan ?", a: ["Thèse, antithèse, synthèse", "Intro, exemple", "1 partie"], bon: 0},
+  {q: "Commentaire, 1ère étape ?", a: ["Intro : auteur, texte, thème", "Conclusion", "Citation"], bon: 0},
+  {q: "Règle d'or du commentaire ?", a: ["1 citation = 1 explication", "Pas de citation", "Que des citations"], bon: 0},
+  {q: "Littérature d'idées ?", a: ["Textes qui font réfléchir", "Recettes", "BD"], bon: 0},
+  {q: "Napoléon Empereur en ?", a: ["1799", "1804", "1815"], bon: 1},
+  {q: "Austerlitz en ?", a: ["1805", "1815", "1799"], bon: 0},
+  {q: "Waterloo en ?", a: ["1805", "1815", "1821"], bon: 1},
+  {q: "Napoléon a créé ?", a: ["Code civil", "Tour Eiffel", "Métro"], bon: 0},
+  {q: "1ère Guerre, début ?", a: ["1914", "1939", "1945"], bon: 0},
+  {q: "2nde Guerre, début ?", a: ["1914", "1939", "1945"], bon: 1},
+  {q: "Décolonisation ?", a: ["Colonies indépendantes", "On colonise plus", "On fait la guerre"], bon: 0},
+  {q: "Gène, c'est quoi ?", a: ["Morceau d'ADN", "Un os", "Un muscle"], bon: 0},
+  {q: "ADN, il est où ?", a: ["Dans le noyau", "Dans le cœur", "Dans le sang"], bon: 0},
+  {q: "Vaccin, c'est quoi ?", a: ["Microbe affaibli pour apprendre", "Sucre", "Rien"], bon: 0},
+  {q: "Anticorps ?", a: ["Soldats contre microbe", "Des os", "Des cheveux"], bon: 0},
+  {q: "Évolution, c'est qui ?", a: ["Darwin", "Napoléon", "Molière"], bon: 0},
+  {q: "Dinosaures disparus il y a ?", a: ["66 millions d'années", "1000 ans", "100 ans"], bon: 0},
+  {q: "Énergie mécanique ?", a: ["Cinétique + potentielle", "Que cinétique", "Que potentielle"], bon: 0},
+  {q: "Onde sonore dans le vide ?", a: ["Oui", "Non", "Parfois"], bon: 1},
+  {q: "Onde lumineuse dans le vide ?", a: ["Oui", "Non", "Parfois"], bon: 0},
+  {q: "Present simple, I speak ?", a: ["je parle, en général", "je suis en train", "j'ai parlé"], bon: 0},
+  {q: "Present continuous ?", a: ["je parle en général", "je suis en train", "j'ai parlé"], bon: 1},
+  {q: "Past simple, I spoke ?", a: ["je parle", "je parlai, fini", "je parlerai"], bon: 1},
+  {q: "Will, c'est pour ?", a: ["Décision sur le moment", "Déjà prévu", "Passé"], bon: 0},
+  {q: "Going to, c'est pour ?", a: ["Décision sur le moment", "Déjà prévu", "Passé"], bon: 1},
+  {q: "Must = ?", a: ["Pouvoir", "Devoir obligatoire", "Conseil"], bon: 1},
+  {q: "Should = ?", a: ["Pouvoir", "Devoir", "Conseil"], bon: 2},
+  {q: "Can = ?", a: ["Pouvoir", "Devoir", "Conseil"], bon: 0},
+  {q: "Voix passive, The cake is eaten ?", a: ["Le gâteau est mangé", "Le gâteau mange", "Le gâteau va manger"], bon: 0},
+  {q: "If I study... ?", a: ["I will succeed", "I studied", "I study"], bon: 0}
+];
+let indexBac = 0; let scoreBac = 0;
+function lancerRevisionBac() { indexBac = 0; scoreBac = 0; afficherQuestionBac(); }
+function afficherQuestionBac() { let box = document.getElementById('quizBox'); if (indexBac >= questionsBac.length) { if (scoreBac === 50) localStorage.setItem('nova_badge_bac', 'oui'); box.innerHTML = "<p><b>🎉 TERMINÉ ! Score Bac : " + scoreBac + " / 50</b></p>"; document.getElementById('scoreQuiz').textContent = "⭐ Score : " + scoreBac + " / 50 Bac"; ajouterPoints(scoreBac, "Bac terminé !"); mettreAJourNiveau(); return; } let qq = questionsBac[indexBac]; box.innerHTML = "<p><b>🎓 Bac " + (indexBac+1) + "/50</b></p><p>" + qq.q + "</p><button onclick=\"repondreBac(0)\">A) " + qq.a[0] + "</button><button onclick=\"repondreBac(1)\">B) " + qq.a[1] + "</button><button onclick=\"repondreBac(2)\">C) " + qq.a[2] + "</button>"; }
+function repondreBac(choix) { let box = document.getElementById('quizBox'); if (choix === questionsBac[indexBac].bon) { scoreBac++; box.innerHTML = "<p><b>✅ Bravo !</b></p><button onclick=\"indexBac++; afficherQuestionBac();\">Suivante ➡</button>"; } else { box.innerHTML = "<p><b>❌ Pas tout à fait !</b> C'était : " + questionsBac[indexBac].a[questionsBac[indexBac].bon] + "</p><button onclick=\"indexBac++; afficherQuestionBac();\">Suivante ➡</button>"; } }
+let examenEnCours = false; let indexExamen = 0; let scoreExamen = 0; let questionsExamen = []; let timerExamen = null; let tempsRestant = 20*60;
+function lancerExamen(type) { if (!confirm("Mode Examen : pas d'aide, chrono 20 min, 20 questions. Prêt ?")) return; let source = type === 'Brevet' ? [...questionsBrevet] : [...questionsBac]; source.sort(() => Math.random() - 0.5); questionsExamen = source.slice(0, 20); indexExamen = 0; scoreExamen = 0; examenEnCours = true; tempsRestant = 20*60; clearInterval(timerExamen); timerExamen = setInterval(() => { tempsRestant--; let m = Math.floor(tempsRestant/60); let s = tempsRestant%60; document.getElementById('chronoExamen').textContent = "Chrono : " + m + ":" + (s < 10 ? "0"+s : s); if (tempsRestant <= 0) finirExamen(true); }, 1000); afficherQuestionExamen(); }
+function afficherQuestionExamen() { let box = document.getElementById('examenBox'); if (indexExamen >= questionsExamen.length) { finirExamen(false); return; } let qq = questionsExamen[indexExamen]; box.innerHTML = "<p><b>⏱️ EXAMEN " + (indexExamen+1) + "/20 - Pas d'aide !</b></p><p>" + qq.q + "</p><button onclick=\"repondreExamen(0)\">A) " + qq.a[0] + "</button><button onclick=\"repondreExamen(1)\">B) " + qq.a[1] + "</button><button onclick=\"repondreExamen(2)\">C) " + qq.a[2] + "</button>"; document.getElementById('scoreExamen').textContent = "⭐ Score Examen : " + scoreExamen + " / 20"; }
+function repondreExamen(choix) { if (!examenEnCours) return; if (choix === questionsExamen[indexExamen].bon) scoreExamen++; indexExamen++; afficherQuestionExamen(); }
+function finirExamen(tempsEcoule) { clearInterval(timerExamen); examenEnCours = false; let box = document.getElementById('examenBox'); let msg = tempsEcoule ? "⏰ Temps écoulé !" : "🎉 Examen terminé !"; let mention = scoreExamen >= 16 ? "Mention Très Bien ! 👑" : scoreExamen >= 12 ? "Tu as la moyenne !" : "On recommence !"; box.innerHTML = "<p><b>" + msg + "</b></p><p>Score : " + scoreExamen + " / 20</p><p>" + mention + "</p>"; document.getElementById('scoreExamen').textContent = "⭐ Score Examen : " + scoreExamen + " / 20"; if (scoreExamen >= 16) localStorage.setItem('nova_badge_examen', 'oui'); ajouterPoints(scoreExamen*2, "Examen terminé !"); mettreAJourNiveau(); }
+function arreterExamen() { clearInterval(timerExamen); examenEnCours = false; document.getElementById('examenBox').innerHTML = "<p>Examen arrêté.</p>"; document.getElementById('chronoExamen').textContent = "Chrono : 20:00"; }
+let PROGRAMME = {
+  "CM2": { "Maths": ["1. Nombres jusqu'à 1 000 000", "2. Fractions simples"], "Francais": ["1. Conjugaison"], "Histoire": ["1. Révolution"], "SVT": ["1. Corps humain"], "Physique": ["1. Électricité"], "Anglais": ["1. Se présenter"] },
+  "6e": { "Maths": ["1. Nombres décimaux"], "Francais": ["1. Récit"], "Histoire": ["1. Antiquité"], "SVT": ["1. Cellule"], "Physique": ["1. Matière"], "Anglais": ["1. Present simple"] },
+  "5e": { "Maths": ["1. Fractions"], "Francais": ["1. Voyage"], "Histoire": ["1. Moyen Âge"], "SVT": ["1. Respiration"], "Physique": ["1. Eau"], "Anglais": ["1. Past simple"] },
+  "4e": { "Maths": ["1. Puissances", "2. Pythagore"], "Francais": ["1. Lettre"], "Histoire": ["1. Révolution"], "SVT": ["1. Reproduction"], "Physique": ["1. U = R x I"], "Anglais": ["1. Present perfect"] },
+  "3e": { "Maths": ["1. Fonctions", "2. Équations"], "Francais": ["1. Autobiographie"], "Histoire": ["1. Guerres mondiales"], "SVT": ["1. Immunologie"], "Physique": ["1. Énergie"], "Anglais": ["1. Voix passive"] },
+  "2nde": { "Maths": ["1. Fonctions", "2. Vecteurs"], "Francais": ["1. Roman"], "Histoire": ["1. Révolution"], "SVT": ["1. Cellule"], "Physique": ["1. Mécanique"], "Anglais": ["1. Tous les temps"] },
+  "1ere": { "Maths": ["1. Suites", "2. Dérivation"], "Francais": ["1. Bac de français"], "Histoire": ["1. Révolution"], "SVT": ["1. Génétique"], "Physique": ["1. Énergie"], "Anglais": ["1. Grammaire"] },
+  "Terminale": { "Maths": ["1. Limites", "2. Primitives"], "Francais": ["1. Bac dissertation"], "Histoire": ["1. 2nde Guerre"], "SVT": ["1. Génétique"], "Physique": ["1. Ondes"], "Anglais": ["1. Bac essai"] }
+};
+function afficherProgramme() { let niveau = document.getElementById('niveauChoisi').value; let matiere = document.getElementById('matiereChoisie').value; let liste = PROGRAMME[niveau][matiere]; let html = "<p><b>Programme " + niveau + " - " + matiere + "</b></p>"; for (let i = 0; i < liste.length; i++) { html += "<p>📖 " + liste[i] + " <button onclick=\"demanderExplication('" + liste[i].replace(/'/g, "") + "')\">Explique-moi</button></p>"; } document.getElementById('programmeBox').innerHTML = html; faireParlerNova("Voilà ton programme de " + niveau + " en " + matiere + "."); }
+function demanderExplication(chapitre) { document.getElementById('question').value = "Explique-moi " + chapitre; envoyer(); }
+async function envoyerPhoto(event) { let fichier = event.target.files[0]; if (!fichier) return; let lecteur = new FileReader(); lecteur.onload = async function(e) { let zone = document.getElementById('photoZone'); zone.innerHTML = "<p><b>Toi :</b> a envoyé une photo 📸</p><img src='" + e.target.result + "' style='max-width:100%; border-radius:12px;'><p><b>NOVA :</b> Je lis ta photo... 👀</p>"; let cle = localStorage.getItem('nova_groq_key'); if (!cle) { ajouterMessage("NOVA : J'ai bien reçu ta photo ! Mets ta clé IA verte. C'est quoi la 1ère question ?"); return; } try { let reponse = await fetch("https://api.groq.com/openai/v1/chat/completions", { method: "POST", headers: { "Authorization": "Bearer " + cle, "Content-Type": "application/json" }, body: JSON.stringify({ model: "meta-llama/llama-4-scout-17b-16e-instruct", messages: [ {role: "system", content: "Tu t'appelles NOVA. Tu regardes la photo d'un devoir. Tu ne donnes JAMAIS la reponse directe."}, {role: "user", content: [{type: "text", text: "Lis ce devoir et aide-moi pour la 1ere question, sans donner la reponse directe."}, {type: "image_url", image_url: {url: e.target.result}}]} ] }) }); let data = await reponse.json(); if (data.choices && data.choices[0]) ajouterMessage("NOVA : " + data.choices[0].message.content); else ajouterMessage("NOVA : Je n'arrive pas à lire, recopie-moi la 1ère question."); } catch(err) { ajouterMessage("NOVA : Je n'arrive pas à lire, recopie-moi la 1ère question."); } }; lecteur.readAsDataURL(fichier); }
+afficherUtilisateur(); afficherProfil(); mettreAJourNiveau();
+</script>
+</body>
+</html>
