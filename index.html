@@ -1,326 +1,267 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<title>NOVA - Ton aide devoirs</title>
-<style>
-body { background: #0f0f1a; color: white; font-family: Arial; text-align: center; }
-header { background: linear-gradient(90deg, #7c3aed, #f97316); padding: 20px; font-size: 24px; font-weight: bold; }
-.card { background: #1a1a2e; border-radius: 16px; padding: 20px; margin: 20px; }
-button { background: white; color: black; border: 0; padding: 12px 20px; border-radius: 999px; font-weight: bold; cursor: pointer; margin: 5px; }
-input { padding: 12px; border-radius: 999px; border: 0; width: 70%; }
-.badge { background: #f97316; padding: 6px 12px; border-radius: 999px; display: inline-block; margin: 3px; font-size: 13px; font-weight: bold; }
-.niveauBox { background: #252545; padding: 12px; border-radius: 12px; }
-.barre { background: #444; height: 14px; border-radius: 999px; overflow: hidden; }
-.barreFill { background: linear-gradient(90deg, #7c3aed, #f97316); height: 100%; width: 0%; transition: 0.5s; }
-.noteLigne { background: #252545; padding: 10px; border-radius: 10px; margin: 5px 0; }
-.jour { background: #1a1a2e; border-left: 5px solid #f97316; padding: 10px; margin: 8px 0; border-radius: 8px; }
-</style>
-</head>
-<body>
-<header>✨ NOVA - Ton aide devoirs<br><span style="font-size:14px; font-weight:normal;">T'es bloqué ? On débloque ensemble, doucement, promis.</span></header>
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><title>NOVA - Ton aide devoirs</title>
+<style>body{background:#0f0f1a;color:#fff;font-family:Arial;text-align:center;margin:0}header{background:linear-gradient(90deg,#7c3aed,#f97316);padding:18px;font-size:22px;font-weight:bold}.card{background:#1a1a2e;border-radius:14px;padding:16px;margin:14px}button{background:#fff;color:#000;border:0;padding:10px 16px;border-radius:999px;font-weight:bold;cursor:pointer;margin:4px}input,select{padding:10px;border-radius:999px;border:0}input{width:65%}.badge{background:#f97316;padding:5px 10px;border-radius:999px;display:inline-block;margin:2px;font-size:12px;font-weight:bold}.barre{background:#444;height:12px;border-radius:999px;overflow:hidden}.fill{background:linear-gradient(90deg,#7c3aed,#f97316);height:100%;width:0%}.box{background:#252545;padding:12px;border-radius:12px;text-align:left;margin-top:10px}.jour{border-left:4px solid #f97316;padding:8px;margin:6px 0;border-radius:8px;background:#1a1a2e}</style></head>
+<body><header>✨ NOVA - Ton aide devoirs<br><span style="font-size:13px;font-weight:normal">T'es bloqué ? On débloque ensemble, doucement, promis.</span></header>
 
-<div class="card">
-<h2>Bienvenue sur NOVA</h2><p id="userEmail"></p>
-<p id="profilNova">Mets ton prénom et ta classe 👇</p>
-<button onclick="loginGoogle()">Continuer avec Google / Gmail</button>
-<p>ou ton adresse Gmail :</p>
-<input id="emailInput" placeholder="ton-prenom@gmail.com">
-<button onclick="loginEmail()">Entrer</button>
-<br><br>
-<input id="prenomInput" placeholder="Ton prénom, ex : Léo">
-<select id="classeInput" style="padding:12px; border-radius:999px; border:0;">
-<option value="CM2">CM2</option><option value="6e">6e</option><option value="5e">5e</option><option value="4e">4e</option><option value="3e">3e</option><option value="2nde">2nde</option><option value="1ere">1ère</option><option value="Terminale">Terminale</option>
-</select>
-<button onclick="sauverProfil()">Mémoriser 🧠</button>
-</div>
+<div class="card"><h2>Bienvenue</h2><p id="userEmail"></p><p id="profilNova">Mets ton prénom et ta classe 👇</p>
+<button onclick="login()">Continuer avec Google / Gmail</button><br><br><input id="emailInput" placeholder="ton-prenom@gmail.com"><button onclick="loginE()">Entrer</button><br><br>
+<input id="prenomInput" placeholder="Ton prénom" style="width:30%"><select id="classeInput"><option>CM2</option><option>6e</option><option>5e</option><option>4e</option><option>3e</option><option>2nde</option><option>1ere</option><option>Terminale</option></select><button onclick="sauverProfil()">Mémoriser 🧠</button></div>
 
-<div class="card">
-<h2>🏆 Tes points, ton niveau, tes badges</h2>
-<div class="niveauBox"><p id="texteNiveau">Niveau : Débutant 🌱 - 0 pts</p><div class="barre"><div id="barreNiveau" class="barreFill"></div></div><p id="texteProchain"></p><p id="texteSerie"></p></div>
-<br><div id="badgesZone"></div>
-</div>
+<div class="card"><h2>🏆 Points / Niveau / Badges</h2><p id="texteNiveau"></p><div class="barre"><div id="barreNiveau" class="fill"></div></div><p id="texteProchain"></p><p id="texteSerie"></p><div id="badgesZone"></div></div>
 
-<div class="card">
-<h2>💬 Discute avec NOVA - Elle sait TOUT le programme !</h2>
-<p>Tu peux lui demander n'importe quel chapitre : <br>Ex : "Explique-moi les fractions" / "C'est quoi la photosynthèse ?" / "C'est quoi la Révolution ?" / "Explique-moi la dérivation"</p>
-<div id="chat" style="text-align:left; background:#252545; padding:15px; border-radius:12px;">
-<p><b>NOVA :</b> Salut ! Moi c'est Nova ✨ Dis-moi ton chapitre, je t'explique. Je connais tout le programme de CM2 à Terminale !</p>
-</div>
-<br>
-<input id="question" placeholder="Ex : Explique-moi Pythagore, les fractions, la Révolution...">
-<button onclick="envoyer()">Envoyer</button><br><br>
-<button onclick="mettreCleIA()" style="background:#10b981; color:white;">🔑 Mettre ma clé IA secrète - Pour qu'elle réponde à TOUT</button>
-<p>📸 Envoie une photo de ton devoir :</p>
-<input type="file" id="photoInput" accept="image/*" onchange="envoyerPhoto(event)" style="background:white; color:black; padding:10px; border-radius:10px; width:90%;">
-<div id="photoZone"></div>
-<br><br>
-<button onclick="envoyerExemple('Explique-moi Pythagore')">Pythagore</button>
-<button onclick="envoyerExemple('Explique-moi les fractions')">Fractions</button>
-<button onclick="envoyerExemple('Explique-moi la Révolution française')">Révolution</button>
-<button onclick="envoyerExemple('Explique-moi la photosynthèse')">Photosynthèse</button>
-<button onclick="envoyerExemple('Explique-moi la dérivation')">Dérivation</button>
-<button onclick="envoyerExemple('Explique-moi le passé simple')">Passé simple</button>
-</div>
+<div class="card"><h2>💬 NOVA - Elle sait TOUT le programme CM2 à Terminale</h2>
+<div id="chat" class="box"><p><b>NOVA :</b> Salut ! Dis-moi ton chapitre, je t'explique. Je connais tout de CM2 à Terminale !</p></div><br>
+<input id="question" placeholder="Ex : Pythagore, fractions, Révolution, photosynthèse, dérivation..."><button onclick="envoyer()">Envoyer</button><br><br>
+<button onclick="mettreCleIA()" style="background:#10b981;color:#fff">🔑 Mettre ma clé IA - Pour répondre à TOUT</button><br><br>
+<input type="file" accept="image/*" onchange="envoyerPhoto(event)" style="background:#fff;color:#000"><div id="photoZone"></div><br>
+<button onclick="ex('Pythagore')">Pythagore</button><button onclick="ex('fractions')">Fractions</button><button onclick="ex('Révolution française')">Révolution</button><button onclick="ex('photosynthèse')">Photosynthèse</button><button onclick="ex('dérivation')">Dérivation</button></div>
 
-<div class="card">
-<h2>🧮 Calculatrice de moyenne</h2>
-<div id="notesBox">
-<div class="noteLigne"><input class="matiereNote" placeholder="Maths" style="width:35%;"><input class="valeurNote" type="number" placeholder="Note /20" style="width:25%;"><input class="coefNote" type="number" placeholder="Coef" value="1" style="width:20%;"></div>
-<div class="noteLigne"><input class="matiereNote" placeholder="Français" style="width:35%;"><input class="valeurNote" type="number" placeholder="Note /20" style="width:25%;"><input class="coefNote" type="number" placeholder="Coef" value="1" style="width:20%;"></div>
-</div>
-<button onclick="ajouterLigneNote()">+ Ajouter une matière</button>
-<button onclick="calculerMoyenne()" style="background:#10b981; color:white;">Calculer ma moyenne 🧮</button>
-<br><br>
-<select id="objectifMoyenne" style="padding:12px; border-radius:999px; border:0;"><option value="10">Objectif 10</option><option value="12">Objectif 12</option><option value="15" selected>Objectif 15</option><option value="18">Objectif 18</option></select>
-<div id="resultatMoyenne" style="text-align:left; background:#252545; padding:15px; border-radius:12px; margin-top:15px;"><p>Mets tes notes et clique 👆</p></div>
-</div>
+<div class="card"><h2>🧮 Moyenne</h2><div id="notesBox"><div><input class="matiereNote" placeholder="Maths" style="width:30%"><input class="valeurNote" type="number" placeholder="Note" style="width:20%"><input class="coefNote" type="number" value="1" style="width:15%"></div><div><input class="matiereNote" placeholder="Français" style="width:30%"><input class="valeurNote" type="number" placeholder="Note" style="width:20%"><input class="coefNote" type="number" value="1" style="width:15%"></div></div>
+<button onclick="ajouterLigneNote()">+ Matière</button><button onclick="calculerMoyenne()" style="background:#10b981;color:#fff">Calculer 🧮</button>
+<select id="objectifMoyenne"><option value="10">Obj 10</option><option value="12">Obj 12</option><option value="15" selected>Obj 15</option><option value="18">Obj 18</option></select><div id="resultatMoyenne" class="box">Mets tes notes 👆</div></div>
 
-<div class="card">
-<h2>📅 Planning de révisions</h2>
-<input id="joursInput" type="number" placeholder="Ex : 10" style="width:120px;">
-<select id="examenChoisi" style="padding:12px; border-radius:999px; border:0;"><option value="Brevet">Brevet</option><option value="Bac">Bac</option></select>
-<button onclick="fairePlanning()" style="background:#f97316; color:white;">Fais-moi mon planning 📅</button>
-<div id="planningBox" style="text-align:left; background:#252545; padding:15px; border-radius:12px; margin-top:15px;"><p>Ex : 10 jours + Brevet 👆</p></div>
-</div>
+<div class="card"><h2>📅 Planning</h2><input id="joursInput" type="number" placeholder="Jours ex:10" style="width:120px"><select id="examenChoisi"><option>Brevet</option><option>Bac</option></select><button onclick="fairePlanning()" style="background:#f97316;color:#fff">Fais mon planning 📅</button><div id="planningBox" class="box">Ex : 10 jours + Brevet 👆</div></div>
 
-<div class="card">
-<h2>📸 Photo -> Exercice question par question</h2>
-<input type="file" id="photoDevoirInput" accept="image/*" onchange="decouperDevoir(event)" style="background:white; color:black; padding:10px; border-radius:10px; width:90%;">
-<div id="devoirDecoupeBox" style="text-align:left; background:#252545; padding:15px; border-radius:12px; margin-top:15px;"><p>Prends en photo ton devoir 👆</p></div>
-<p id="progressionDevoir">Progression : 0 / 0</p>
-</div>
+<div class="card"><h2>📸 Photo -> Devoir question par question</h2><input type="file" accept="image/*" onchange="decouperDevoir(event)" style="background:#fff;color:#000"><div id="devoirDecoupeBox" class="box">Photo ton devoir 👆</div><p id="progressionDevoir">Progression : 0 / 0</p></div>
 
-<div class="card">
-<h2>📖 Scan de leçon -> Quiz</h2>
-<input type="file" id="photoLeconInput" accept="image/*" onchange="quizSurLecon(event)" style="background:white; color:black; padding:10px; border-radius:10px; width:90%;">
-<div id="quizLeconBox" style="text-align:left; background:#252545; padding:15px; border-radius:12px; margin-top:15px;"><p>Prends en photo ta leçon 👆</p></div>
-</div>
+<div class="card"><h2>📖 Scan leçon -> Quiz</h2><input type="file" accept="image/*" onchange="quizSurLecon(event)" style="background:#fff;color:#000"><div id="quizLeconBox" class="box">Photo ta leçon 👆</div></div>
 
-<div class="card">
-<h2>♾️ Exercices infinis</h2>
-<button onclick="exerciceInfini('Maths')">♾️ Maths</button>
-<button onclick="exerciceInfini('Francais')">♾️ Français</button>
-<button onclick="exerciceInfini('Histoire')">♾️ Histoire</button>
-<div id="exerciceBox" style="text-align:left; background:#252545; padding:15px; border-radius:12px; margin-top:15px;"><p>Clique 👆</p></div>
-</div>
+<div class="card"><h2>♾️ Exercices infinis</h2><button onclick="exerciceInfini('Maths')">♾️ Maths</button><button onclick="exerciceInfini('Francais')">♾️ Français</button><button onclick="exerciceInfini('Histoire')">♾️ Histoire</button><div id="exerciceBox" class="box">Clique 👆</div></div>
 
-<div class="card">
-<h2>📚 Programme CM2 à Terminale - Clique sur Explique-moi</h2>
-<select id="niveauChoisi" style="padding:12px; border-radius:999px; border:0; margin:5px;"><option value="CM2">CM2</option><option value="6e">6e</option><option value="5e">5e</option><option value="4e">4e</option><option value="3e">3e</option><option value="2nde">2nde</option><option value="1ere">1ère</option><option value="Terminale">Terminale</option></select>
-<select id="matiereChoisie" style="padding:12px; border-radius:999px; border:0; margin:5px;"><option value="Maths">Maths</option><option value="Francais">Français</option><option value="Histoire">Histoire-Géo</option><option value="SVT">SVT</option><option value="Physique">Physique-Chimie</option><option value="Anglais">Anglais</option></select>
-<br><br><button onclick="afficherProgramme()">Voir mon programme 📚</button>
-<div id="programmeBox" style="text-align:left; background:#252545; padding:15px; border-radius:12px; margin-top:15px;"><p>Choisis et clique 👆</p></div>
-</div>
+<div class="card"><h2>📚 VRAI Programme COMPLET CM2 à Terminale</h2>
+<select id="niveauChoisi"><option>CM2</option><option>6e</option><option>5e</option><option>4e</option><option>3e</option><option>2nde</option><option>1ere</option><option>Terminale</option></select>
+<select id="matiereChoisie"><option>Maths</option><option>Francais</option><option>Histoire-Geo</option><option>SVT</option><option>Physique-Chimie</option><option>Anglais</option><option>Philo</option><option>SES</option><option>Techno</option><option>EMC</option><option>EPS</option><option>Arts</option></select><br><br><button onclick="afficherProgramme()">Voir mon programme 📚</button><div id="programmeBox" class="box">Choisis 👆</div></div>
 
-<div class="card">
-<h2>🎯 Quiz</h2>
-<button onclick="lancerQuiz('Maths')">Maths</button>
-<button onclick="lancerQuiz('Histoire')">Histoire</button>
-<button onclick="lancerQuiz('SVT')">SVT</button>
-<br><br><button onclick="lancerRevisionBrevet()" style="background:#f97316; color:white;">🎓 BREVET - 50 questions</button>
-<br><button onclick="lancerRevisionBac()" style="background:#7c3aed; color:white;">🎓 BAC - 50 questions</button>
-<div id="quizBox" style="text-align:left; background:#252545; padding:15px; border-radius:12px; margin-top:15px;"><p>Choisis 👆</p></div>
-<p id="scoreQuiz">⭐ Score : 0 pts</p>
-</div>
+<div class="card"><h2>🎯 Quiz</h2><button onclick="lancerQuiz('Maths')">Maths</button><button onclick="lancerQuiz('Histoire')">Histoire</button><button onclick="lancerQuiz('SVT')">SVT</button><br><br><button onclick="lancerRevision('Brevet')" style="background:#f97316;color:#fff">🎓 BREVET - 50 questions</button><br><button onclick="lancerRevision('Bac')" style="background:#7c3aed;color:#fff">🎓 BAC - 50 questions</button><div id="quizBox" class="box">Choisis 👆</div><p id="scoreQuiz">⭐ Score : 0 pts</p></div>
 
-<div class="card" style="border: 3px solid red;">
-<h2>⏱️ MODE EXAMEN</h2>
-<p id="chronoExamen" style="font-size:28px; font-weight:bold; color:#ff6b6b;">Chrono : 20:00</p>
-<button style="background:#ff0000; color:white;" onclick="lancerExamen('Brevet')">🚨 EXAMEN BREVET - 20 questions</button>
-<br><button style="background:#ff0000; color:white;" onclick="lancerExamen('Bac')">🚨 EXAMEN BAC - 20 questions</button>
-<br><button onclick="arreterExamen()">Arrêter</button>
-<div id="examenBox" style="text-align:left; background:#252545; padding:15px; border-radius:12px; margin-top:15px;"><p>Choisis 👆</p></div>
-<p id="scoreExamen">⭐ Score Examen : 0 / 20</p>
-</div>
+<div class="card" style="border:3px solid red"><h2>⏱️ MODE EXAMEN</h2><p id="chronoExamen" style="font-size:26px;font-weight:bold;color:#ff6b6b">Chrono : 20:00</p><button style="background:#f00;color:#fff" onclick="lancerExamen('Brevet')">🚨 EXAMEN BREVET - 20 questions</button><br><button style="background:#f00;color:#fff" onclick="lancerExamen('Bac')">🚨 EXAMEN BAC - 20 questions</button><br><button onclick="arreterExamen()">Arrêter</button><div id="examenBox" class="box">Choisis 👆</div><p id="scoreExamen">⭐ Score Examen : 0 / 20</p></div>
 
 <script>
-function sauverProfil(){let p=document.getElementById('prenomInput').value;let c=document.getElementById('classeInput').value;if(!p){alert("Mets ton prénom !");return;}localStorage.setItem('nova_prenom',p);localStorage.setItem('nova_classe',c);afficherProfil();alert("C'est noté "+p+" ! T'es en "+c+" 🧠");}
-function afficherProfil(){let p=localStorage.getItem('nova_prenom');let c=localStorage.getItem('nova_classe');if(p){document.getElementById('profilNova').textContent="Salut "+p+" ! T'es en "+c+", je me souviens de toi 🧠";document.getElementById('niveauChoisi').value=c;}}
-let totalPoints=parseInt(localStorage.getItem('nova_points')||0);
-function ajouterPoints(nb,raison){totalPoints+=nb;localStorage.setItem('nova_points',totalPoints);mettreAJourNiveau();if(raison)alert("+"+nb+" pts ! "+raison);}
-function mettreAJourNiveau(){let niveau="Débutant 🌱",reste=100-totalPoints,pourcent=totalPoints;if(totalPoints>=500){niveau="Boss 👑";reste=0;pourcent=100;}else if(totalPoints>=300){niveau="Expert 💪";reste=500-totalPoints;pourcent=(totalPoints-300)/200*100;}else if(totalPoints>=100){niveau="Apprenti 📚";reste=300-totalPoints;pourcent=(totalPoints-100)/200*100;}document.getElementById('texteNiveau').textContent="Niveau : "+niveau+" - "+totalPoints+" pts";document.getElementById('barreNiveau').style.width=pourcent+"%";document.getElementById('texteProchain').textContent=reste>0?"Plus que "+reste+" pts pour le niveau suivant !":"T'es au max ! 👑";document.getElementById('texteSerie').textContent="🔥 Série : "+(localStorage.getItem('nova_serie')||0)+" jour";let b="";b+=totalPoints>=50?"<span class='badge'>✅ Maths</span>":"<span class='badge'>🔒 Maths</span>";b+=localStorage.getItem('nova_badge_brevet')?"<span class='badge'>✅ 50/50 Brevet</span>":"<span class='badge'>🔒 50/50 Brevet</span>";b+=localStorage.getItem('nova_badge_bac')?"<span class='badge'>✅ 50/50 Bac</span>":"<span class='badge'>🔒 50/50 Bac</span>";document.getElementById('badgesZone').innerHTML=b;}
-function loginGoogle(){let e=prompt("Entre ton Gmail :");if(e&&e.includes('@')){localStorage.setItem('nova_user',e);alert("Bienvenue "+e+" !");afficherUtilisateur();}}
-function loginEmail(){let e=document.getElementById('emailInput').value;if(e&&e.includes('@')){localStorage.setItem('nova_user',e);alert("Bienvenue "+e+" !");afficherUtilisateur();}else{alert("Mets une vraie adresse avec @");}}
-function afficherUtilisateur(){let e=localStorage.getItem('nova_user');if(e)document.getElementById('userEmail').textContent="Connecté : "+e;}
-function mettreCleIA(){let cle=prompt("Colle ta clé Groq qui commence par gsk_ :");if(cle&&cle.startsWith("gsk_")){localStorage.setItem('nova_groq_key',cle);alert("Super ! Maintenant NOVA répond à TOUT !");}else{alert("Cette clé ne commence pas par gsk_");}}
+// ---------- BASE ----------
+let P=parseInt(localStorage.getItem('nova_points')||0);
+function sauverProfil(){let p=document.getElementById('prenomInput').value,c=document.getElementById('classeInput').value;if(!p)return alert("Mets ton prénom !");localStorage.setItem('nova_prenom',p);localStorage.setItem('nova_classe',c);afficherProfil();alert("Noté "+p+" ! T'es en "+c+" 🧠");}
+function afficherProfil(){let p=localStorage.getItem('nova_prenom'),c=localStorage.getItem('nova_classe');if(p){document.getElementById('profilNova').textContent="Salut "+p+" ! T'es en "+c+", je me souviens de toi 🧠";document.getElementById('niveauChoisi').value=c;}}
+function addPts(n,r){P+=n;localStorage.setItem('nova_points',P);majNiveau();if(r)alert("+"+n+" pts ! "+r);}
+function majNiveau(){let niv=P>=500?"Boss 👑":P>=300?"Expert 💪":P>=100?"Apprenti 📚":"Débutant 🌱",reste=P>=500?0:P>=300?500-P:P>=100?300-P:100-P,pc=P>=500?100:P>=300?(P-300)/2:P>=100?(P-100)/2:P;document.getElementById('texteNiveau').textContent="Niveau : "+niv+" - "+P+" pts";document.getElementById('barreNiveau').style.width=pc+"%";document.getElementById('texteProchain').textContent=reste?"Plus que "+reste+" pts !":"T'es au max ! 👑";document.getElementById('texteSerie').textContent="🔥 Série : "+(localStorage.getItem('nova_serie')||0)+" jour";let b=(P>=50?"✅ Maths ":"🔒 Maths ")+(localStorage.getItem('nova_badge_brevet')?"✅ 50/50 Brevet ":"🔒 50/50 Brevet ")+(localStorage.getItem('nova_badge_bac')?"✅ 50/50 Bac":"🔒 50/50 Bac");document.getElementById('badgesZone').innerHTML="<span class='badge'>"+b+"</span>";}
+function login(){let e=prompt("Ton Gmail :");if(e&&e.includes('@')){localStorage.setItem('nova_user',e);afficherUser();}}
+function loginE(){let e=document.getElementById('emailInput').value;if(e&&e.includes('@')){localStorage.setItem('nova_user',e);afficherUser();}else alert("Mets une vraie adresse avec @");}
+function afficherUser(){let e=localStorage.getItem('nova_user');if(e)document.getElementById('userEmail').textContent="Connecté : "+e;}
+function mettreCleIA(){let c=prompt("Colle ta clé Groq gsk_ :");if(c&&c.startsWith("gsk_")){localStorage.setItem('nova_groq_key',c);alert("Super ! NOVA répond à TOUT !");}else alert("Doit commencer par gsk_");}
 
-// ===== IA QUI CONNAIT TOUT LE PROGRAMME =====
-async function demanderIA(question){
-  let cle=localStorage.getItem('nova_groq_key'); if(!cle) return null;
-  try{
-    let r=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{"Authorization":"Bearer "+cle,"Content-Type":"application/json"},body:JSON.stringify({model:"llama-3.1-8b-instant",messages:[
-      {role:"system",content:"Tu t'appelles NOVA, grande soeur gentille, patiente, drole, qui aide les eleves du CM2 a la Terminale, dans TOUTES les matieres : Maths, Francais, Histoire-Geo, SVT, Physique-Chimie, Anglais, Philo, SES, Technologie. Tu connais TOUT le programme officiel de CM2 a Terminale. Tu ne donnes JAMAIS la reponse directe d'un devoir. Tu expliques doucement, avec un exemple simple et concret, en francais simple, comme si tu parlais a ton petit frere. Tu donnes la formule, un exemple chiffre, puis tu demandes a l'eleve d'essayer. Tu termines en demandant s'il a compris. Tu ne te moques jamais."},
-      {role:"user",content:question}
-    ]})});
-    let d=await r.json(); if(d.choices&&d.choices[0]) return d.choices[0].message.content; return null;
-  }catch(e){return null;}
-}
-async function envoyer(){
-  let q=document.getElementById('question').value; if(!q) return;
-  ajouterMessage("Toi : "+q); document.getElementById('question').value="";
-  ajouterMessage("NOVA : Je réfléchis... ✨");
-  let prenom=localStorage.getItem('nova_prenom')||""; let classe=localStorage.getItem('nova_classe')||"";
-  let reponseIA=await demanderIA(q+" (L'élève s'appelle "+prenom+", il est en "+classe+". Explique en fonction de son niveau, avec un exemple simple.)");
-  let chat=document.getElementById('chat'); chat.lastChild.remove();
-  if(reponseIA) ajouterMessage("NOVA : "+reponseIA);
-  else ajouterMessage("NOVA : "+reponseNova(q));
-}
-function envoyerExemple(t){document.getElementById('question').value=t; envoyer();}
-function ajouterMessage(t){let c=document.getElementById('chat');let p=document.createElement('p');p.textContent=t;c.appendChild(p);if(t.startsWith("NOVA")) faireParlerNova(t.replace("NOVA : ",""));}
-function faireParlerNova(t){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();let v=new SpeechSynthesisUtterance(t);v.lang="fr-FR";v.rate=0.9;let vf=speechSynthesis.getVoices().filter(x=>x.lang.startsWith('fr'));if(vf.length>0)v.voice=vf[0];speechSynthesis.speak(v);}
-
-// ===== TOUTES LES REPONSES POUR TOUS LES PROGRAMMES =====
-function reponseNova(q){
-  let t=q.toLowerCase();
-  // --- MATHS CM2 ---
-  if(t.includes('addition')||t.includes('soustraction')) return "CM2 Addition / Soustraction : 245+137=382. Tu additionnes unités, dizaines, centaines. Soustraction : 542-238=304. Donne-moi ton calcul.";
-  if(t.includes('multiplication')||t.includes('table')) return "CM2 Multiplication : 7x8=56. Astuce : 7x10-7x2=70-14=56. Table de 9 : 9x3=27 car 10x3-3=27. Donne-moi ta table.";
-  if(t.includes('division')) return "CM2 / 6e Division : 48/6=8 car 6x8=48. Avec reste : 50/6=8 reste 2 car 6x8=48 et 50-48=2. Donne-moi ta division.";
-  if(t.includes('nombre décimal')||t.includes('décimaux')||t.includes('decimal')) return "6e Nombres décimaux : 2,5+1,3=3,8. Tu alignes les virgules ! 2,5 = 2 unités + 5 dixièmes. Comparer : 2,5 > 2,45. Donne-moi tes nombres.";
-  if(t.includes('périmètre')||t.includes('perimetre')||t.includes('aire')) return "6e Périmètre / Aire : Carré : Périmètre = côté x 4, Aire = côté x côté. Rectangle : Périmètre = (L+l)x2, Aire = L x l. Triangle : Aire = (base x hauteur)/2. Ex : côté 5 => P=20, Aire=25.";
-  if(t.includes('proportionnalité')||t.includes('proportionnalite')||t.includes('pourcentage')) return "6e / 5e Proportionnalité : 3 croissants = 6€, alors 1 = 2€. Pourcentage : 50% de 80 = 40 (80x50/100). Donne-moi ton problème.";
-  if(t.includes('nombres relatifs')||t.includes('relatif')) return "5e Nombres relatifs : -3 + 5 = 2. -2 - 3 = -5. Astuce : sur une droite, à droite c'est +, à gauche c'est -. Ex : température -2° + 5° = 3°.";
-  if(t.includes('symétrie')||t.includes('symetrie')) return "5e Symétrie centrale : Tu retournes la figure à 180°. Le centre est le milieu. Ex : le symétrique d'un point A par rapport à O, c'est A' tel que O est le milieu de AA'.";
-  if(t.includes('parallélogramme')||t.includes('parallelogramme')||t.includes('triangle')) return "5e Triangles / Parallélogrammes : Parallélogramme : côtés opposés parallèles et égaux. Triangle : somme des angles = 180°. Ex : si 2 angles = 60° et 70°, le 3e = 50°.";
-  // --- MATHS 4e / 3e ---
-  if(t.includes('pythagore')) return "4e Pythagore : a²+b²=c². Ex : a=3, b=4 => c²=9+16=25 => c=5. Réciproque : si a²+b²=c² alors c'est rectangle. Donne-moi tes 2 côtés.";
-  if(t.includes('thales')) return "4e Thalès : Si 2 droites parallèles coupées par 2 sécantes, AB/AC = AD/AE. Ex : AB=2, AC=4, AD=3 => AE=6. Décris-moi ton schéma.";
-  if(t.includes('puissance')) return "4e Puissances : 2³=8. Règles : a^n x a^m = a^(n+m). a^n / a^m = a^(n-m). (a^n)^m = a^(n x m). a^0=1. Ex : 2² x 2³ = 2^5=32.";
-  if(t.includes('calcul litteral')||t.includes('litteral')||t.includes('développer')||t.includes('developper')||t.includes('factoriser')) return "4e Calcul littéral : 3x+2x=5x. Développer : 2(x+3)=2x+6. Factoriser : 2x+6=2(x+3). Double distributivité : (x+2)(x+3)=x²+5x+6.";
-  if(t.includes('probabilite')||t.includes('proba')) return "4e / 3e Probabilités : Proba = favorables / possibles. Dé : proba 6 = 1/6, proba pair = 1/2. Arbre : tu multiplies sur les branches.";
-  if(t.includes('fraction')) return "5e / 4e Fractions : Addition même dénominateur. 1/2+1/3=5/6. Multiplication : haut x haut, bas x bas. 2/3 x 3/4 = 6/12=1/2. Simplifier : 12/18=2/3.";
-  if(t.includes('equation')) return "4e / 3e Équations : 2x+3=11 => 2x=8 => x=4. Vérification : 2x4+3=11. Produit : (x-2)(x+3)=0 => x=2 ou x=-3. Envoie-moi ton équation.";
-  if(t.includes('inequation')) return "3e Inéquations : 2x+3<11 => x<4. ATTENTION : si tu multiplies par un négatif, tu inverses le signe ! -2x<6 => x>-3.";
-  if(t.includes('fonction')&&!t.includes('carre')) return "3e / 2nde Fonctions : f(x)=2x+3. Si x=4 => f(4)=11. Antécédent de 11 : 2x+3=11 => x=4. Tableau : x=0=>3, x=1=>5.";
-  if(t.includes('trigonometrie')||t.includes('cosinus')||t.includes('sinus')||t.includes('tangente')) return "3e Trigonométrie : cos = adjacent / hypoténuse, sin = opposé / hypoténuse, tan = opposé / adjacent. Ex : adjacent=3, hypoténuse=5 => cos=0,6.";
-  if(t.includes('statistique')||t.includes('moyenne')||t.includes('mediane')) return "3e Statistiques : Moyenne = somme / nombre. Notes 10,12,14 => moyenne 12. Médiane = valeur du milieu. Étendue = max - min. Utilise ma calculatrice de moyenne en haut !";
-  if(t.includes('pgcd')||t.includes('arithmetique')) return "3e Arithmétique : PGCD de 12 et 18 = 6. Pour simplifier 12/18, divise par 6 => 2/3. Nombres premiers : 2,3,5,7,11...";
-  // --- MATHS 2nde / 1ere / Term ---
-  if(t.includes('vecteur')) return "2nde Vecteurs : Flèche. Chasles : AB+BC=AC. Si A(1,2) et B(4,6), vecteur AB=(3,4). 2 vecteurs égaux = même direction, sens, longueur.";
-  if(t.includes('second degre')||t.includes('delta')) return "2nde / 1ère Second degré : ax²+bx+c=0. Delta=b²-4ac. Ex : x²-3x+2=0 => Delta=1 => x1=1, x2=2. Si Delta<0, pas de solution.";
-  if(t.includes('affine')) return "2nde Fonction affine : f(x)=ax+b. a=pente, b=ordonnée. Ex : f(x)=2x+1. Si a>0 ça monte, si a<0 ça descend.";
-  if(t.includes('fonction carre')||t.includes('parabole')) return "2nde Fonction carré : f(x)=x². Parabole en U. f(2)=4, f(-2)=4. Minimum en 0.";
-  if(t.includes('suite')) return "1ère Suites : Arithmétique : on ajoute pareil. 2,5,8,11... on ajoute 3. Un=U0+n x r. Géométrique : on multiplie. 2,6,18... x3. Un=U0 x q^n.";
-  if(t.includes('derivation')||t.includes('derivee')) return "1ère Dérivation : Dérivée = pente. f(x)=x² => f'(x)=2x. f(x)=x³ => 3x². f(x)=1/x => -1/x². f(x)=e^x => e^x. Si f'>0 ça monte.";
-  if(t.includes('exponentielle')) return "1ère / Term Exponentielle : f(x)=e^x. Toujours positive, jamais 0. e^0=1, e^1=2,71. Dérivée = elle-même. Limite en -infini=0, en +infini=+infini.";
-  if(t.includes('logarithme')||t.includes('ln')) return "Term Logarithme : ln = inverse de exp. ln(1)=0, ln(e)=1. ln(a x b)=ln(a)+ln(b). ln(a/b)=ln(a)-ln(b). Si e^x=10, alors x=ln(10)=2,3.";
-  if(t.includes('limite')||t.includes('continuite')) return "Term Limites : Limite de 1/x en +infini=0. Limite de x² en +infini=+infini. Si limite gauche = droite, c'est continue.";
-  if(t.includes('primitive')||t.includes('integrale')) return "Term Primitives / Intégrales : Primitive = inverse de dérivée. Primitive de 2x = x². Intégrale de 0 à 1 de 2x = 1 = aire sous la courbe.";
-  if(t.includes('binomiale')) return "Term Loi binomiale : On répète n fois, 2 issues. P(X=k)=C(n,k) x p^k x (1-p)^(n-k). Ex : 10 lancers, proba 3 piles. Donne-moi n,k,p.";
-  if(t.includes('conditionnelle')) return "1ère Probas conditionnelles : P(A sachant B)=P(A et B)/P(B). Arbre : tu multiplies sur les branches.";
-  if(t.includes('geometrie')||t.includes('repere')) return "Géométrie : Repère : point (x,y). Distance AB = racine((xB-xA)²+(yB-yA)²). Milieu : ((xA+xB)/2, (yA+yB)/2). Donne-moi tes points.";
-  // --- FRANCAIS ---
-  if(t.includes('conjugaison')||t.includes('conjuguer')||t.includes('passe simple')||t.includes('imparfait')||t.includes('futur')||t.includes('present')) return "Français Conjugaison : Présent : je parle. Imparfait : je parlais (ça durait). Passé simple : je parlai (récit). Futur : je parlerai. Passé composé : j'ai parlé. Plus-que-parfait : j'avais parlé. Donne-moi ton verbe.";
-  if(t.includes('grammaire')||t.includes('sujet')||t.includes('complement')||t.includes('nature')||t.includes('cod')||t.includes('coi')||t.includes('attribut')) return "Français Grammaire : Sujet : Qui est-ce qui ? COD : mange quoi ? Ex : Marie mange une pomme => COD=une pomme. COI : parle à qui ? Attribut : après être. Nature = ce que c'est (nom, verbe...). Fonction = ce que ça fait (sujet, COD...).";
-  if(t.includes('orthographe')||t.includes('accord')||t.includes('homophone')||t.includes('participe')) return "Français Orthographe : Accord : verbe avec sujet. Homophones : a/à, et/est, son/sont, ce/se, ou/où. Astuce : remplace par avait : si ça marche, c'est 'a'. Participe passé avec avoir : s'accorde avec COD si COD avant. Donne-moi ta phrase.";
-  if(t.includes('lettre')) return "Français Lettre : En haut à droite : date + lieu. En haut : Cher... Puis tu racontes. À la fin : Signature. Ex : Paris, le 12 mai. Cher Léo, ... Bisous, Marie.";
-  if(t.includes('nouvelle')) return "Français Nouvelle réaliste : Histoire courte qui pourrait être vraie, avec une chute qui surprend. Situation, élément perturbateur, péripéties, chute.";
-  if(t.includes('argumentatif')||t.includes('argument')||t.includes('dissertation')) return "Français Argumentatif / Dissertation : Thèse : ton avis. Argument 1 + exemple. Argument 2 + exemple. Conclusion. Dissertation Bac : Thèse, Antithèse, Synthèse. Ex : Thèse : téléphone à l'école, c'est non. Argument : ça distrait.";
-  if(t.includes('autobiographie')) return "Français Autobiographie : L'auteur raconte sa vie. Pacte : auteur=narrateur=personnage. Ex : Les Confessions de Rousseau. Cherche le 'je', les dates, les souvenirs.";
-  if(t.includes('poesie')||t.includes('poeme')||t.includes('rime')||t.includes('vers')) return "Français Poésie : Rimes suivies AABB, croisées ABAB, embrassées ABBA. Comparaison avec 'comme'. Métaphore sans 'comme'. Ex : Le ciel est bleu comme tes yeux = comparaison. Le ciel pleure = métaphore.";
-  if(t.includes('moliere')||t.includes('theatre')||t.includes('comedie')||t.includes('tragedie')) return "Français Théâtre : Molière = roi de la comédie. L'Avare, Le Malade imaginaire. Tragédie : Racine, 【entity-Corneille¦canonical_name=Corneille】. Au théâtre : dialogues + didascalies entre parenthèses. Comique : mots, gestes, situation, caractère.";
-  if(t.includes('commentaire')||t.includes('bac francais')) return "Bac Français : Commentaire : 1) Intro : auteur, texte, thème. 2) 2-3 parties avec citations. 3) Conclusion. Dissertation : Intro + problématique, Thèse / Antithèse / Synthèse, Conclusion. Règle : 1 citation = 1 explication.";
-  if(t.includes('roman')||t.includes('recit')||t.includes('narrateur')) return "Français Roman / Récit : Narrateur, personnages, intrigue, cadre. Roman réaliste : pourrait être vrai. Roman fantastique : irréel qui fait peur. Roman d'aventure : voyage, danger. Qui raconte ? Où ? Quand ?";
-  if(t.includes('litterature')||t.includes('idees')) return "Français Littérature d'idées : Textes qui font réfléchir. Ex : Voltaire, Rousseau. Pour le Bac : thèse, arguments, exemples. C'est quoi ton texte ?";
-  if(t.includes('philo')||t.includes('philosophie')||t.includes('conscience')||t.includes('liberte')) return "Philo Terminale : Notions : conscience, liberté, vérité, bonheur, justice, devoir, nature, culture. Méthode : 1) Définis les mots. 2) Problématique. 3) Thèse, antithèse, synthèse. Ex : Être libre, c'est faire ce qu'on veut ? Non, c'est choisir en connaissant les conséquences.";
-  // --- HISTOIRE ---
-  if(t.includes('revolution')) return "Histoire Révolution : 1789, peuple en a marre. 14 juillet 1789 : prise de la Bastille. 26 août 1789 : Droits de l'Homme. 1792 : République. 1793 : Louis XVI guillotiné.";
-  if(t.includes('napoleon')||t.includes('empire')) return "Histoire Napoléon : 1769-1821. 1799 : coup d'État. 1804 : Empereur. 1805 : Austerlitz. 1815 : Waterloo. Il a créé Code civil, lycées, Légion d'honneur.";
-  if(t.includes('guerre mondiale')||t.includes('1914')||t.includes('1939')) return "Histoire Guerres mondiales : 1ère : 1914-1918, tranchées, Verdun 1916, Armistice 11 nov 1918. 2nde : 1939-1945, Blitzkrieg, 1940 défaite France, 1944 Débarquement, 1945 victoire.";
-  if(t.includes('guerre froide')||t.includes('decolonisation')) return "Histoire Guerre froide : 1947-1991, USA contre URSS, sans guerre directe. Mur de Berlin 1961-1989. Décolonisation : après 1945, colonies indépendantes. Maroc 1956, Algérie 1962.";
-  if(t.includes('moyen age')||t.includes('antiquite')||t.includes('egypte')||t.includes('rome')||t.includes('grece')) return "Histoire Antiquité / Moyen Âge : Antiquité : Égypte -3000, Grèce -800, Rome -753 à 476. Moyen Âge : 476 à 1492. Rome = aqueducs, colisée. Moyen Âge = châteaux forts, seigneurs, croisades. 1492 = Christophe Colomb.";
-  if(t.includes('colonisation')||t.includes('industrialisation')||t.includes('19e')) return "Histoire 19e : Industrialisation : usines, machines à vapeur, chemin de fer. Colonisation : France et Angleterre prennent des colonies en Afrique et Asie.";
-  if(t.includes('republique')||t.includes('democratie')) return "Histoire République : République = peuple choisit ses dirigeants. Démocratie = pouvoir au peuple. En France : 1ère République 1792, 5e République depuis 1958. Symboles : Marianne, drapeau bleu blanc rouge, Marseillaise.";
-  if(t.includes('geographie')||t.includes('climat')||t.includes('population')||t.includes('ville')) return "Géographie : Population : plus de 8 milliards. Villes : plus de la moitié de la population vit en ville. Climat : équatorial, tempéré, désertique, polaire. Pour analyser une carte : titre, légende, échelle, orientation. C'est quoi ta carte ?";
-  // --- SVT ---
-  if(t.includes('photosynthese')) return "SVT Photosynthèse : CO2 + eau + lumière -> glucose + O2. Dans les feuilles, avec chlorophylle. Les plantes fabriquent leur nourriture et nous donnent de l'oxygène.";
-  if(t.includes('cellule')||t.includes('adn')||t.includes('genetique')||t.includes('gene')) return "SVT Cellule / ADN : Cellule = brique du vivant. ADN = livre de recettes dans le noyau. Gène = morceau d'ADN pour un caractère. Enfant = 1/2 papa + 1/2 maman.";
-  if(t.includes('corps humain')||t.includes('coeur')||t.includes('digestion')||t.includes('respiration')||t.includes('sang')) return "SVT Corps humain : Cœur = pompe le sang. Poumons = respirent O2, rejettent CO2. Digestion : bouche -> estomac -> intestin, aliments deviennent nutriments. Sang : transporte O2 et nutriments.";
-  if(t.includes('immunologie')||t.includes('immunite')||t.includes('vaccin')||t.includes('microbe')||t.includes('bacterie')||t.includes('virus')) return "SVT Immunologie : Microbe = bactérie ou virus. Anticorps = soldats qui détruisent le microbe. Vaccin = microbe affaibli pour apprendre au corps. Mémoire immunitaire : 2e fois, plus vite.";
-  if(t.includes('evolution')||t.includes('ecosysteme')||t.includes('biodiversite')||t.includes('geologie')||t.includes('dinosaure')) return "SVT Évolution : Espèces changent avec le temps, c'est Darwin. Écosystème = milieu + êtres vivants. Biodiversité = toutes les espèces. Dinosaures disparus il y a 66 millions d'années.";
-  if(t.includes('reproduction')||t.includes('puberte')||t.includes('hormone')) return "SVT Reproduction : Puberté : corps change, hormones. Reproduction : spermatozoïde + ovule = œuf. Grossesse : 9 mois. Pour te protéger : préservatif.";
-  if(t.includes('systeme nerveux')||t.includes('cerveau')||t.includes('neurone')) return "SVT Système nerveux : Cerveau = chef. Neurones = messagers. Message nerveux = électrique. Ex : tu touches quelque chose de chaud, message va au cerveau, tu retires ta main. Réflexe = rapide, sans réfléchir.";
-  if(t.includes('nutrition')||t.includes('alimentation')) return "SVT Alimentation : Besoins : glucides, lipides, protéines, vitamines, eau. Équilibré : fruits, légumes, féculents, protéines, laitages. Trop de sucre / gras = obésité, caries, diabète.";
-  // --- PHYSIQUE ---
-  if(t.includes('electricite')||t.includes('tension')||t.includes('ohm')||t.includes('intensite')||t.includes('circuit')) return "Physique Électricité : U = R x I. U en Volt, R en Ohm, I en Ampère. Ex : R=10, I=2 => U=20V. En série : intensité pareille. En dérivation : tension pareille.";
-  if(t.includes('energie')||t.includes('puissance')||t.includes('watt')) return "Physique Énergie : E = P x t. P en Watt, t en secondes, E en Joules. Lampe 100W pendant 2h = 720 000 J. Énergie cinétique = 1/2 x m x v². Potentielle = m x g x h.";
-  if(t.includes('atome')||t.includes('ion')||t.includes('molecule')||t.includes('chimie')||t.includes('reaction')) return "Physique-Chimie Atomes : Atome = noyau + électrons. Ion = atome qui a gagné/perdu des électrons. Na devient Na+. Molécule = plusieurs atomes. H2O = 2H + 1O. Réaction : réactifs -> produits.";
-  if(t.includes('mecanique')||t.includes('force')||t.includes('vitesse')||t.includes('mouvement')||t.includes('gravite')) return "Physique Mécanique : Vitesse v = d / t. Ex : d=100m, t=10s => v=10 m/s. Force F = m x a. Gravité : tout tombe vers la Terre. Si forces se compensent, objet ne bouge pas ou va tout droit.";
-  if(t.includes('onde')||t.includes('son')||t.includes('lumiere')||t.includes('optique')) return "Physique Ondes : Son : besoin d'un milieu, ne va pas dans le vide. Lumière : va même dans le vide. Vitesse lumière = 300 000 km/s. Son = 340 m/s. Éclair avant tonnerre car lumière plus vite.";
-  if(t.includes('matiere')||t.includes('melange')||t.includes('etat')) return "Physique Matière : 3 états : solide, liquide, gaz. Mélange homogène : on voit pas les composants (eau + sel). Hétérogène : on voit (eau + sable). Fusion : solide -> liquide. Vaporisation : liquide -> gaz.";
-  // --- ANGLAIS ---
-  if(t.includes('present simple')||t.includes('present perfect')||t.includes('anglais')) return "Anglais Temps : Present simple : I speak = je parle, en général. Present continuous : I am speaking = je suis en train de parler. Present perfect : I have spoken = j'ai parlé, lien avec maintenant.";
-  if(t.includes('past simple')||t.includes('preterit')||t.includes('past perfect')) return "Anglais Passé : Past simple : I spoke = je parlai, c'est fini. Past continuous : I was speaking = j'étais en train. Past perfect : I had spoken = j'avais parlé. Irréguliers : go -> went -> gone.";
-  if(t.includes('futur')||t.includes('will')||t.includes('going to')) return "Anglais Futur : Will : décision sur le moment. I will help you. Going to : déjà prévu. I am going to study. Present continuous futur : I am meeting Tom tomorrow.";
-  if(t.includes('modal')||t.includes('can')||t.includes('must')||t.includes('should')||t.includes('voix passive')||t.includes('conditionnel')) return "Anglais Modaux / Passif : Can = pouvoir, Must = devoir obligatoire, Should = conseil. Ex : You must do your homework. Voix passive : The cake is eaten = le gâteau est mangé. Conditionnel : If I study, I will succeed.";
-  if(t.includes('vocabulaire')||t.includes('traduire')||t.includes('traduction')) return "Anglais Vocabulaire : School = école, Homework = devoirs, Teacher = prof, Book = livre, Dog = chien, House = maison, Water = eau. Donne-moi le mot à traduire, je te le traduis.";
-  if(t.includes('discours indirect')||t.includes('reported speech')) return "Anglais Discours indirect : He said : 'I am happy' => He said (that) he was happy. On recule d'un temps : present -> past, past -> past perfect. He said : 'I will come' => He said he would come.";
-  // --- SES / TECHNO ---
-  if(t.includes('ses')||t.includes('economie')||t.includes('marche')||t.includes('offre')||t.includes('demande')) return "SES : Marché : offre et demande. Si offre > demande, prix baisse. Si demande > offre, prix monte. PIB = richesse d'un pays. Chômage = personnes qui cherchent un travail et n'en trouvent pas.";
-  if(t.includes('technologie')||t.includes('objet technique')||t.includes('energie')||t.includes('materiau')) return "Technologie : Objet technique : il répond à un besoin. Fonction d'usage : à quoi ça sert ? Fonction technique : comment ça marche ? Matériaux : bois, métal, plastique, verre. Énergie : électrique, solaire, éolienne.";
-  if(t.includes('informatique')||t.includes('algorithme')||t.includes('programmation')) return "Informatique : Algorithme = suite d'étapes pour résoudre un problème. Boucle : répéter. Condition : si... alors... Ex : si note >= 10, alors 'Admis', sinon 'Recalé'.";
-  return "Hmm, je n'ai pas encore appris ce chapitre-là, mais je veux t'aider ! C'est pour quelle matière ? Maths, Français, Histoire, SVT, Physique, Anglais, Philo ou SES ? Recopie-moi ta question exacte et je t'explique avec un exemple. Et si tu mets ta clé IA verte en haut, je pourrai répondre à TOUT, même aux chapitres que je ne connais pas encore !";
-}
-
-// ===== CALCULATRICE MOYENNE =====
-function ajouterLigneNote(){let b=document.getElementById('notesBox');let d=document.createElement('div');d.className='noteLigne';d.innerHTML='<input class="matiereNote" placeholder="Matière" style="width:35%;"> <input class="valeurNote" type="number" placeholder="Note /20" style="width:25%;"> <input class="coefNote" type="number" placeholder="Coef" value="1" style="width:20%;"> <button onclick="this.parentElement.remove()">❌</button>';b.appendChild(d);}
-function calculerMoyenne(){
-  let mats=document.querySelectorAll('.matiereNote');let notes=document.querySelectorAll('.valeurNote');let coefs=document.querySelectorAll('.coefNote');
-  let tot=0,totCoef=0,liste="",nb=0,meilleure={mat:"",note:-1},pire={mat:"",note:21};
-  for(let i=0;i<notes.length;i++){let n=parseFloat(notes[i].value);let c=parseFloat(coefs[i].value)||1;let m=mats[i].value||("Matière "+(i+1));if(isNaN(n))continue;if(n<0)n=0;if(n>20)n=20;tot+=n*c;totCoef+=c;nb++;let e=n>=15?"🟢":n>=10?"🟡":"🔴";liste+="<p>"+e+" "+m+" : "+n+"/20 (coef "+c+")</p>";if(n>meilleure.note)meilleure={mat:m,note:n};if(n<pire.note)pire={mat:m,note:n};}
-  if(nb===0){alert("Mets au moins une note !");return;}
-  let moy=Math.round(tot/totCoef*100)/100;let obj=parseFloat(document.getElementById('objectifMoyenne').value);let prenom=localStorage.getItem('nova_prenom')||"Champion";
-  let msg=moy>=16?"T'es un Boss ! 👑":moy>=14?"Trop fort ! 💪":moy>=12?"Bien joué !":moy>=10?"T'as la moyenne !":"On va remonter ça ensemble ❤️";
-  let html="<p><b>🧮 Moyenne de "+prenom+" : "+moy+" / 20</b></p><p>"+msg+"</p><hr>"+liste+"<hr><p>🏆 Meilleure : "+meilleure.mat+" "+meilleure.note+"/20</p><p>📚 À bosser : "+pire.mat+" "+pire.note+"/20</p><hr>";
-  if(moy>=obj)html+="<p>✅ Tu as déjà ton objectif de "+obj+"/20 ! 🎉</p>";
-  else{let manq=obj*totCoef-tot;html+="<p>🎯 Objectif : "+obj+"/20. Il te manque "+Math.round(manq*100)/100+" points.</p><p>Si prochain contrôle coef 1, il faut "+Math.round((obj*(totCoef+1)-tot)*100)/100+"/20.</p><p>Si coef 2, il faut "+Math.round(((obj*(totCoef+2)-tot)/2)*100)/100+"/20.</p><p>💡 Bosse d'abord "+pire.mat+" !</p>";}
-  document.getElementById('resultatMoyenne').innerHTML=html;faireParlerNova("Ta moyenne est de "+moy+" sur 20. "+msg);ajouterPoints(10,"Moyenne calculée !");
-}
-function fairePlanning(){let j=parseInt(document.getElementById('joursInput').value);let ex=document.getElementById('examenChoisi').value;if(!j||j<1){alert("Mets un nombre de jours, ex : 10");return;}if(j>30)j=30;let prenom=localStorage.getItem('nova_prenom')||"Champion";let html="<p><b>📅 Planning de "+prenom+" - "+ex+" dans "+j+" jours</b></p>";let mb=["Maths : Pythagore + Thalès","Français : Grammaire","Histoire : Guerres","SVT : Corps humain","Physique : Énergie","Anglais : Temps","Maths : Fonctions","Français : Lettre","Histoire : Révolution","Quiz blanc : 50 questions"];let mc=["Maths : Dérivation","Français : Dissertation","Histoire : Guerres","SVT : Génétique","Physique : Ondes","Anglais : Essai","Maths : Logarithme","Philo : Littérature","Histoire : Révision","Examen blanc"];let l=ex==='Brevet'?mb:mc;for(let i=0;i<j;i++){let jm=l[i%l.length];html+="<div class='jour'><b>Jour "+(i+1)+" :</b> "+jm+" <button onclick=\"demarrerJour("+(i+1)+",'"+jm.replace(/'/g,"")+"')\">Commencer ▶</button></div>";}html+="<p>💡 45 min par jour : 25 min travail, 5 min pause, 15 min quiz.</p>";document.getElementById('planningBox').innerHTML=html;faireParlerNova("Voilà ton planning pour "+ex+" dans "+j+" jours.");}
-function demarrerJour(n,m){document.getElementById('question').value="Explique-moi "+m+" pour mon planning jour "+n;envoyer();}
-let questionsDevoir=[];let indexDevoir=0;
-async function decouperDevoir(e){let f=e.target.files[0];if(!f)return;let lec=new FileReader();lec.onload=async function(ev){let box=document.getElementById('devoirDecoupeBox');box.innerHTML="<p>Photo reçue 📸</p><img src='"+ev.target.result+"' style='max-width:100%; border-radius:12px;'><p><b>NOVA :</b> Je découpe... ✂️</p>";let cle=localStorage.getItem('nova_groq_key');if(!cle){box.innerHTML+="<p>Mets ta clé IA verte pour que je découpe vraiment. Recopie-moi la Question 1 !</p>";return;}try{let r=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{"Authorization":"Bearer "+cle,"Content-Type":"application/json"},body:JSON.stringify({model:"meta-llama/llama-4-scout-17b-16e-instruct",messages:[{role:"system",content:"Tu découpes un devoir en questions numérotées, sans donner les réponses."},{role:"user",content:[{type:"text",text:"Découpe ce devoir en questions numérotées."},{type:"image_url",image_url:{url:ev.target.result}}]}]})});let d=await r.json();if(d.choices&&d.choices[0]){questionsDevoir=d.choices[0].message.content.split("Question").filter(x=>x.trim().length>3);indexDevoir=0;afficherQuestionDevoir();}}catch(err){box.innerHTML+="<p>Recopie-moi la Question 1.</p>";}};lec.readAsDataURL(f);}
-function afficherQuestionDevoir(){let box=document.getElementById('devoirDecoupeBox');if(indexDevoir>=questionsDevoir.length){box.innerHTML+="<p><b>🎉 Devoir terminé !</b></p>";ajouterPoints(20,"Devoir terminé !");return;}document.getElementById('progressionDevoir').textContent="Progression : "+(indexDevoir+1)+" / "+questionsDevoir.length;box.innerHTML+="<div style='background:#1a1a2e; padding:12px; border-radius:10px; margin-top:10px;'><p><b>✂️ Question "+(indexDevoir+1)+" :</b></p><p>"+questionsDevoir[indexDevoir]+"</p><button onclick=\"aiderQuestionDevoir()\">Aide-moi 💬</button> <button onclick=\"indexDevoir++; afficherQuestionDevoir();\">Suivante ➡</button></div>";}
-function aiderQuestionDevoir(){let q=questionsDevoir[indexDevoir]||"";document.getElementById('question').value="Aide-moi pour cette question, sans me donner la réponse : "+q;envoyer();}
-async function quizSurLecon(e){let f=e.target.files[0];if(!f)return;let lec=new FileReader();lec.onload=async function(ev){let box=document.getElementById('quizLeconBox');box.innerHTML="<p>Leçon reçue 📖</p><img src='"+ev.target.result+"' style='max-width:100%; border-radius:12px;'><p><b>NOVA :</b> Je lis et je te fais un quiz... 📝</p>";let cle=localStorage.getItem('nova_groq_key');if(!cle){box.innerHTML+="<p>Mets ta clé IA verte. Dis-moi le titre : </p><input id='titreLecon' placeholder='Ex : Pythagore'><button onclick=\"quizSurTitre()\">Fais-moi un quiz !</button>";return;}try{let r=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{"Authorization":"Bearer "+cle,"Content-Type":"application/json"},body:JSON.stringify({model:"meta-llama/llama-4-scout-17b-16e-instruct",messages:[{role:"system",content:"Tu fais 5 questions de quiz sur cette leçon, avec A B C."},{role:"user",content:[{type:"text",text:"Fais-moi 5 questions de quiz sur cette leçon."},{type:"image_url",image_url:{url:ev.target.result}}]}]})});let d=await r.json();if(d.choices&&d.choices[0]){box.innerHTML+="<p><b>📝 Ton quiz :</b></p><p>"+d.choices[0].message.content.replace(/\n/g,"<br>")+"</p>";ajouterPoints(5,"Leçon scannée !");}}catch(err){box.innerHTML+="<p>Dis-moi le titre.</p>";}};lec.readAsDataURL(f);}
-function quizSurTitre(){let t=document.getElementById('titreLecon').value;if(!t)return;document.getElementById('question').value="Fais-moi un quiz de 5 questions sur : "+t;envoyer();}
-function exerciceInfini(m){let a=Math.floor(Math.random()*20)+1;let b=Math.floor(Math.random()*20)+1;let c=Math.floor(Math.random()*10)+2;let box=document.getElementById('exerciceBox');if(m==='Maths'){let ty=Math.floor(Math.random()*3);if(ty===0)box.innerHTML="<p><b>♾️ Maths :</b> "+a+" + "+b+" x "+c+" = ?</p><input id='repExo' placeholder='Ta réponse'><button onclick=\"verifierExo("+(a+b*c)+")\">Vérifier</button>";else if(ty===1)box.innerHTML="<p><b>♾️ Pythagore :</b> a="+a+", b="+b+". c² = ?</p><input id='repExo' placeholder='Ta réponse'><button onclick=\"verifierExo("+(a*a+b*b)+")\">Vérifier</button>";else box.innerHTML="<p><b>♾️ Maths :</b> "+a+" x "+b+" = ?</p><input id='repExo' placeholder='Ta réponse'><button onclick=\"verifierExo("+(a*b)+")\">Vérifier</button>";}if(m==='Francais'){let v=["parler","manger","finir","aller","venir"][Math.floor(Math.random()*5)];box.innerHTML="<p><b>♾️ Français :</b> Conjugue "+v+" au présent avec 'je' et 'ils'.</p><input id='repExo' placeholder='Ex : je parle'><button onclick=\"verifierExoTexte()\">Vérifier</button>";}if(m==='Histoire'){let d=[{q:"Prise de la Bastille ?",r:"1789"},{q:"1ère Guerre commence ?",r:"1914"},{q:"Mur de Berlin tombe ?",r:"1989"}][Math.floor(Math.random()*3)];box.innerHTML="<p><b>♾️ Histoire :</b> "+d.q+"</p><input id='repExo' placeholder='Ex : 1789'><button onclick=\"verifierExo('"+d.r+"')\">Vérifier</button>";}}
-function verifierExo(b){let r=document.getElementById('repExo').value;if(String(r).trim()==String(b)){ajouterPoints(10,"Exercice réussi !");document.getElementById('exerciceBox').innerHTML="<p><b>✅ Bravo ! +10 pts !</b></p><button onclick=\"exerciceInfini('Maths')\">Encore un ! ♾️</button>";}else{document.getElementById('exerciceBox').innerHTML="<p><b>❌ Pas tout à fait !</b> C'était "+b+".</p><button onclick=\"exerciceInfini('Maths')\">Autre ➡</button>";}}
-function verifierExoTexte(){let r=document.getElementById('repExo').value;if(!r)return;document.getElementById('question').value="Corrige-moi : "+r;envoyer();ajouterPoints(5,"Tu as essayé !");}
-let scoreQuiz=0;let bonneReponseQuiz="";
-function lancerQuiz(m){let box=document.getElementById('quizBox');if(m==='Maths'){box.innerHTML="<p><b>Maths</b></p><p>Formule ?</p><button onclick=\"repondreQuiz('a')\">A) a² + b² = c²</button><button onclick=\"repondreQuiz('b')\">B) a + b = c</button><button onclick=\"repondreQuiz('c')\">C) a x b = c</button>";bonneReponseQuiz='a';}if(m==='Histoire'){box.innerHTML="<p><b>Histoire</b></p><p>Bastille ?</p><button onclick=\"repondreQuiz('a')\">A) 1788</button><button onclick=\"repondreQuiz('b')\">B) 1789</button><button onclick=\"repondreQuiz('c')\">C) 1790</button>";bonneReponseQuiz='b';}if(m==='SVT'){box.innerHTML="<p><b>SVT</b></p><p>Quel organe pompe le sang ?</p><button onclick=\"repondreQuiz('a')\">A) Poumon</button><button onclick=\"repondreQuiz('b')\">B) Foie</button><button onclick=\"repondreQuiz('c')\">C) Coeur</button>";bonneReponseQuiz='c';}}
-function repondreQuiz(c){let box=document.getElementById('quizBox');if(c===bonneReponseQuiz){scoreQuiz+=10;ajouterPoints(10,"Quiz réussi !");document.getElementById('scoreQuiz').textContent="⭐ Score : "+scoreQuiz+" pts";box.innerHTML="<p><b>✅ Bravo ! +10 pts !</b></p>";}else{box.innerHTML="<p><b>❌ Pas tout à fait !</b></p>";}}
-let questionsBrevet=[{q:"Pythagore : formule ?",a:["a² + b² = c²","a + b = c","a x b = c"],bon:0},{q:"Prise de la Bastille ?",a:["1788","1789","1790"],bon:1},{q:"Loi d'Ohm ?",a:["U = R x I","U = R + I","U = R - I"],bon:0},{q:"Quel organe pompe le sang ?",a:["Poumon","Foie","Coeur"],bon:2},{q:"2 puissance 3 ?",a:["6","8","9"],bon:1},{q:"1/2 + 1/4 = ?",a:["2/6","3/4","1/6"],bon:1},{q:"PGCD de 12 et 18 ?",a:["3","6","9"],bon:1},{q:"Moyenne de 10,12,14 ?",a:["11","12","13"],bon:1},{q:"2x+3=11, x=?",a:["3","4","5"],bon:1},{q:"cos = ?",a:["oppose/hyp","adjacent/hyp","oppose/adjacent"],bon:1},{q:"sin = ?",a:["adjacent/hyp","oppose/hyp","adjacent/oppose"],bon:1},{q:"tan = ?",a:["oppose/adjacent","adjacent/hyp","oppose/hyp"],bon:0},{q:"Thalès ?",a:["Trouver longueur","Trouver angle","Trouver aire"],bon:0},{q:"3x+2x=?",a:["5x","6x","5x²"],bon:0},{q:"2(x+3)=?",a:["2x+3","2x+6","2x+5"],bon:1},{q:"Proba 6 ?",a:["1/6","1/3","1/2"],bon:0},{q:"Proba pair ?",a:["1/6","1/3","1/2"],bon:2},{q:"f(x)=2x+3, f(4)=?",a:["10","11","12"],bon:1},{q:"Sujet, on demande ?",a:["Qui est-ce qui ?","Quoi ?","Où ?"],bon:0},{q:"COD ?",a:["Marie","mange","une pomme"],bon:2},{q:"Imparfait 'je parle' ?",a:["je parlai","je parlais","je parlerai"],bon:1},{q:"Passé simple 'je parle' ?",a:["je parlais","je parlai","je parlerai"],bon:1},{q:"Futur 'je parle' ?",a:["je parlais","je parlai","je parlerai"],bon:2},{q:"Lettre, en haut à droite ?",a:["Signature","Date et lieu","Cher..."],bon:1},{q:"Nouvelle, à la fin ?",a:["Chute qui surprend","Recette","Pub"],bon:0},{q:"Argumentatif, 1ère étape ?",a:["Thèse","Conclusion","Exemple"],bon:0},{q:"Autobiographie ?",a:["Auteur raconte sa vie","Invente tout","Parle des autres"],bon:0},{q:"Rimes croisées ?",a:["AABB","ABAB","ABBA"],bon:1},{q:"Rimes suivies ?",a:["AABB","ABAB","ABBA"],bon:0},{q:"Comparaison ?",a:["comme","c'est","donc"],bon:0},{q:"Molière ?",a:["L'Avare","Les Misérables","Petit Prince"],bon:0},{q:"1ère Guerre ?",a:["1914-1918","1939-1945","1789-1799"],bon:0},{q:"2nde Guerre ?",a:["1914-1918","1939-1945","1947-1991"],bon:1},{q:"Verdun ?",a:["1914","1916","1918"],bon:1},{q:"Armistice ?",a:["11 nov 1918","14 juil 1789","8 mai 1945"],bon:0},{q:"Débarquement ?",a:["1940","1944","1945"],bon:1},{q:"Guerre froide ?",a:["USA-URSS","France-Allemagne","Rome-Égypte"],bon:0},{q:"Mur de Berlin ?",a:["1961","1989","1945"],bon:1},{q:"Algérie ?",a:["1956","1962","1989"],bon:1},{q:"Moyen Âge ?",a:["476-1492","1789-1815","1914-1918"],bon:0},{q:"Énergie ?",a:["E=P x t","E=P+t","E=P-t"],bon:0},{q:"Énergie cinétique ?",a:["1/2 x m x v²","m x v","m+v"],bon:0},{q:"Vitesse ?",a:["v=d/t","v=d x t","v=d+t"],bon:0},{q:"Force ?",a:["F=m x a","F=m+a","F=m/a"],bon:0},{q:"Vitesse son ?",a:["340 m/s","300 000 km/s","100 m/s"],bon:0},{q:"Vitesse lumière ?",a:["340 m/s","300 000 km/s","1000 m/s"],bon:1},{q:"On inspire ?",a:["O2","CO2","H2O"],bon:0},{q:"On expire ?",a:["O2","CO2","H2O"],bon:1},{q:"2x+3<11, x<?",a:["x<3","x<4","x<5"],bon:1},{q:"Molière, comédie ?",a:["L'Avare","Les Misérables","Petit Prince"],bon:0}];
-let indexRevision=0;let scoreRevision=0;
-function lancerRevisionBrevet(){indexRevision=0;scoreRevision=0;afficherQuestionRevision();}
-function afficherQuestionRevision(){let box=document.getElementById('quizBox');if(indexRevision>=questionsBrevet.length){if(scoreRevision===50)localStorage.setItem('nova_badge_brevet','oui');box.innerHTML="<p><b>🎉 TERMINÉ ! Score Brevet : "+scoreRevision+" / 50</b></p>";ajouterPoints(scoreRevision,"Brevet terminé !");mettreAJourNiveau();return;}let qq=questionsBrevet[indexRevision];box.innerHTML="<p><b>🎓 Brevet "+(indexRevision+1)+"/50</b></p><p>"+qq.q+"</p><button onclick=\"repondreRevision(0)\">A) "+qq.a[0]+"</button><button onclick=\"repondreRevision(1)\">B) "+qq.a[1]+"</button><button onclick=\"repondreRevision(2)\">C) "+qq.a[2]+"</button>";}
-function repondreRevision(c){let box=document.getElementById('quizBox');if(c===questionsBrevet[indexRevision].bon){scoreRevision++;box.innerHTML="<p><b>✅ Bravo !</b></p><button onclick=\"indexRevision++; afficherQuestionRevision();\">Suivante ➡</button>";}else{box.innerHTML="<p><b>❌ Pas tout à fait !</b> C'était : "+questionsBrevet[indexRevision].a[questionsBrevet[indexRevision].bon]+"</p><button onclick=\"indexRevision++; afficherQuestionRevision();\">Suivante ➡</button>";}}
-let questionsBac=[{q:"Dérivée de x² ?",a:["2x","x","x³"],bon:0},{q:"ln(1) = ?",a:["1","0","e"],bon:1},{q:"Commentaire, parties ?",a:["1","2 ou 3","5"],bon:1},{q:"Mur de Berlin ?",a:["1989","1945","1961"],bon:0},{q:"Present perfect 'I speak' ?",a:["I spoke","I have spoken","I am speaking"],bon:1},{q:"Dérivée de x³ ?",a:["3x²","x²","3x"],bon:0},{q:"Dérivée de 1/x ?",a:["-1/x²","1/x²","1/x"],bon:0},{q:"ln(e) = ?",a:["0","1","e"],bon:1},{q:"ln(a x b) = ?",a:["ln(a)+ln(b)","ln(a) x ln(b)","ln(a)-ln(b)"],bon:0},{q:"e^0 = ?",a:["0","1","e"],bon:1},{q:"Limite 1/x en +infini ?",a:["0","1","+infini"],bon:0},{q:"Limite x² en +infini ?",a:["0","1","+infini"],bon:2},{q:"Primitive de 2x ?",a:["x²","2x²","x"],bon:0},{q:"Intégrale 0 à 1 de 2x ?",a:["0","1","2"],bon:1},{q:"Suite arithmétique ?",a:["On ajoute pareil","On multiplie","On divise"],bon:0},{q:"Suite géométrique ?",a:["On ajoute","On multiplie pareil","On soustrait"],bon:1},{q:"2,5,8,11... on ajoute ?",a:["2","3","4"],bon:1},{q:"2,6,18... x ?",a:["2","3","6"],bon:1},{q:"Proba conditionnelle ?",a:["P(A et B)/P(B)","P(A)+P(B)","P(A) x P(B)"],bon:0},{q:"Loi binomiale ?",a:["1 fois","n fois","0 fois"],bon:1},{q:"Dissertation, plan ?",a:["Thèse, antithèse, synthèse","Intro, exemple","1 partie"],bon:0},{q:"Commentaire, 1ère étape ?",a:["Intro auteur texte thème","Conclusion","Citation"],bon:0},{q:"Règle commentaire ?",a:["1 citation = 1 explication","Pas de citation","Que des citations"],bon:0},{q:"Littérature d'idées ?",a:["Textes qui font réfléchir","Recettes","BD"],bon:0},{q:"Napoléon Empereur ?",a:["1799","1804","1815"],bon:1},{q:"Austerlitz ?",a:["1805","1815","1799"],bon:0},{q:"Waterloo ?",a:["1805","1815","1821"],bon:1},{q:"Napoléon a créé ?",a:["Code civil","Tour Eiffel","Métro"],bon:0},{q:"1ère Guerre début ?",a:["1914","1939","1945"],bon:0},{q:"2nde Guerre début ?",a:["1914","1939","1945"],bon:1},{q:"Décolonisation ?",a:["Colonies indépendantes","On colonise plus","Guerre"],bon:0},{q:"Gène ?",a:["Morceau d'ADN","Os","Muscle"],bon:0},{q:"ADN où ?",a:["Noyau","Cœur","Sang"],bon:0},{q:"Vaccin ?",a:["Microbe affaibli","Sucre","Rien"],bon:0},{q:"Anticorps ?",a:["Soldats","Os","Cheveux"],bon:0},{q:"Évolution, qui ?",a:["Darwin","Napoléon","Molière"],bon:0},{q:"Dinosaures ?",a:["66 millions","1000 ans","100 ans"],bon:0},{q:"Énergie mécanique ?",a:["Cinétique+potentielle","Que cinétique","Que potentielle"],bon:0},{q:"Onde sonore vide ?",a:["Oui","Non","Parfois"],bon:1},{q:"Onde lumineuse vide ?",a:["Oui","Non","Parfois"],bon:0},{q:"Present simple ?",a:["je parle général","je suis en train","j'ai parlé"],bon:0},{q:"Present continuous ?",a:["je parle général","je suis en train","j'ai parlé"],bon:1},{q:"Past simple ?",a:["je parle","je parlai fini","je parlerai"],bon:1},{q:"Will ?",a:["Décision moment","Déjà prévu","Passé"],bon:0},{q:"Going to ?",a:["Décision moment","Déjà prévu","Passé"],bon:1},{q:"Must ?",a:["Pouvoir","Devoir obligatoire","Conseil"],bon:1},{q:"Should ?",a:["Pouvoir","Devoir","Conseil"],bon:2},{q:"Can ?",a:["Pouvoir","Devoir","Conseil"],bon:0},{q:"Voix passive ?",a:["Le gâteau est mangé","Le gâteau mange","Le gâteau va manger"],bon:0},{q:"If I study... ?",a:["I will succeed","I studied","I study"],bon:0}];
-let indexBac=0;let scoreBac=0;
-function lancerRevisionBac(){indexBac=0;scoreBac=0;afficherQuestionBac();}
-function afficherQuestionBac(){let box=document.getElementById('quizBox');if(indexBac>=questionsBac.length){if(scoreBac===50)localStorage.setItem('nova_badge_bac','oui');box.innerHTML="<p><b>🎉 TERMINÉ ! Score Bac : "+scoreBac+" / 50</b></p>";ajouterPoints(scoreBac,"Bac terminé !");mettreAJourNiveau();return;}let qq=questionsBac[indexBac];box.innerHTML="<p><b>🎓 Bac "+(indexBac+1)+"/50</b></p><p>"+qq.q+"</p><button onclick=\"repondreBac(0)\">A) "+qq.a[0]+"</button><button onclick=\"repondreBac(1)\">B) "+qq.a[1]+"</button><button onclick=\"repondreBac(2)\">C) "+qq.a[2]+"</button>";}
-function repondreBac(c){let box=document.getElementById('quizBox');if(c===questionsBac[indexBac].bon){scoreBac++;box.innerHTML="<p><b>✅ Bravo !</b></p><button onclick=\"indexBac++; afficherQuestionBac();\">Suivante ➡</button>";}else{box.innerHTML="<p><b>❌ Pas tout à fait !</b> C'était : "+questionsBac[indexBac].a[questionsBac[indexBac].bon]+"</p><button onclick=\"indexBac++; afficherQuestionBac();\">Suivante ➡</button>";}}
-let examenEnCours=false;let indexExamen=0;let scoreExamen=0;let questionsExamen=[];let timerExamen=null;let tempsRestant=20*60;
-function lancerExamen(type){if(!confirm("Mode Examen : pas d'aide, 20 min, 20 questions. Prêt ?"))return;let src=type==='Brevet'?[...questionsBrevet]:[...questionsBac];src.sort(()=>Math.random()-0.5);questionsExamen=src.slice(0,20);indexExamen=0;scoreExamen=0;examenEnCours=true;tempsRestant=20*60;clearInterval(timerExamen);timerExamen=setInterval(()=>{tempsRestant--;let m=Math.floor(tempsRestant/60);let s=tempsRestant%60;document.getElementById('chronoExamen').textContent="Chrono : "+m+":"+(s<10?"0"+s:s);if(tempsRestant<=0)finirExamen(true);},1000);afficherQuestionExamen();}
-function afficherQuestionExamen(){let box=document.getElementById('examenBox');if(indexExamen>=questionsExamen.length){finirExamen(false);return;}let qq=questionsExamen[indexExamen];box.innerHTML="<p><b>⏱️ EXAMEN "+(indexExamen+1)+"/20 - Pas d'aide !</b></p><p>"+qq.q+"</p><button onclick=\"repondreExamen(0)\">A) "+qq.a[0]+"</button><button onclick=\"repondreExamen(1)\">B) "+qq.a[1]+"</button><button onclick=\"repondreExamen(2)\">C) "+qq.a[2]+"</button>";}
-function repondreExamen(c){if(!examenEnCours)return;if(c===questionsExamen[indexExamen].bon)scoreExamen++;indexExamen++;afficherQuestionExamen();}
-function finirExamen(te){clearInterval(timerExamen);examenEnCours=false;let box=document.getElementById('examenBox');let msg=te?"⏰ Temps écoulé !":"🎉 Examen terminé !";let men=scoreExamen>=16?"Mention Très Bien ! 👑":scoreExamen>=12?"Tu as la moyenne !":"On recommence !";box.innerHTML="<p><b>"+msg+"</b></p><p>Score : "+scoreExamen+" / 20</p><p>"+men+"</p>";if(scoreExamen>=16)localStorage.setItem('nova_badge_examen','oui');ajouterPoints(scoreExamen*2,"Examen terminé !");mettreAJourNiveau();}
-function arreterExamen(){clearInterval(timerExamen);examenEnCours=false;document.getElementById('examenBox').innerHTML="<p>Examen arrêté.</p>";document.getElementById('chronoExamen').textContent="Chrono : 20:00";}
-let PROGRAMME={
-  "CM2":{"Maths":["1. Nombres jusqu'à 1 000 000","2. Fractions simples","3. Multiplication et division","4. Géométrie","5. Mesures"],"Francais":["1. Conjugaison présent, imparfait, futur","2. Grammaire sujet verbe complément","3. Orthographe","4. Rédaction"],"Histoire":["1. Révolution française","2. Napoléon"],"SVT":["1. Corps humain","2. Êtres vivants"],"Physique":["1. Électricité simple","2. Lumière et ombres"],"Anglais":["1. Se présenter","2. Couleurs, nombres"]},
-  "6e":{"Maths":["1. Nombres décimaux","2. Fractions","3. Proportionnalité","4. Géométrie","5. Périmètre et aire"],"Francais":["1. Récit","2. Conjugaison"],"Histoire":["1. Antiquité"],"SVT":["1. Cellule","2. Biodiversité"],"Physique":["1. Matière","2. Mouvement"],"Anglais":["1. Present simple","2. Be et Have"]},
-  "5e":{"Maths":["1. Nombres relatifs","2. Fractions","3. Symétrie","4. Triangles"],"Francais":["1. Voyage","2. Passé simple"],"Histoire":["1. Moyen Âge"],"SVT":["1. Respiration","2. Digestion"],"Physique":["1. Eau","2. Électricité"],"Anglais":["1. Past simple","2. Present continuous"]},
-  "4e":{"Maths":["1. Puissances","2. Pythagore","3. Thalès","4. Calcul littéral","5. Probabilités"],"Francais":["1. Lettre","2. Nouvelle","3. Argumentatif"],"Histoire":["1. Révolution","2. Industrialisation"],"SVT":["1. Reproduction","2. Génétique"],"Physique":["1. U = R x I","2. Lumière"],"Anglais":["1. Present perfect","2. Modaux"]},
-  "3e":{"Maths":["1. Fonctions","2. Équations","3. Trigonométrie","4. Statistiques","5. PGCD"],"Francais":["1. Autobiographie","2. Poésie","3. Molière"],"Histoire":["1. Guerres mondiales","2. Guerre froide"],"SVT":["1. Immunologie","2. Évolution"],"Physique":["1. Énergie","2. Atomes"],"Anglais":["1. Past perfect","2. Voix passive"]},
-  "2nde":{"Maths":["1. Fonctions","2. Vecteurs","3. Second degré"],"Francais":["1. Roman","2. Théâtre"],"Histoire":["1. Révolution et Empire"],"SVT":["1. Cellule et ADN"],"Physique":["1. Mécanique","2. Ondes"],"Anglais":["1. Tous les temps"]},
-  "1ere":{"Maths":["1. Suites","2. Dérivation","3. Exponentielle","4. Probas conditionnelles"],"Francais":["1. Roman 19e","2. Bac français"],"Histoire":["1. Révolution et République"],"SVT":["1. Génétique","2. Système nerveux"],"Physique":["1. Énergie mécanique"],"Anglais":["1. Grammaire avancée"]},
-  "Terminale":{"Maths":["1. Limites","2. Primitives","3. Logarithme","4. Loi binomiale"],"Francais":["1. Bac dissertation","2. Littérature d'idées"],"Histoire":["1. 2nde Guerre","2. Guerre froide"],"SVT":["1. Génétique","2. Immunitaire"],"Physique":["1. Ondes"],"Anglais":["1. Bac essai"]}
+// ---------- VRAI PROGRAMME COMPLET CM2 -> TERMINALE ----------
+const PROG={
+CM2:{
+Maths:["Nombres entiers jusqu'à 1 000 000","Fractions simples","Nombres décimaux","Addition, soustraction, multiplication, division","Divisibilité, multiples","Périmètre, aire, volumes","Géométrie: droites, angles, triangles, quadrilatères, cercle","Symétrie axiale","Mesures: longueurs, masses, contenances, durées, monnaie","Problèmes en 2 étapes","Proportionnalité simple"],
+Francais:["Lecture: texte narratif, documentaire, poème","Grammaire: phrase, sujet, verbe, compléments","Conjugaison: présent, imparfait, futur, passé composé, passé simple","Orthographe: accords, homophones, pluriels","Vocabulaire: synonymes, antonymes, familles de mots","Rédaction: récit, lettre, portrait, dialogue","Dictée"],
+"Histoire-Geo":["Révolution française 1789","Napoléon, Empire","19e: industrialisation","Géographie: France, paysages, villes, campagnes","Se déplacer, se loger, consommer","Climat, relief, fleuves"],
+SVT:["Corps humain: digestion, respiration, circulation","Êtres vivants: reproduction, croissance","Environnement, biodiversité","Alimentation équilibrée","Matière, énergie"],
+"Physique-Chimie":["Électricité simple: circuit, pile, lampe","Lumière et ombres","Matière: solide, liquide, gaz","Mouvements"],
+Anglais:["Se présenter, saluer","Couleurs, nombres, famille, école","Jours, mois, météo","Present simple: I am, I have","Vocabulaire maison, animaux"],
+Techno:["Objets techniques, besoin","Matériaux: bois, métal, plastique","Montage, maquette"],
+EMC:["Règles de vie, respect","Droits et devoirs","Symboles République"],
+EPS:["Courir, sauter, lancer","Jeux collectifs","Natation"],
+Arts:["Dessin, peinture, couleurs","Musique: rythme, chant"]},
+"6e":{
+Maths:["Nombres entiers et décimaux","Fractions, comparaison","Proportionnalité, pourcentages","Périmètre, aire","Géométrie: droites parallèles, perpendiculaires","Angles, symétrie axiale","Volumes, durées"],
+Francais:["Récit d'aventures","Conte, fable","Grammaire: classes de mots","Conjugaison: présent, imparfait, passé simple","Orthographe: accords sujet-verbe","Poésie"],
+"Histoire-Geo":["Antiquité: Égypte, Grèce, Rome","Moyen Âge début","Géographie: habiter, villes, campagnes","Climat, paysages"],
+SVT:["Cellule, êtres vivants","Biodiversité, écosystèmes","Alimentation, digestion"],
+"Physique-Chimie":["Matière: états, mélanges","Mouvement, vitesse","Énergie"],
+Anglais:["Present simple","Be et Have","Se décrire, école","Vocabulaire quotidien"],
+Techno:["Fonction d'usage, besoin","Matériaux, recyclage","Objet, cahier des charges"],
+EMC:["Collège, respect","Laïcité"],
+EPS:["Athlétisme","Sports collectifs"],
+Arts:["Arts plastiques: formes","Musique: voix, instruments"]},
+"5e":{
+Maths:["Nombres relatifs","Fractions: addition, multiplication","Symétrie centrale","Triangles, parallélogrammes","Proportionnalité, pourcentages","Aires, volumes","Probabilités début"],
+Francais:["Voyage, récit","Passé simple","Poésie, théâtre","Grammaire: COD, COI, attribut"],
+"Histoire-Geo":["Moyen Âge: seigneurs, châteaux, croisades","Renaissance","Géographie: inégalités, pauvreté, ressources"],
+SVT:["Respiration, circulation","Digestion","Reproduction, puberté","Écosystèmes"],
+"Physique-Chimie":["Eau, mélanges","Électricité: circuit série, dérivation","Lumière"],
+Anglais:["Past simple","Present continuous","Comparatifs","Voyage"],
+Techno:["Fonction technique","Énergie","Conception"],
+EMC:["Égalité","Justice"],
+EPS:["Course d'orientation","Gym"],
+Arts:["Perspective","Musique: histoire"]},
+"4e":{
+Maths:["Puissances","Pythagore","Thalès","Calcul littéral: développer, factoriser","Équations","Probabilités","Fractions, pourcentages","Statistiques"],
+Francais:["Lettre","Nouvelle réaliste","Argumentatif","Théâtre: Molière","Poésie engagée"],
+"Histoire-Geo":["Révolution, Empire","Industrialisation, colonisation","Géographie: mondialisation, métropoles"],
+SVT:["Reproduction, hormones","Génétique, ADN","Système nerveux"],
+"Physique-Chimie":["U = R x I","Lumière, optique","Atomes, ions","Réactions chimiques"],
+Anglais:["Present perfect","Modaux: can, must, should","Voix passive début","Futur"],
+Techno:["Programmation, algorithme","Réseaux","Énergie renouvelable"],
+EMC:["Liberté d'expression","Démocratie"],
+EPS:["Badminton","Danse"],
+Arts:["Photographie","Musique: jazz"]},
+"3e":{
+Maths:["Fonctions: affine, linéaire","Équations, inéquations","Trigonométrie: cos, sin, tan","Statistiques: moyenne, médiane","PGCD, arithmétique","Thalès, Pythagore","Volumes, sections"],
+Francais:["Autobiographie","Poésie lyrique","Théâtre tragédie","Argumentation, dissertation","Bac français début"],
+"Histoire-Geo":["Guerres mondiales 14-18, 39-45","Guerre froide, décolonisation","Géographie: France, Europe, monde"],
+SVT:["Immunologie: anticorps, vaccins","Évolution, Darwin","Génétique, maladies"],
+"Physique-Chimie":["Énergie: E=P x t, cinétique, potentielle","Atomes, molécules","Mécanique: vitesse, forces"],
+Anglais:["Past perfect","Voix passive","Conditionnel","Discours indirect"],
+Techno:["Projet, maquette","Domotique"],
+EMC:["Citoyenneté","Valeurs République"],
+EPS:["Musculation douce","Sports de raquette"],
+Arts:["Cinéma","Musique: rap, classique"]},
+"2nde":{
+Maths:["Fonctions: affine, carré, inverse, racine","Vecteurs","Second degré","Probabilités","Statistiques","Géométrie repérée","Intervalles"],
+Francais:["Roman 19e","Théâtre: comédie, tragédie","Poésie romantique","Argumentation"],
+"Histoire-Geo":["Révolution, Empire, République","Industrialisation","Géographie: développement durable"],
+SVT:["Cellule, ADN","Biodiversité","Corps humain: effort, muscles"],
+"Physique-Chimie":["Mécanique: F=m x a","Ondes: son, lumière","Énergie","Matière: solutions"],
+Anglais:["Tous les temps","Modaux avancés","Essai"],
+SES:["Marché, offre, demande","PIB, chômage","Sociologie: famille"],
+Philo:["Introduction: conscience, vérité"],
+Techno:["SNT: internet, données, programmation Python"],
+EMC:["Engagement"],
+EPS:["Musculation","Sports co"],
+Arts:["Histoire de l'art"]},
+"1ere":{
+Maths:["Suites: arithmétique, géométrique","Dérivation: f'(x)","Exponentielle e^x","Probabilités conditionnelles","Fonctions trigonométriques","Vecteurs, produit scalaire"],
+Francais:["Roman 19e-20e","Bac français: commentaire, dissertation","Littérature d'idées: Voltaire, Rousseau","Poésie surréaliste"],
+"Histoire-Geo":["Révolution et République","Guerres, totalitarismes","Géographie: territoires"],
+SVT:["Génétique, mutations","Système nerveux, neurones","Écosystèmes, climat"],
+"Physique-Chimie":["Énergie mécanique","Ondes","Chimie: réactions, pH","Électricité"],
+Anglais:["Grammaire avancée","Essai, débat"],
+SES:["Marché, monnaie","Entreprise","Socialisation"],
+Philo:["Conscience, liberté, devoir","Vérité, raison"],
+Techno:["NSI: Python, algorithmes","STI2D: énergie"],
+EMC:["Bioéthique"],
+EPS:["Préparation physique"],
+Arts:["Arts et société"]},
+Terminale:{
+Maths:["Limites, continuité","Primitives, intégrales","Logarithme ln","Loi binomiale, loi normale","Géométrie dans l'espace","Probabilités"],
+Francais:["Bac: dissertation, commentaire","Littérature d'idées","Poésie contemporaine"],
+"Histoire-Geo":["2nde Guerre, Shoah","Guerre froide, monde actuel","Géographie: mondialisation"],
+SVT:["Génétique, évolution","Immunité adaptative","Cerveau, comportements"],
+"Physique-Chimie":["Ondes, diffraction","Mécanique: chute","Chimie organique","Énergie nucléaire"],
+Anglais:["Bac: essai, compréhension","Discours indirect avancé"],
+SES:["Croissance, développement","Marché du travail","Justice sociale"],
+Philo:["Conscience, liberté, bonheur","Justice, vérité, nature, culture","Méthode dissertation philo"],
+Techno:["Projet terminal","NSI: bases de données"],
+EMC:["Démocratie, engagement"],
+EPS:["Performance"],
+Arts:["Projet artistique"]}
 };
-function afficherProgramme(){let n=document.getElementById('niveauChoisi').value;let m=document.getElementById('matiereChoisie').value;let l=PROGRAMME[n][m];let h="<p><b>Programme "+n+" - "+m+"</b></p>";for(let i=0;i<l.length;i++){h+="<p>📖 "+l[i]+" <button onclick=\"demanderExplication('"+l[i].replace(/'/g,"")+"')\">Explique-moi</button></p>";}document.getElementById('programmeBox').innerHTML=h;faireParlerNova("Voilà ton programme de "+n+" en "+m+".");}
-function demanderExplication(c){document.getElementById('question').value="Explique-moi "+c;envoyer();}
-async function envoyerPhoto(e){let f=e.target.files[0];if(!f)return;let lec=new FileReader();lec.onload=async function(ev){let z=document.getElementById('photoZone');z.innerHTML="<p>Photo reçue 📸</p><img src='"+ev.target.result+"' style='max-width:100%; border-radius:12px;'><p><b>NOVA :</b> Je lis... 👀</p>";let cle=localStorage.getItem('nova_groq_key');if(!cle){ajouterMessage("NOVA : J'ai bien reçu ta photo ! Mets ta clé IA verte. C'est quoi la 1ère question ?");return;}try{let r=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{"Authorization":"Bearer "+cle,"Content-Type":"application/json"},body:JSON.stringify({model:"meta-llama/llama-4-scout-17b-16e-instruct",messages:[{role:"system",content:"Tu t'appelles NOVA. Tu regardes la photo d'un devoir. Tu ne donnes JAMAIS la reponse directe."},{role:"user",content:[{type:"text",text:"Lis ce devoir et aide-moi pour la 1ere question, sans donner la reponse directe."},{type:"image_url",image_url:{url:ev.target.result}}]}]})});let d=await r.json();if(d.choices&&d.choices[0])ajouterMessage("NOVA : "+d.choices[0].message.content);else ajouterMessage("NOVA : Recopie-moi la 1ère question.");}catch(err){ajouterMessage("NOVA : Recopie-moi la 1ère question.");}};lec.readAsDataURL(f);}
-afficherUtilisateur();afficherProfil();mettreAJourNiveau();
-</script>
-</body>
-</html>
+
+// ---------- IA ----------
+async function demanderIA(q){let c=localStorage.getItem('nova_groq_key');if(!c)return null;try{let r=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{"Authorization":"Bearer "+c,"Content-Type":"application/json"},body:JSON.stringify({model:"llama-3.1-8b-instant",messages:[{role:"system",content:"Tu es NOVA, grande soeur gentille, patiente. Tu connais TOUT le programme CM2-Terminale, toutes matieres. Tu ne donnes JAMAIS la reponse directe d'un devoir. Tu expliques doucement avec un exemple simple, en francais simple. Tu termines en demandant si l'eleve a compris."},{role:"user",content:q}]})});let d=await r.json();return d.choices?d.choices[0].message.content:null;}catch(e){return null;}}
+async function envoyer(){let q=document.getElementById('question').value;if(!q)return;addMsg("Toi : "+q);document.getElementById('question').value="";addMsg("NOVA : Je réfléchis... ✨");let p=localStorage.getItem('nova_prenom')||"",cl=localStorage.getItem('nova_classe')||"";let ia=await demanderIA(q+" (Eleve "+p+", "+cl+")");let ch=document.getElementById('chat');ch.lastChild.remove();addMsg("NOVA : "+(ia||reponseNova(q)));}
+function ex(t){document.getElementById('question').value="Explique-moi "+t;envoyer();}
+function addMsg(t){let c=document.getElementById('chat'),p=document.createElement('p');p.textContent=t;c.appendChild(p);if(t.startsWith("NOVA"))parler(t.replace("NOVA : ",""));}
+function parler(t){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();let v=new SpeechSynthesisUtterance(t);v.lang="fr-FR";v.rate=.9;let f=speechSynthesis.getVoices().filter(x=>x.lang.startsWith('fr'));if(f.length)v.voice=f[0];speechSynthesis.speak(v);}
+
+// ---------- REPONSES LOCALES = TOUT LE PROGRAMME EN 1 TABLEAU ----------
+const R=[
+["pythagore","4e Pythagore : a²+b²=c². Ex : 3,4 => c²=25 => c=5. Réciproque : si a²+b²=c² alors rectangle. Donne-moi tes 2 côtés."],
+["thales","4e Thalès : AB/AC=AD/AE. Ex : AB=2,AC=4,AD=3 => AE=6. Décris ton schéma."],
+["fraction","Fractions : 1/2+1/3=5/6. Multiplication : haut x haut, bas x bas. 2/3 x 3/4=1/2. Simplifie : 12/18=2/3."],
+["decimal","Décimaux : 2,5+1,3=3,8. Aligne les virgules ! 2,5 > 2,45."],
+["perimetre|aire","Périmètre carré = côté x4, Aire = côté x côté. Rectangle : P=(L+l)x2, Aire=L x l. Triangle : Aire=(base x hauteur)/2."],
+["proportionnalite|pourcentage","Proportionnalité : 3 croissants=6€ => 1=2€. Pourcentage : 50% de 80=40."],
+["relatif","Relatifs : -3+5=2. -2-3=-5. À droite +, à gauche -."],
+["symetrie","Symétrie centrale : tu retournes à 180°. O est le milieu de AA'."],
+["parallelogramme|triangle","Parallélogramme : côtés opposés parallèles. Triangle : angles = 180°. Ex : 60+70 => 3e=50°."],
+["puissance","Puissances : 2³=8. a^n x a^m=a^(n+m). a^0=1."],
+["litteral|developper|factoriser","Calcul littéral : 3x+2x=5x. Développer : 2(x+3)=2x+6. Factoriser : 2x+6=2(x+3)."],
+["probabilite|proba","Proba = favorables / possibles. Dé : proba 6=1/6, pair=1/2."],
+["equation","Équations : 2x+3=11 => x=4. (x-2)(x+3)=0 => x=2 ou -3."],
+["inequation","Inéquations : 2x+3<11 => x<4. Si tu multiplies par négatif, inverse le signe !"],
+["fonction","Fonctions : f(x)=2x+3. Si x=4 => 11. Antécédent de 11 => x=4."],
+["trigonometrie|cosinus|sinus|tangente","Trigo : cos=adjacent/hyp, sin=opposé/hyp, tan=opposé/adjacent."],
+["statistique|moyenne|mediane","Stats : Moyenne = somme / nombre. 10,12,14 => 12. Médiane = milieu. Étendue = max-min."],
+["pgcd|arithmetique","PGCD 12 et 18=6. Pour simplifier 12/18 => 2/3."],
+["vecteur","Vecteurs : AB+BC=AC. A(1,2) B(4,6) => AB=(3,4)."],
+["second degre|delta","Second degré : ax²+bx+c=0. Delta=b²-4ac. x²-3x+2=0 => Delta=1 => x=1 ou 2."],
+["affine","Affine : f(x)=ax+b. a=pente, b=ordonnée. a>0 monte, a<0 descend."],
+["suite","Suites : Arithmétique on ajoute pareil. 2,5,8... +3. Géométrique on multiplie. 2,6,18... x3."],
+["derivation|derivee","Dérivation : f(x)=x² => f'=2x. x³=>3x². 1/x=>-1/x². e^x=>e^x."],
+["exponentielle","Exponentielle : e^x toujours positive. e^0=1. Dérivée = elle-même."],
+["logarithme|ln","Log : ln(1)=0, ln(e)=1. ln(a x b)=ln(a)+ln(b). e^x=10 => x=ln(10)=2,3."],
+["limite|continuite","Limites : 1/x en +infini=0. x² en +infini=+infini."],
+["primitive|integrale","Primitives : primitive de 2x = x². Intégrale 0 à 1 de 2x = 1."],
+["binomiale","Binomiale : P(X=k)=C(n,k) x p^k x (1-p)^(n-k). Donne-moi n,k,p."],
+["conditionnelle","Conditionnelle : P(A sachant B)=P(A et B)/P(B)."],
+["conjugaison|passe simple|imparfait|futur|present","Conjugaison : présent je parle. Imparfait je parlais. Passé simple je parlai. Futur je parlerai. Passé composé j'ai parlé."],
+["grammaire|sujet|cod|coi|attribut","Grammaire : Sujet = Qui ? COD = mange quoi ? COI = parle à qui ? Nature = ce que c'est. Fonction = ce que ça fait."],
+["orthographe|accord|homophone|participe","Orthographe : a/à, et/est, son/sont, ce/se, ou/où. Remplace par avait : si ça marche c'est 'a'."],
+["lettre","Lettre : en haut à droite date + lieu. Cher... Puis tu racontes. Signature à la fin."],
+["nouvelle","Nouvelle : histoire courte qui pourrait être vraie, avec une chute qui surprend."],
+["argumentatif|argument|dissertation","Argumentatif : Thèse + Argument 1 + exemple + Argument 2 + exemple + Conclusion. Dissertation Bac : Thèse, Antithèse, Synthèse."],
+["autobiographie","Autobiographie : auteur raconte sa vie. Auteur=narrateur=personnage."],
+["poesie|poeme|rime|vers","Poésie : AABB suivies, ABAB croisées, ABBA embrassées. Comparaison avec 'comme'. Métaphore sans 'comme'."],
+["moliere|theatre|comedie|tragedie","Théâtre : Molière = comédie. L'Avare. Tragédie : Racine. Dialogues + didascalies."],
+["commentaire|bac francais","Bac Français : Commentaire : Intro auteur texte thème + 2-3 parties avec citations + Conclusion. 1 citation = 1 explication."],
+["roman|recit|narrateur","Roman : narrateur, personnages, intrigue, cadre. Réaliste = pourrait être vrai."],
+["philo|philosophie|conscience|liberte","Philo : Notions : conscience, liberté, vérité, bonheur, justice. Méthode : Définis, Problématique, Thèse, Antithèse, Synthèse."],
+["revolution","Révolution : 1789. 14 juillet : 【entity-Bastille¦canonical_name=Bastille】. 26 août : Droits de l'Homme. 1792 : République."],
+["napoleon|empire","Napoléon : 1799 coup d'État. 1804 Empereur. 1805 Austerlitz. 1815 Waterloo. Code civil, lycées."],
+["guerre mondiale|1914|1939","Guerres : 1ère 1914-1918, tranchées, Verdun 1916. 2nde 1939-1945, Débarquement 1944."],
+["guerre froide|decolonisation","Guerre froide 1947-1991 USA-URSS. Mur 1961-1989. Décolonisation : Maroc 1956, Algérie 1962."],
+["moyen age|antiquite|egypte|rome|grece","Antiquité : Égypte, Grèce, Rome -753 à 476. Moyen Âge : 476 à 1492. 1492 Colomb."],
+["colonisation|industrialisation","19e : usines, machine à vapeur, chemin de fer. Colonisation en Afrique et Asie."],
+["republique|democratie","République : peuple choisit. 5e République depuis 1958. Marianne, drapeau, Marseillaise."],
+["geographie|climat|population|ville","Géo : 8 milliards. Villes : + de la moitié. Climat : équatorial, tempéré, désertique, polaire. Carte : titre, légende, échelle."],
+["photosynthese","Photosynthèse : CO2 + eau + lumière -> glucose + O2. Dans les feuilles, chlorophylle."],
+["cellule|adn|genetique|gene","Cellule = brique du vivant. ADN = livre de recettes dans le noyau. Enfant = 1/2 papa + 1/2 maman."],
+["corps humain|coeur|digestion|respiration|sang","Corps : Cœur pompe le sang. Poumons respirent O2. Digestion : bouche -> estomac -> intestin."],
+["immunologie|immunite|vaccin|microbe|bacterie|virus","Immuno : Anticorps = soldats. Vaccin = microbe affaibli pour apprendre."],
+["evolution|ecosysteme|biodiversite|dinosaure","Évolution : Darwin. Écosystème = milieu + êtres vivants. Dinosaures disparus il y a 66 millions d'années."],
+["reproduction|puberte|hormone","Reproduction : spermatozoïde + ovule = œuf. Grossesse 9 mois."],
+["nerveux|cerveau|neurone","Nerveux : Cerveau = chef. Neurones = messagers. Réflexe = rapide."],
+["electricite|tension|ohm|intensite|circuit","Électricité : U = R x I. Ex : R=10, I=2 => U=20V. Série : même intensité. Dérivation : même tension."],
+["energie|puissance|watt","Énergie : E = P x t. Cinétique = 1/2 x m x v². Potentielle = m x g x h."],
+["atome|ion|molecule|chimie|reaction","Atomes : noyau + électrons. Ion = a gagné/perdu électrons. H2O = 2H + 1O."],
+["mecanique|force|vitesse|mouvement|gravite","Mécanique : v = d / t. Ex : 100m en 10s => 10 m/s. F = m x a."],
+["onde|son|lumiere|optique","Ondes : Son ne va pas dans le vide. Lumière oui. Lumière 300 000 km/s. Son 340 m/s."],
+["matiere|melange|etat","Matière : solide, liquide, gaz. Homogène : on voit pas. Hétérogène : on voit."],
+["present simple|present perfect|anglais","Anglais : Present simple I speak = en général. Present continuous I am speaking = en train. Present perfect I have spoken = j'ai parlé."],
+["past simple|preterit|past perfect","Passé : Past simple I spoke = fini. Past continuous I was speaking. Past perfect I had spoken."],
+["will|going to","Futur : Will = décision moment. Going to = déjà prévu."],
+["modal|can|must|should|voix passive|conditionnel","Modaux : Can=pouvoir, Must=devoir, Should=conseil. Passif : The cake is eaten. Conditionnel : If I study, I will succeed."],
+["ses|economie|marche|offre|demande","SES : Marché offre/demande. Si offre > demande, prix baisse. PIB = richesse pays."],
+["technologie|objet technique|materiau","Techno : Objet répond à un besoin. Fonction d'usage = à quoi ça sert. Matériaux : bois, métal, plastique."],
+["informatique|algorithme|programmation","Info : Algorithme = suite d'étapes. Boucle = répéter. Si... alors..."]
+];
+function reponseNova(q){let t=q.toLowerCase();for(let i=0;i<R.length;i++){let mots=R[i][0].split("|");for(let m of mots){if(t.includes(m))return R[i][1];}}return "Hmm, je n'ai pas encore ce mot, mais dis-moi : c'est pour quelle matière ? Maths, Français, Histoire, SVT, Physique, Anglais, Philo ou SES ? Recopie ta question exacte. Et si tu mets ta clé IA verte, je réponds à TOUT, même aux chapitres que je ne connais pas !";}
+
+// ---------- MOYENNE / PLANNING ----------
+function ajouterLigneNote(){let b=document.getElementById('notesBox'),d=document.createElement('div');d.innerHTML='<input class="matiereNote" placeholder="Matière" style="width:30%"> <input class="valeurNote" type="number" placeholder="Note" style="width:20%"> <input class="coefNote" type="number" value="1" style="width:15%"> <button onclick="this.parentElement.remove()">❌</button>';b.appendChild(d);}
+function calculerMoyenne(){let ms=document.querySelectorAll('.matiereNote'),ns=document.querySelectorAll('.valeurNote'),cs=document.querySelectorAll('.coefNote'),tot=0,tc=0,liste="",nb=0,me={m:"",n:-1},pi={m:"",n:21};for(let i=0;i<ns.length;i++){let n=parseFloat(ns[i].value),c=parseFloat(cs[i].value)||1,m=ms[i].value||("Matière "+(i+1));if(isNaN(n))continue;tot+=n*c;tc+=c;nb++;let e=n>=15?"🟢":n>=10?"🟡":"🔴";liste+="<p>"+e+" "+m+" : "+n+"/20 (coef "+c+")</p>";if(n>me.n)me={m,n};if(n<pi.n)pi={m,n};}if(!nb)return alert("Mets une note !");let moy=Math.round(tot/tc*100)/100,obj=parseFloat(document.getElementById('objectifMoyenne').value),pr=localStorage.getItem('nova_prenom')||"Champion",msg=moy>=16?"Boss ! 👑":moy>=14?"Trop fort ! 💪":moy>=10?"T'as la moyenne !":"On remonte ensemble ❤️";let h="<p><b>Moyenne de "+pr+" : "+moy+" / 20</b></p><p>"+msg+"</p><hr>"+liste+"<hr><p>🏆 Meilleure : "+me.m+" "+me.n+"</p><p>📚 À bosser : "+pi.m+" "+pi.n+"</p><hr>";if(moy>=obj)h+="<p>✅ Objectif "+obj+" atteint ! 🎉</p>";else{h+="<p>🎯 Objectif "+obj+". Il te manque "+Math.round((obj*tc-tot)*100)/100+" pts.</p><p>Prochain contrôle coef 1, il faut "+Math.round((obj*(tc+1)-tot)*100)/100+"/20.</p><p>💡 Bosse d'abord "+pi.m+" !</p>";}document.getElementById('resultatMoyenne').innerHTML=h;parler("Ta moyenne est de "+moy+" sur 20. "+msg);addPts(10,"Moyenne calculée !");}
+function fairePlanning(){let j=parseInt(document.getElementById('joursInput').value),ex=document.getElementById('examenChoisi').value;if(!j||j<1)return alert("Mets un nombre de jours");if(j>30)j=30;let pr=localStorage.getItem('nova_prenom')||"Champion",l=ex==='Brevet'?["Maths : Pythagore + Thalès","Français : Grammaire","Histoire : Guerres","SVT : Corps humain","Physique : Énergie","Anglais : Temps","Maths : Fonctions","Français : Lettre","Histoire : Révolution","Quiz blanc : 50 questions"]:["Maths : Dérivation","Français : Dissertation","Histoire : Guerres","SVT : Génétique","Physique : Ondes","Anglais : Essai","Maths : Logarithme","Philo","Histoire : Révision","Examen blanc"],h="<p><b>📅 Planning "+pr+" - "+ex+" dans "+j+" jours</b></p>";for(let i=0;i<j;i++){let jm=l[i%l.length];h+="<div class='jour'><b>Jour "+(i+1)+" :</b> "+jm+" <button onclick=\"demarrerJour("+i+",'"+jm.replace(/'/g,"")+"')\">Commencer ▶</button></div>";}h+="<p>💡 45 min : 25 min travail, 5 min pause, 15 min quiz.</p>";document.getElementById('planningBox').innerHTML=h;parler("Voilà ton planning pour "+ex);}
+function demarrerJour(n,m){document.getElementById('question').value="Explique-moi "+m;envoyer();}
+
+// ---------- PHOTO / DEVOIR / LECON ----------
+let QDev=[],iDev=0;
+async function decouperDevoir(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=async function(ev){let b=document.getElementById('devoirDecoupeBox');b.innerHTML="<p>Photo reçue 📸</p><img src='"+ev.target.result+"' style='max-width:100%;border-radius:12px'><p>NOVA découpe... ✂️</p>";let c=localStorage.getItem('nova_groq_key');if(!c){b.innerHTML+="<p>Mets ta clé IA verte. Recopie la Question 1 !</p>";return;}try{let res=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{"Authorization":"Bearer "+c,"Content-Type":"application/json"},body:JSON.stringify({model:"meta-llama/llama-4-scout-17b-16e-instruct",messages:[{role:"system",content:"Decoupe en questions numerotees, sans reponses."},{role:"user",content:[{type:"text",text:"Decoupe ce devoir."},{type:"image_url",image_url:{url:ev.target.result}}]}]})});let d=await res.json();if(d.choices){QDev=d.choices[0].message.content.split("Question").filter(x=>x.trim().length>3);iDev=0;afficherQDev();}}catch(err){b.innerHTML+="<p>Recopie la Question 1.</p>";}};r.readAsDataURL(f);}
+function afficherQDev(){let b=document.getElementById('devoirDecoupeBox');if(iDev>=QDev.length){b.innerHTML+="<p><b>🎉 Devoir terminé !</b></p>";addPts(20,"Devoir terminé !");return;}document.getElementById('progressionDevoir').textContent="Progression : "+(iDev+1)+" / "+QDev.length;b.innerHTML+="<div style='background:#1a1a2e;padding:10px;border-radius:10px;margin-top:8px'><p><b>✂️ Question "+(iDev+1)+" :</b> "+QDev[iDev]+"</p><button onclick=\"aiderQDev()\">Aide-moi 💬</button> <button onclick=\"iDev++;afficherQDev()\">Suivante ➡</button></div>";}
+function aiderQDev(){document.getElementById('question').value="Aide-moi pour cette question, sans donner la réponse : "+(QDev[iDev]||"");envoyer();}
+async function quizSurLecon(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=async function(ev){let b=document.getElementById('quizLeconBox');b.innerHTML="<p>Leçon reçue 📖</p><img src='"+ev.target.result+"' style='max-width:100%;border-radius:12px'><p>NOVA fait un quiz... 📝</p>";let c=localStorage.getItem('nova_groq_key');if(!c){b.innerHTML+="<p>Mets ta clé IA verte. Titre : </p><input id='titreLecon' placeholder='Ex : Pythagore'><button onclick=\"quizTitre()\">Fais un quiz !</button>";return;}try{let res=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{"Authorization":"Bearer "+c,"Content-Type":"application/json"},body:JSON.stringify({model:"meta-llama/llama-4-scout-17b-16e-instruct",messages:[{role:"system",content:"Fais 5 questions quiz A B C sur cette lecon."},{role:"user",content:[{type:"text",text:"Fais 5 questions quiz."},{type:"image_url",image_url:{url:ev.target.result}}]}]})});let d=await res.json();if(d.choices){b.innerHTML+="<p><b>📝 Ton quiz :</b></p><p>"+d.choices[0].message.content.replace(/\n/g,"<br>")+"</p>";addPts(5,"Leçon scannée !");}}catch(err){b.innerHTML+="<p>Dis-moi le titre.</p>";}};r.readAsDataURL(f);}
+function quizTitre(){let t=document.getElementById('titreLecon').value;if(!t)return;document.getElementById('question').value="Fais-moi un quiz de 5 questions sur : "+t;envoyer();}
+async function envoyerPhoto(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=async function(ev){document.getElementById('photoZone').innerHTML="<p>Photo reçue 📸</p><img src='"+ev.target.result+"' style='max-width:100%;border-radius:12px'><p>NOVA lit... 👀</p>";let c=localStorage.getItem('nova_groq_key');if(!c){addMsg("NOVA : J'ai reçu ta photo ! Mets ta clé IA verte. C'est quoi la 1ère question ?");return;}try{let res=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{"Authorization":"Bearer "+c,"Content-Type":"application/json"},body:JSON.stringify({model:"meta-llama/llama-4-scout-17b-16e-instruct",messages:[{role:"system",content:"Tu es NOVA. Tu ne donnes JAMAIS la reponse directe."},{role:"user",content:[{type:"text",text:"Aide-moi pour la 1ere question, sans donner la reponse."},{type:"image_url",image_url:{url:ev.target.result}}]}]})});let d=await res.json();if(d.choices)addMsg("NOVA : "+d.choices[0].message.content);else addMsg("NOVA : Recopie la 1ère question.");}catch(err){addMsg("NOVA : Recopie la 1ère question.");}};r.readAsDataURL(f);}
+
+// ---------- EXERCICES / PROGRAMME ----------
+function exerciceInfini(m){let a=Math.floor(Math.random()*20)+1,b=Math.floor(Math.random()*20)+1,c=Math.floor(Math.random()*10)+2,box=document.getElementById('exerciceBox');if(m==='Maths'){let ty=Math.floor(Math.random()*3);if(ty===0)box.innerHTML="<p><b>♾️ Maths :</b> "+a+" + "+b+" x "+c+" = ?</p><input id='repExo' placeholder='Ta réponse'><button onclick=\"verifierExo("+(a+b*c)+")\">Vérifier</button>";else if(ty===1)box.innerHTML="<p><b>♾️ Pythagore :</b> a="+a+", b="+b+". c² = ?</p><input id='repExo'><button onclick=\"verifierExo("+(a*a+b*b)+")\">Vérifier</button>";else box.innerHTML="<p><b>♾️ Maths :</b> "+a+" x "+b+" = ?</p><input id='repExo'><button onclick=\"verifierExo("+(a*b)+")\">Vérifier</button>";}if(m==='Francais'){let v=["parler","manger","finir","aller","venir"][Math.floor(Math.random()*5)];box.innerHTML="<p><b>♾️ Français :</b> Conjugue "+v+" au présent avec 'je' et 'ils'.</p><input id='repExo'><button onclick=\"verifierTexte()\">Vérifier</button>";}if(m==='Histoire'){let d=[{q:"Prise de la Bastille ?",r:"1789"},{q:"1ère Guerre commence ?",r:"1914"},{q:"Mur de Berlin tombe ?",r:"1989"}][Math.floor(Math.random()*3)];box.innerHTML="<p><b>♾️ Histoire :</b> "+d.q+"</p><input id='repExo'><button onclick=\"verifierExo('"+d.r+"')\">Vérifier</button>";}}
+function verifierExo(b){let r=document.getElementById('repExo').value;if(String(r).trim()==String(b)){addPts(10,"Exercice réussi !");document.getElementById('exerciceBox').innerHTML="<p><b>✅ Bravo ! +10 pts !</b></p><button onclick=\"exerciceInfini('Maths')\">Encore ! ♾️</button>";}else document.getElementById('exerciceBox').innerHTML="<p><b>❌ Pas tout à fait !</b> C'était "+b+".</p><button onclick=\"exerciceInfini('Maths')\">Autre ➡</button>";}
+function verifierTexte(){let r=document.getElementById('repExo').value;if(!r)return;document.getElementById('question').value="Corrige-moi : "+r;envoyer();addPts(5,"Tu as essayé !");}
+function afficherProgramme(){let n=document.getElementById('niveauChoisi').value,m=document.getElementById('matiereChoisie').value,l=PROG[n][m]||["Pas encore, demande à NOVA !"],h="<p><b>Programme "+n+" - "+m+" ("+l.length+" chapitres)</b></p>";for(let i=0;i<l.length;i++)h+="<p>📖 "+l[i]+" <button onclick=\"demanderExpl('"+l[i].replace(/'/g,"")+"')\">Explique-moi</button></p>";document.getElementById('programmeBox').innerHTML=h;parler("Voilà ton programme de "+n+" en "+m+".");}
+function demanderExpl(c){document.getElementById('question').value="Explique-moi "+c;envoyer();}
+
+// ---------- QUIZ 50 + EXAMEN ----------
+let QB=[{q:"Pythagore : formule ?",a:["a² + b² = c²","a + b = c","a x b = c"],b:0},{q:"Bastille ?",a:["1788","1789","1790"],b:1},{q:"Loi d'Ohm ?",a:["U = R x I","U = R + I","U = R - I"],b:0},{q:"Qui pompe le sang ?",a:["Poumon","Foie","Coeur"],b:2},{q:"2 puissance 3 ?",a:["6","8","9"],b:1},{q:"1/2 + 1/4 ?",a:["2/6","3/4","1/6"],b:1},{q:"PGCD 12 et 18 ?",a:["3","6","9"],b:1},{q:"Moyenne 10,12,14 ?",a:["11","12","13"],b:1},{q:"2x+3=11, x ?",a:["3","4","5"],b:1},{q:"cos = ?",a:["oppose/hyp","adjacent/hyp","oppose/adjacent"],b:1},{q:"sin = ?",a:["adjacent/hyp","oppose/hyp","adjacent/oppose"],b:1},{q:"tan = ?",a:["oppose/adjacent","adjacent/hyp","oppose/hyp"],b:0},{q:"Thalès ?",a:["Trouver longueur","Trouver angle","Trouver aire"],b:0},{q:"3x+2x ?",a:["5x","6x","5x²"],b:0},{q:"2(x+3) ?",a:["2x+3","2x+6","2x+5"],b:1},{q:"Proba 6 ?",a:["1/6","1/3","1/2"],b:0},{q:"Proba pair ?",a:["1/6","1/3","1/2"],b:2},{q:"f(x)=2x+3, f(4) ?",a:["10","11","12"],b:1},{q:"Sujet, on demande ?",a:["Qui est-ce qui ?","Quoi ?","Où ?"],b:0},{q:"COD dans 'Marie mange une pomme' ?",a:["Marie","mange","une pomme"],b:2},{q:"Imparfait 'je parle' ?",a:["je parlai","je parlais","je parlerai"],b:1},{q:"Passé simple 'je parle' ?",a:["je parlais","je parlai","je parlerai"],b:1},{q:"Futur 'je parle' ?",a:["je parlais","je parlai","je parlerai"],b:2},{q:"Lettre, en haut à droite ?",a:["Signature","Date et lieu","Cher..."],b:1},{q:"Nouvelle, à la fin ?",a:["Chute qui surprend","Recette","Pub"],b:0},{q:"Argumentatif, 1ère étape ?",a:["Thèse","Conclusion","Exemple"],b:0},{q:"Autobiographie ?",a:["Auteur raconte sa vie","Invente tout","Parle des autres"],b:0},{q:"Rimes croisées ?",a:["AABB","ABAB","ABBA"],b:1},{q:"Rimes suivies ?",a:["AABB","ABAB","ABBA"],b:0},{q:"Comparaison ?",a:["comme","c'est","donc"],b:0},{q:"Molière ?",a:["L'Avare","Les Misérables","Petit Prince"],b:0},{q:"1ère Guerre ?",a:["1914-1918","1939-1945","1789-1799"],b:0},{q:"2nde Guerre ?",a:["1914-1918","1939-1945","1947-1991"],b:1},{q:"Verdun ?",a:["1914","1916","1918"],b:1},{q:"Armistice ?",a:["11 nov 1918","14 juil 1789","8 mai 1945"],b:0},{q:"Débarquement ?",a:["1940","1944","1945"],b:1},{q:"Guerre froide ?",a:["USA-URSS","France-Allemagne","Rome-Égypte"],b:0},{q:"Mur de Berlin ?",a:["1961","1989","1945"],b:1},{q:"Algérie ?",a:["1956","1962","1989"],b:1},{q:"Moyen Âge ?",a:["476-1492","1789-1815","1914-1918"],b:0},{q:"Énergie ?",a:["E=P x t","E=P+t","E=P-t"],b:0},{q:"Énergie cinétique ?",a:["1/2 x m x v²","m x v","m+v"],b:0},{q:"Vitesse ?",a:["v=d/t","v=d x t","v=d+t"],b:0},{q:"Force ?",a:["F=m x a","F=m+a","F=m/a"],b:0},{q:"Vitesse son ?",a:["340 m/s","300 000 km/s","100 m/s"],b:0},{q:"Vitesse lumière ?",a:["340 m/s","300 000 km/s","1000 m/s"],b:1},{q:"On inspire ?",a:["O2","CO2","H2O"],b:0},{q:"On expire ?",a:["O2","CO2","H2O"],b:1},{q:"2x+3<11, x ?",a:["x<3","x<4","x<5"],b:1},{q:"Molière, comédie ?",a:["L'Avare","Les Misérables","Petit Prince"],b:0}];
+let QBa=[{q:"Dérivée de x² ?",a:["2x","x","x³"],b:0},{q:"ln(1) ?",a:["1","0","e"],b:1},{q:"Commentaire, parties ?",a:["1","2 ou 3","5"],b:1},{q:"Mur de Berlin ?",a:["1989","1945","1961"],b:0},{q:"Present perfect 'I speak' ?",a:["I spoke","I have spoken","I am speaking"],b:1},{q:"Dérivée de x³ ?",a:["3x²","x²","3x"],b:0},{q:"Dérivée de 1/x ?",a:["-1/x²","1/x²","1/x"],b:0},{q:"ln(e) ?",a:["0","1","e"],b:1},{q:"ln(a x b) ?",a:["ln(a)+ln(b)","ln(a) x ln(b)","ln(a)-ln(b)"],b:0},{q:"e^0 ?",a:["0","1","e"],b:1},{q:"Limite 1/x en +infini ?",a:["0","1","+infini"],b:0},{q:"Limite x² en +infini ?",a:["0","1","+infini"],b:2},{q:"Primitive de 2x ?",a:["x²","2x²","x"],b:0},{q:"Intégrale 0 à 1 de 2x ?",a:["0","1","2"],b:1},{q:"Suite arithmétique ?",a:["On ajoute pareil","On multiplie","On divise"],b:0},{q:"Suite géométrique ?",a:["On ajoute","On multiplie pareil","On soustrait"],b:1},{q:"2,5,8,11... + ?",a:["2","3","4"],b:1},{q:"2,6,18... x ?",a:["2","3","6"],b:1},{q:"Proba conditionnelle ?",a:["P(A et B)/P(B)","P(A)+P(B)","P(A) x P(B)"],b:0},{q:"Loi binomiale ?",a:["1 fois","n fois","0 fois"],b:1},{q:"Dissertation, plan ?",a:["Thèse, antithèse, synthèse","Intro, exemple","1 partie"],b:0},{q:"Commentaire, 1ère étape ?",a:["Intro auteur texte thème","Conclusion","Citation"],b:0},{q:"Règle commentaire ?",a:["1 citation = 1 explication","Pas de citation","Que des citations"],b:0},{q:"Littérature d'idées ?",a:["Textes qui font réfléchir","Recettes","BD"],b:0},{q:"Napoléon Empereur ?",a:["1799","1804","1815"],b:1},{q:"Austerlitz ?",a:["1805","1815","1799"],b:0},{q:"Waterloo ?",a:["1805","1815","1821"],b:1},{q:"Napoléon a créé ?",a:["Code civil","Tour Eiffel","Métro"],b:0},{q:"1ère Guerre début ?",a:["1914","1939","1945"],b:0},{q:"2nde Guerre début ?",a:["1914","1939","1945"],b:1},{q:"Décolonisation ?",a:["Colonies indépendantes","On colonise plus","Guerre"],b:0},{q:"Gène ?",a:["Morceau d'ADN","Os","Muscle"],b:0},{q:"ADN où ?",a:["Noyau","Cœur","Sang"],b:0},{q:"Vaccin ?",a:["Microbe affaibli","Sucre","Rien"],b:0},{q:"Anticorps ?",a:["Soldats","Os","Cheveux"],b:0},{q:"Évolution, qui ?",a:["Darwin","Napoléon","Molière"],b:0},{q:"Dinosaures ?",a:["66 millions","1000 ans","100 ans"],b:0},{q:"Énergie mécanique ?",a:["Cinétique+potentielle","Que cinétique","Que potentielle"],b:0},{q:"Onde sonore vide ?",a:["Oui","Non","Parfois"],b:1},{q:"Onde lumineuse vide ?",a:["Oui","Non","Parfois"],b:0},{q:"Present simple ?",a:["je parle général","je suis en train","j'ai parlé"],b:0},{q:"Present continuous ?",a:["je parle général","je suis en train","j'ai parlé"],b:1},{q:"Past simple ?",a:["je parle","je parlai fini","je parlerai"],b:1},{q:"Will ?",a:["Décision moment","Déjà prévu","Passé"],b:0},{q:"Going to ?",a:["Décision moment","Déjà prévu","Passé"],b:1},{q:"Must ?",a:["Pouvoir","Devoir obligatoire","Conseil"],b:1},{q:"Should ?",a:["Pouvoir","Devoir","Conseil"],b:2},{q:"Can ?",a:["Pouvoir","Devoir","Conseil"],b:0},{q:"Voix passive ?",a:["Le gâteau est mangé","Le gâteau mange","Le gâteau va manger"],b:0},{q:"If I study... ?",a:["I will succeed","I studied","I study"],b:0}];
+let scoreQuiz=0,bonneQuiz="",idxRev=0,scoreRev=0,listeRev=[],nomRev="";
+function lancerQuiz(m){let box=document.getElementById('quizBox');if(m==='Maths'){box.innerHTML="<p><b>Maths</b></p><p>Formule ?</p><button onclick=\"repQuiz('a')\">A) a²+b²=c²</button><button onclick=\"repQuiz('b')\">B) a+b=c</button><button onclick=\"repQuiz('c')\">C) a x b=c</button>";bonneQuiz='a';}if(m==='Histoire'){box.innerHTML="<p><b>Histoire</b></p><p>Bastille ?</p><button onclick=\"repQuiz('a')\">A) 1788</button><button onclick=\"repQuiz('b')\">B) 1789</button><button onclick=\"repQuiz('c')\">C) 1790</button>";bonneQuiz='b';}if(m==='SVT'){box.innerHTML="<p><b>SVT</b></p><p>Qui pompe le sang ?</p><button onclick=\"repQuiz('a')\">A) Poumon</button><button onclick=\"repQuiz('b')\">B) Foie</button><button onclick=\"repQuiz('c')\">C) Coeur</button>";bonneQuiz='c';}}
+function repQuiz(c){if(c===bonneQuiz){scoreQuiz+=10;addPts(10,"Quiz réussi !");document.getElementById('scoreQuiz').textContent="⭐ Score : "+scoreQuiz+" pts";document.getElementById('quizBox').innerHTML="<p><b>✅ Bravo ! +10 pts !</b></p>";}else document.getElementById('quizBox').innerHTML="<p><b>❌ Pas tout à fait !</b></p>";}
+function lancerRevision(type){nomRev=type;listeRev=type==='Brevet'?QB:QBa;idxRev=0;scoreRev=0;afficherRev();}
+function afficherRev(){let box=document.getElementById('quizBox');if(idxRev>=listeRev.length){if(scoreRev===50)localStorage.setItem(type==='Brevet'?'nova_badge_brevet':'nova_badge_bac','oui');box.innerHTML="<p><b>🎉 TERMINÉ ! Score "+nomRev+" : "+scoreRev+" / 50</b></p>";addPts(scoreRev,nomRev+" terminé !");majNiveau();return;}let q=listeRev[idxRev];box.innerHTML="<p><b>🎓 "+nomRev+" "+(idxRev+1)+"/50</b></p><p>"+q.q+"</p><button onclick=\"repRev(0)\">A) "+q.a[0]+"</button><button onclick=\"repRev(1)\">B) "+q.a[1]+"</button><button onclick=\"repRev(2)\">C) "+q.a[2]+"</button>";}
+function repRev(c){let box=document.getElementById('quizBox');if(c===listeRev[idxRev].b){scoreRev++;box.innerHTML="<p><b>✅ Bravo !</b></p><button onclick=\"idxRev++;afficherRev()\">Suivante ➡</button>";}else box.innerHTML="<p><b>❌ Pas tout à fait !</b> C'était : "+listeRev[idxRev].a[listeRev[idxRev].b]+"</p><button onclick=\"idxRev++;afficherRev()\">Suivante ➡</button>";}
+let examOn=false,idxEx=0,scoreEx=0,QEx=[],timerEx=null,temps=20*60;
+function lancerExamen(type){if(!confirm("Mode Examen : pas d'aide, 20 min, 20 questions. Prêt ?"))return;let src=type==='Brevet'?[...QB]:[...QBa];src.sort(()=>Math.random()-0.5);QEx=src.slice(0,20);idxEx=0;scoreEx=0;examOn=true;temps=20*60;clearInterval(timerEx);timerEx=setInterval(()=>{temps--;let m=Math.floor(temps/60),s=temps%60;document.getElementById('chronoExamen').textContent="Chrono : "+m+":"+(s<10?"0"+s:s);if(temps<=0)finirEx(true);},1000);afficherEx();}
+function afficherEx(){let box=document.getElementById('examenBox');if(idxEx>=QEx.length){finirEx(false);return;}let q=QEx[idxEx];box.innerHTML="<p><b>⏱️ EXAMEN "+(idxEx+1)+"/20 - Pas d'aide !</b></p><p>"+q.q+"</p><button onclick=\"repEx(0)\">A) "+q.a[0]+"</button><button onclick=\"repEx(1)\">B) "+q.a[1]+"</button><button onclick=\"repEx(2)\">C) "+q.a[2]+"</button>";}
+function repEx(c){if(!examOn)return;if(c===QEx[idxEx].b)scoreEx++;idxEx++;afficherEx();}
+function finirEx(te){clearInterval(timerEx);examOn=false;let men=scoreEx>=16?"Mention Très Bien ! 👑":scoreEx>=12?"Tu as la moyenne !":"On recommence !";document.getElementById('examenBox').innerHTML="<p><b>"+(te?"⏰ Temps écoulé !":"🎉 Examen terminé !")+"</b></p><p>Score : "+scoreEx+" / 20</p><p>"+men+"</p>";addPts(scoreEx*2,"Examen terminé !");majNiveau();}
+function arreterExamen(){clearInterval(timerEx);examOn=false;document.getElementById('examenBox').innerHTML="<p>Examen arrêté.</p>";document.getElementById('chronoExamen').textContent="Chrono : 20:00";}
+afficherUser();afficherProfil();majNiveau();
+</script></body></html>
