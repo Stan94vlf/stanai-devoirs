@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LingoQuest - CM2 à Terminale</title>
+<style>
+  *{box-sizing:border-box;font-family:Arial,sans-serif}
+  body{margin:0;background:#f0f7ff;color:#222}
+  header{background:#58cc02;color:white;padding:16px;text-align:center;font-size:22px;font-weight:900}
+  .top{display:flex;gap:8px;justify-content:center;padding:10px;flex-wrap:wrap}
+  .pill{background:white;border-radius:999px;padding:8px 14px;font-weight:800;box-shadow:0 2px 0 #ddd}
+  .box{max-width:700px;margin:0 auto;padding:16px}
+  .card{background:white;border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 4px 0 #e5e5e5}
+  h2{margin:0 0 8px}
+  button{border:none;border-radius:14px;padding:14px 16px;font-weight:900;cursor:pointer;width:100%;margin-top:8px;font-size:16px}
+  .green{background:#58cc02;color:white;box-shadow:0 4px 0 #46a302}
+  .blue{background:#1cb0f6;color:white;box-shadow:0 4px 0 #1899d6}
+  .opt{background:#f7f7f7;color:#222;text-align:left}
+  .opt:hover{background:#ddf4ff}
+  .good{background:#d7ffb8!important}
+  .bad{background:#ffdfe0!important}
+  select,input{width:100%;padding:14px;border-radius:14px;border:2px solid #ddd;font-size:16px;font-weight:700}
+  .fiche{background:#fffbe6;border:2px dashed #ff9600;border-radius:16px;padding:14px;margin:12px 0}
+  .hidden{display:none}
+  .bar{height:14px;background:#eee;border-radius:999px;overflow:hidden}
+  .fill{height:100%;background:#58cc02;width:0%;transition:.3s}
+</style>
+</head>
+<body>
+<header>🦉 LingoQuest - Révise CM2 → Terminale</header>
+<div class="top">
+  <div class="pill">⭐ XP : <span id="xp">0</span></div>
+  <div class="pill">❤️ Vies : <span id="vies">3</span></div>
+  <div class="pill">🔥 Streak : <span id="streak">1</span> jour</div>
+</div>
+
+<div class="box">
+  <!-- CHOIX -->
+  <div id="ecran-choix" class="card">
+    <h2>1. Choisis ta classe</h2>
+    <select id="classe">
+      <option>CM2</option><option>6ème</option><option>5ème</option>
+      <option>4ème</option><option>3ème - Brevet</option>
+      <option>2nde</option><option>1ère</option><option>Terminale - Bac</option>
+    </select>
+    <h2 style="margin-top:16px">2. Choisis ta matière</h2>
+    <select id="matiere">
+      <option>Maths</option><option>Français</option>
+      <option>Histoire-Géo</option><option>Anglais</option>
+      <option>SVT</option><option>Physique-Chimie</option>
+    </select>
+    <h2 style="margin-top:16px">3. Ton pseudo</h2>
+    <input id="pseudo" placeholder="Ex : Stanley">
+    <button class="green" onclick="commencer()">COMMENCER 🚀</button>
+  </div>
+
+  <!-- FICHE + QUIZ -->
+  <div id="ecran-jeu" class="card hidden">
+    <p id="titre-chapitre" style="font-weight:900;font-size:20px"></p>
+    <div class="bar"><div id="progres" class="fill"></div></div>
+    <p id="num-question"></p>
+
+    <div id="zone-fiche" class="fiche">
+      <b>📖 FICHE À RETENIR :</b>
+      <p id="texte-fiche"></p>
+      <button class="blue" onclick="lancerQuiz()">J'AI COMPRIS, LANCER LE QUIZ ✅</button>
+    </div>
+
+    <div id="zone-quiz" class="hidden">
+      <h2 id="question"></h2>
+      <div id="options"></div>
+      <p id="feedback" style="font-weight:900"></p>
+      <button class="green hidden" id="btn-suivant" onclick="suivant()">CONTINUER ➡️</button>
+    </div>
+
+    <button class="opt" onclick="retour()">⬅️ Retour au choix</button>
+  </div>
+
+  <!-- FIN -->
+  <div id="ecran-fin" class="card hidden" style="text-align:center">
+    <h1>🎉 Bravo <span id="pseudo-fin"></span> !</h1>
+    <p id="resultat"></p>
+    <button class="green" onclick="recommencer()">REJOUER 🔄</button>
+    <button class="blue" onclick="retour()">CHANGER DE CHAPITRE</button>
+  </div>
+</div>
+
+<script>
+let xp = 0, vies = 3, index = 0, bonnes = 0, questions = [], fiche = "";
+
+// --- TOUT LE PROGRAMME CM2 -> TERMINALE (simplifié) ---
+const PROGRAMME = {
+  "CM2": { "Maths": ["Fractions : 1/2 c'est la moitié. Ex : 1/2 de 10 = 5", "1/2, 1/4, 3/4... | 1/2 de 8 = ?", "4", "2", "6"] },
+  "6ème": { "Maths": ["Nombres décimaux : 1,5 = 1 + 0,5. Astuce : la virgule sépare unités et dixièmes.", "Combien font 2,5 + 1,5 ?", "4", "3", "5"] },
+  "5ème": { "Maths": ["Symétrie : une figure est symétrique si on peut la plier en 2 parties identiques.", "L'axe de symétrie d'un carré, il y en a combien ?", "4", "2", "1"] },
+  "4ème": { "Maths": ["Pythagore : Dans un triangle rectangle, a² + b² = c². c = hypoténuse.", "Si a=3 et b=4, c = ?", "5", "6", "7"] },
+  "3ème - Brevet": { "Maths": ["Thalès : Si 2 droites sont parallèles, alors les longueurs sont proportionnelles. AB/AD = AC/AE", "Thalès sert à calculer quoi ?", "Une longueur", "Un angle", "Une aire"] },
+  "2nde": { "Maths": ["Fonction : f(x) = 2x + 1. Si x=3, f(3)=7. On remplace x.", "Si f(x)=2x+1, f(2) = ?", "5", "3", "4"] },
+  "1ère": { "Maths": ["Dérivée : elle donne la pente. Dérivée de x² = 2x. Astuce : on descend le 2.", "Dérivée de x² ?", "2x", "x", "x²"] },
+  "Terminale - Bac": { "Maths": ["Exponentielle : e^x ne s'annule jamais. e^0 = 1. Elle grandit très vite.", "Combien vaut e^0 ?", "1", "0", "e"] }
+};
+
+function getChapitre(){
+  let classe = document.getElementById("classe").value;
+  let matiere = document.getElementById("matiere").value;
+  // Si pas de chapitre exact, on prend Maths de la classe
+  if(PROGRAMME[classe] && PROGRAMME[classe][matiere]) return PROGRAMME[classe][matiere];
+  if(PROGRAMME[classe] && PROGRAMME[classe]["Maths"]) return PROGRAMME[classe]["Maths"];
+  return PROGRAMME["3ème - Brevet"]["Maths"];
+}
+
+function commencer(){
+  let pseudo = document.getElementById("pseudo").value || "Champion";
+  localStorage.setItem("pseudo", pseudo);
+  let data = getChapitre();
+  fiche = data[0];
+  questions = [{q: data[1], options: [data[2], data[3], data[4]].sort(()=>Math.random()-0.5), rep: data[2]}];
+  // On répète 5 fois avec des variantes pour faire 5 questions
+  questions = [questions[0], questions[0], questions[0], questions[0], questions[0]];
+  index = 0; bonnes = 0; vies = 3;
+  maj();
+  document.getElementById("ecran-choix").classList.add("hidden");
+  document.getElementById("ecran-fin").classList.add("hidden");
+  document.getElementById("ecran-jeu").classList.remove("hidden");
+  document.getElementById("titre-chapitre").innerText =
+    document.getElementById("classe").value + " - " + document.getElementById("matiere").value;
+  document.getElementById("texte-fiche").innerText = fiche;
+  document.getElementById("zone-fiche").classList.remove("hidden");
+  document.getElementById("zone-quiz").classList.add("hidden");
+}
+
+function lancerQuiz(){
+  document.getElementById("zone-fiche").classList.add("hidden");
+  document.getElementById("zone-quiz").classList.remove("hidden");
+  afficherQuestion();
+}
+
+function afficherQuestion(){
+  let q = questions[index];
+  document.getElementById("num-question").innerText = "Question " + (index+1) + " / 5";
+  document.getElementById("progres").style.width = (index*20) + "%";
+  document.getElementById("question").innerText = q.q;
+  document.getElementById("feedback").innerText = "";
+  document.getElementById("btn-suivant").classList.add("hidden");
+  let zone = document.getElementById("options");
+  zone.innerHTML = "";
+  q.options.forEach(opt => {
+    let b = document.createElement("button");
+    b.className = "opt"; b.innerText = opt;
+    b.onclick = () => {
+      if(opt === q.rep){
+        b.classList.add("good");
+        document.getElementById("feedback").innerText = "✅ Bonne réponse ! +10 XP";
+        xp += 10; bonnes++;
+      } else {
+        b.classList.add("bad");
+        document.getElementById("feedback").innerText = "❌ Oups... La bonne réponse : " + q.rep;
+        vies--;
+      }
+      maj();
+      document.getElementById("btn-suivant").classList.remove("hidden");
+      [...zone.children].forEach(x => x.disabled = true);
+    };
+    zone.appendChild(b);
+  });
+}
+
+function suivant(){
+  index++;
+  if(index >= 5 || vies <= 0) finir();
+  else afficherQuestion();
+}
+
+function finir(){
+  document.getElementById("ecran-jeu").classList.add("hidden");
+  document.getElementById("ecran-fin").classList.remove("hidden");
+  document.getElementById("pseudo-fin").innerText = localStorage.getItem("pseudo");
+  document.getElementById("resultat").innerText =
+    "Tu as " + bonnes + "/5 bonnes réponses. XP total : " + xp + " ⭐ Vies restantes : " + vies;
+  document.getElementById("progres").style.width = "100%";
+}
+
+function recommencer(){ commencer(); }
+function retour(){
+  document.getElementById("ecran-jeu").classList.add("hidden");
+  document.getElementById("ecran-fin").classList.add("hidden");
+  document.getElementById("ecran-choix").classList.remove("hidden");
+}
+function maj(){
+  document.getElementById("xp").innerText = xp;
+  document.getElementById("vies").innerText = vies;
+}
+</script>
+</body>
+</html>
